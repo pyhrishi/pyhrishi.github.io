@@ -1,0 +1,172 @@
+{
+  "name": "Hrishikesh Sarode",
+  "title": "Senior Product Manager",
+  "headline": "I take time out of things.",
+  "location": "Bengaluru, India",
+  "url": "https://pyhrishi.github.io/",
+  "email": "mail.sarodehrishi21@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/hrishikeshsarode",
+  "github": "https://github.com/pyhrishi",
+  "githubUser": "pyhrishi",
+  "started": "2021-01-01",
+  "intro": "I'm Hrishikesh Sarode, a senior product manager in Bengaluru. For six years I've found the slow part and removed it: in ads, data, fraud checks, sales and now energy.",
+  "summary": "Senior product manager with six years in B2B SaaS, from real-time ad auctions to fraud detection and AI for utilities. I find where time is lost and take it out, for systems first and then for the people using them. I prototype fast with Claude Code and I'm all in on AI-native products.",
+  "roles": [
+    {
+      "id": "bidgely",
+      "company": "Bidgely",
+      "title": "Senior Product Manager, UtilityAI Pro",
+      "start": "2026-12-21",
+      "end": null,
+      "dates": "December 2026 to now",
+      "place": "Bengaluru",
+      "claim": "Day {day}.",
+      "body": [
+        "I've just joined Bidgely to work on UtilityAI Pro, which lets power utilities run Bidgely's AI models on their own cloud.",
+        "The idea at its heart is lovely: read one smart meter, and work out what each appliance in the home used. My own results go here when there are some."
+      ],
+      "resume": [
+        "Product manager for UtilityAI Pro, which runs Bidgely's AI models inside a utility's own cloud."
+      ]
+    },
+    {
+      "id": "zintlr",
+      "company": "Zintlr",
+      "title": "Senior Technical Product Manager",
+      "start": "2026-08",
+      "end": "2026-10",
+      "dates": "August to October 2026",
+      "place": "Bengaluru",
+      "claim": "Sales leads answered in 35% less time.",
+      "body": [
+        "That was Bhoomi, the CRM I took to market. I also shaped Zinbit, a platform for large enterprise clients, and launched AI calling and an AI coach on the Zintlr dashboard.",
+        "I led a team of 14. Moving us to Claude Code workflows raised our release pace by half, so three features went out in the time two used to take."
+      ],
+      "resume": [
+        "Took Bhoomi CRM to market and cut lead response time by 35%.",
+        "Led a team of 14 across product, backend, design and QA; Claude Code workflows raised release pace by 50%.",
+        "Architected Zinbit, a B2B2B platform for enterprise clients, and launched AI calling and an AI coach.",
+        "Owned go-to-market, pricing, packaging and customer segmentation for the B2B data products."
+      ]
+    },
+    {
+      "id": "zigram",
+      "company": "Zigram",
+      "title": "AI Product Manager",
+      "start": "2026-01",
+      "end": "2026-07",
+      "dates": "January to July 2026",
+      "place": "Gurugram",
+      "claim": "A fraud check in 80 milliseconds.",
+      "body": [
+        "I owned Fraud Fighter, an engine that checks about 20 lakh transactions a day, each one while it is still going through.",
+        "Alerts that need judgement go to a person. AI sorts them first, which cut our clients' review work by 30%."
+      ],
+      "resume": [
+        "Owned vision, roadmap and architecture for Fraud Fighter: about 20 lakh (2 million) transactions a day, 80 ms per real-time check and 200 ms for after-the-fact analytics.",
+        "Shipped AI alert triage with a human in the loop, cutting client review work by 30%.",
+        "Fed production telemetry (latency percentiles, throughput, error budgets) into the engineering backlog.",
+        "Launched the enterprise MVP, with access control and tamper-proof audit logs, with a team of 8."
+      ]
+    },
+    {
+      "id": "datahash",
+      "company": "Datahash",
+      "title": "Technical Product Manager",
+      "start": "2024-05",
+      "end": "2026-01",
+      "dates": "May 2024 to January 2026",
+      "place": "Remote",
+      "claim": "Eight in ten support tickets, gone.",
+      "body": [
+        "I split one-size-fits-all onboarding into five paths, one for each kind of user.",
+        "Developers got going 50% faster, completion rose 25%, and support tickets fell by 80%. Behind it sat 150+ connectors moving millions of events a day to Meta, Snap and Google."
+      ],
+      "resume": [
+        "Redesigned developer onboarding into 5 paths by user type: activation 50% faster, completion up 25%, support tickets down 80%.",
+        "Scaled a platform with 150+ API connectors, moving millions of events a day to Meta, Snap and Google.",
+        "Built anomaly detection and payload checks that watch event match rates for 20,000+ corporate clients."
+      ]
+    },
+    {
+      "id": "medianet",
+      "company": "Media.net",
+      "title": "Product Analyst",
+      "start": "2021-01",
+      "end": "2024-05",
+      "dates": "January 2021 to May 2024",
+      "place": "Remote",
+      "claim": "25% less waiting for every ad.",
+      "body": [
+        "Ad auctions finish before a page does. I traced where the milliseconds went, through distributed tracing and a lot of SQL, and cut global ad rendering time by a quarter.",
+        "I also replaced manual reports with dashboards people could run themselves, so answers came back 60% sooner."
+      ],
+      "resume": [
+        "Cut global ad rendering latency by 25% using distributed tracing and SQL log analysis.",
+        "Replaced manual reports with automated pipelines and self-serve dashboards, cutting turnaround by 60%.",
+        "Defined and tracked performance metrics for real-time bidding and header bidding systems."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "india",
+      "name": "India Travel Atlas",
+      "repo": "india-travel-atlas",
+      "url": "https://pyhrishi.github.io/india-travel-atlas/",
+      "text": "5,383 places across all 36 states and union territories."
+    },
+    {
+      "id": "summits",
+      "name": "Summits",
+      "repo": "summit-atlas",
+      "url": "https://pyhrishi.github.io/summit-atlas/",
+      "text": "1,451 peaks and 187 treks on a 3D relief model of the world."
+    },
+    {
+      "id": "radius",
+      "name": "Radius",
+      "repo": "radius",
+      "url": "https://pyhrishi.github.io/radius/",
+      "short": "Finds things worth doing within 300 km of wherever you are and chains them into a trip.",
+      "text": "Finds things worth doing within 300 km of wherever you are, then chains them into a trip. No account needed."
+    },
+    {
+      "id": "cinematheque",
+      "name": "Cinematheque",
+      "url": "https://cinematheque-fawn.vercel.app/",
+      "text": "2,500 films sorted into 250 genres. No film appears twice."
+    },
+    {
+      "id": "csr",
+      "name": "CSR Copilot",
+      "repo": "csr-copilot",
+      "url": "https://csr-copilot-kit.vercel.app/",
+      "short": "Prototype for writing clinical study reports with AI, with every number checked against its source.",
+      "text": "A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional."
+    },
+    {
+      "id": "canopy",
+      "name": "Canopy",
+      "private": true,
+      "text": "My guide to Bengaluru, sorted into 64 kinds of experience."
+    },
+    {
+      "id": "great-atlas",
+      "name": "The Great Atlas",
+      "repo": "world-atlas-map",
+      "private": true,
+      "text": "About 18,000 places to see on Earth, on one globe."
+    }
+  ],
+  "skills": [
+    { "name": "Product", "items": "Roadmaps, PRDs, pricing and packaging, go-to-market, customer segmentation, P&L forecasting" },
+    { "name": "AI", "items": "RAG, LLM evals, human-in-the-loop review, fraud detection, AI calling, working prototypes with Claude Code" },
+    { "name": "Data", "items": "SQL, funnel metrics, runtime telemetry, distributed tracing, root cause analysis" },
+    { "name": "Delivery", "items": "Agile and Scrum, acceptance criteria, UAT, release cycles, teams of up to 14" }
+  ],
+  "education": [
+    { "degree": "B.Tech, Computer Science and Engineering", "school": "Mumbai University", "dates": "2016 to 2020" }
+  ],
+  "interests": "Treks, Formula 1, FC Barcelona, films, and lists of all of them."
+}

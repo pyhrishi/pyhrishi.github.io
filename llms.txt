@@ -1,0 +1,50 @@
+# Hrishikesh Sarode
+
+> Senior Product Manager, Bengaluru, India. Senior product manager with six years in B2B SaaS, from real-time ad auctions to fraud detection and AI for utilities. I find where time is lost and take it out, for systems first and then for the people using them. I prototype fast with Claude Code and I'm all in on AI-native products.
+
+- [Website](https://pyhrishi.github.io/)
+- [One-page résumé](https://pyhrishi.github.io/resume/)
+- [LinkedIn](https://www.linkedin.com/in/hrishikeshsarode)
+- [GitHub](https://github.com/pyhrishi)
+- [Email](mailto:mail.sarodehrishi21@gmail.com)
+
+## Experience
+
+### Bidgely, Senior Product Manager, UtilityAI Pro (December 2026 to now)
+- Product manager for UtilityAI Pro, which runs Bidgely's AI models inside a utility's own cloud.
+
+### Zintlr, Senior Technical Product Manager (August to October 2026)
+- Took Bhoomi CRM to market and cut lead response time by 35%.
+- Led a team of 14 across product, backend, design and QA; Claude Code workflows raised release pace by 50%.
+- Architected Zinbit, a B2B2B platform for enterprise clients, and launched AI calling and an AI coach.
+- Owned go-to-market, pricing, packaging and customer segmentation for the B2B data products.
+
+### Zigram, AI Product Manager (January to July 2026)
+- Owned vision, roadmap and architecture for Fraud Fighter: about 20 lakh (2 million) transactions a day, 80 ms per real-time check and 200 ms for after-the-fact analytics.
+- Shipped AI alert triage with a human in the loop, cutting client review work by 30%.
+- Fed production telemetry (latency percentiles, throughput, error budgets) into the engineering backlog.
+- Launched the enterprise MVP, with access control and tamper-proof audit logs, with a team of 8.
+
+### Datahash, Technical Product Manager (May 2024 to January 2026)
+- Redesigned developer onboarding into 5 paths by user type: activation 50% faster, completion up 25%, support tickets down 80%.
+- Scaled a platform with 150+ API connectors, moving millions of events a day to Meta, Snap and Google.
+- Built anomaly detection and payload checks that watch event match rates for 20,000+ corporate clients.
+
+### Media.net, Product Analyst (January 2021 to May 2024)
+- Cut global ad rendering latency by 25% using distributed tracing and SQL log analysis.
+- Replaced manual reports with automated pipelines and self-serve dashboards, cutting turnaround by 60%.
+- Defined and tracked performance metrics for real-time bidding and header bidding systems.
+
+## Projects
+
+- [India Travel Atlas](https://pyhrishi.github.io/india-travel-atlas/): 5,383 places across all 36 states and union territories.
+- [Summits](https://pyhrishi.github.io/summit-atlas/): 1,451 peaks and 187 treks on a 3D relief model of the world.
+- [Radius](https://pyhrishi.github.io/radius/): Finds things worth doing within 300 km of wherever you are, then chains them into a trip. No account needed.
+- [Cinematheque](https://cinematheque-fawn.vercel.app/): 2,500 films sorted into 250 genres. No film appears twice.
+- [CSR Copilot](https://csr-copilot-kit.vercel.app/): A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional.
+- Canopy (private): My guide to Bengaluru, sorted into 64 kinds of experience.
+- The Great Atlas (private): About 18,000 places to see on Earth, on one globe.
+
+## Education
+
+- B.Tech, Computer Science and Engineering, Mumbai University, 2016 to 2020

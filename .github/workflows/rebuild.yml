@@ -1,0 +1,32 @@
+name: Rebuild the site
+# Edit content/resume.json (even from a phone) and the page, the résumé and its PDF rebuild themselves.
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'src/**', 'build.mjs', 'tools/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: rebuild, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+      - run: pip install --quiet playwright pillow && CHROME=$(which google-chrome) python3 tools/render.py pdf
+      - name: Commit what changed and ask Pages to publish it
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m 'Rebuild from content'
+          git pull --rebase && git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true

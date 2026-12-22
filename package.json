@@ -1,0 +1,7 @@
+{
+  "name": "hrishikesh-sarode",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "start": "npx serve ." },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pyhrishi.github.io/sitemap.xml
