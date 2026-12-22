@@ -13,13 +13,13 @@ def page(b, w, h, d, hour):
 def stills(b):
     # What people see before the live scene is ready: one per time of day and orientation
     os.makedirs('still', exist_ok=True)
-    for when, hour in (('dusk', 18.2), ('night', 22.5), ('day', 10.5)):
+    for when, hour in (('dusk', 17.9), ('night', 22.5), ('day', 11)):
         for name, w, h, d in (('tall', 390, 700, 2), ('wide', 1440, 860, 1.25)):
             q = page(b, w, h, d, hour)
-            q.add_style_tag(content='.stage,.bar,.hero::after{visibility:hidden!important}.hero::after{display:none}'); q.wait_for_timeout(400)
+            q.add_style_tag(content='.say,.bar,.pin{visibility:hidden!important}'); q.wait_for_timeout(400)
             Image.open(io.BytesIO(q.screenshot())).convert('RGB').save(f'still/{when}-{name}.webp', quality=60, method=6); q.close()
-    g = page(b, 1200, 630, 1, 18.2)
-    g.add_style_tag(content='.bar,.hero .col{display:none!important}.stage>div{display:block!important}.stage{padding:0 56px 34px!important}.hero h1{font-size:92px!important}.hero h1 span{display:inline}')
+    g = page(b, 1200, 630, 1, 17.9)
+    g.add_style_tag(content='.bar,.hero .acts,.skip{display:none!important}.hero .say{top:150px!important}.pin{opacity:1!important}')
     g.set_viewport_size({'width': 1200, 'height': 631}); g.wait_for_timeout(300); g.set_viewport_size({'width': 1200, 'height': 630}); g.wait_for_timeout(1500)
     g.screenshot(path='og.jpg', type='jpeg', quality=86)
     i = b.new_page(viewport={'width': 180, 'height': 180}); i.set_content('<style>*{margin:0}</style>' + open('icon.svg').read().replace('rx="10"', '').replace('<svg ', '<svg width="180" height="180" ')); i.screenshot(path='apple-touch-icon.png')

@@ -1,491 +1,461 @@
 {
-  "name": "Hrishikesh Sarode",
-  "title": "Senior Product Manager",
-  "headline": "I take time out of things.",
-  "location": "Bengaluru, India",
-  "url": "https://pyhrishi.github.io/",
-  "email": "mail.sarodehrishi21@gmail.com",
-  "linkedin": "https://www.linkedin.com/in/hrishikeshsarode",
-  "github": "https://github.com/pyhrishi",
-  "githubUser": "pyhrishi",
-  "started": "2021-01-01",
-  "intro": "I'm Hrishikesh Sarode, a senior product manager in Bengaluru. For six years I've found the slow part and removed it: in ads, data, fraud checks, sales and now energy.",
-  "summary": "Senior product manager with six years in B2B SaaS, from real-time ad auctions to fraud detection and AI for utilities. I find where time is lost and take it out, for systems first and then for the people using them. I prototype fast with Claude Code and I'm all in on AI-native products.",
-  "roles": [
-    {
-      "id": "bidgely",
-      "company": "Bidgely",
-      "title": "Senior Product Manager, UtilityAI Pro",
-      "start": "2026-12-21",
-      "end": null,
-      "dates": "December 2026 to now",
-      "place": "Bengaluru",
-      "claim": "Day {day}.",
-      "body": [
-        "I've just joined Bidgely to work on UtilityAI Pro, which lets power utilities run Bidgely's AI models on their own cloud.",
-        "The idea at its heart is lovely: read one smart meter, and work out what each appliance in the home used. My own results go here when there are some."
-      ],
-      "resume": [
-        "Product manager for UtilityAI Pro, which runs Bidgely's AI models inside a utility's own cloud."
-      ],
-      "paint": [
-        "2026",
-        "BIDGELY"
-      ],
-      "hour": 6.6,
-      "bend": 0,
-      "code": "BID"
-    },
-    {
-      "id": "zintlr",
-      "company": "Zintlr",
-      "title": "Senior Technical Product Manager",
-      "start": "2026-08",
-      "end": "2026-10",
-      "dates": "August to October 2026",
-      "place": "Bengaluru",
-      "claim": "Sales leads answered in 35% less time.",
-      "body": [
-        "That was Bhoomi, a CRM I took from first sketch to market: it takes in leads, scores them, routes them to the right person and can call them with an AI voice. I also shaped Zinbit, a data platform for large enterprise clients.",
-        "I led a team of 14, enough for a pit crew. Clickable prototypes took discovery from weeks to days, and Claude Code workflows raised our release pace by half."
-      ],
-      "resume": [
-        "Took Bhoomi CRM to market and cut lead response time by 35%.",
-        "Led a team of 14 and raised its release pace by 50% with Claude Code workflows.",
-        "Took discovery from weeks to days with clickable Claude Code prototypes.",
-        "Architected Zinbit, a B2B2B platform for enterprise clients, and launched AI calling and an AI coach.",
-        "Owned go-to-market, pricing, packaging and segmentation for the B2B data products."
-      ],
-      "paint": [
-        "2026",
-        "ZINTLR"
-      ],
-      "hour": 10,
-      "bend": 0.03,
-      "code": "ZIN"
-    },
-    {
-      "id": "zigram",
-      "company": "Zigram",
-      "title": "AI Product Manager",
-      "start": "2026-01",
-      "end": "2026-07",
-      "dates": "January to July 2026",
-      "place": "Gurugram",
-      "claim": "A fraud check in 80 milliseconds.",
-      "body": [
-        "I owned Fraud Fighter, an engine that checks about 20 lakh (2 million) transactions a day, each one while it is still going through.",
-        "Rules, machine learning scores and a language model work together. Alerts that need judgement still go to a person, but AI sorts them first, which cut our clients' review work by 30%."
-      ],
-      "resume": [
-        "Owned roadmap and architecture for Fraud Fighter: 20 lakh (2 million) transactions a day, 80 ms a check.",
-        "Shipped AI alert triage with a human in the loop, cutting client review work by 30%.",
-        "Fed production telemetry (latency percentiles, throughput, error budgets) into the engineering backlog.",
-        "Launched the enterprise MVP, with access control and tamper-proof audit logs, with a team of 8."
-      ],
-      "paint": [
-        "2026",
-        "ZIGRAM"
-      ],
-      "hour": "storm",
-      "bend": 0,
-      "code": "ZIG"
-    },
-    {
-      "id": "datahash",
-      "company": "Datahash",
-      "title": "Technical Product Manager",
-      "start": "2024-05",
-      "end": "2026-01",
-      "dates": "May 2024 to January 2026",
-      "place": "Remote",
-      "claim": "Eight in ten support tickets, gone.",
-      "body": [
-        "I split one-size-fits-all onboarding into five paths, one for each kind of user.",
-        "Developers got going 50% faster, completion rose 25%, and support tickets fell by 80%. Behind it sat 150+ connectors moving millions of events a day to Meta, Snap and Google.",
-        "I also shipped AI feedback analysis and a way to ask your data questions in plain words, for about 20,000 clients."
-      ],
-      "resume": [
-        "Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.",
-        "Scaled a platform with 150+ API connectors, moving millions of events a day to Meta, Snap and Google.",
-        "Shipped AI feedback analysis for 20,000 clients and a GPT-based PRD workflow that cut spec time 40%."
-      ],
-      "paint": [
-        "2024",
-        "DATAHASH"
-      ],
-      "hour": 17,
-      "bend": -0.03,
-      "code": "DAT"
-    },
-    {
-      "id": "medianet",
-      "company": "Media.net",
-      "title": "Product Analyst",
-      "start": "2021-01",
-      "end": "2024-05",
-      "dates": "January 2021 to May 2024",
-      "place": "Remote",
-      "claim": "25% less waiting for every ad.",
-      "body": [
-        "Ad auctions finish before a page does. I traced where the milliseconds went, through distributed tracing and a lot of SQL, and cut global ad rendering time by a quarter.",
-        "I also replaced manual reports with dashboards people could run themselves, so answers came back 60% sooner."
-      ],
-      "resume": [
-        "Cut global ad rendering latency by 25% using distributed tracing and SQL log analysis.",
-        "Replaced manual reports with automated pipelines and self-serve dashboards, cutting turnaround by 60%.",
-        "Defined and tracked performance metrics for real-time bidding and header bidding systems."
-      ],
-      "paint": [
-        "2021",
-        "MEDIA.NET"
-      ],
-      "hour": 22,
-      "bend": 0,
-      "code": "MED"
-    }
-  ],
-  "projects": [
-    {
-      "id": "india",
-      "name": "India Travel Atlas",
-      "repo": "india-travel-atlas",
-      "url": "https://pyhrishi.github.io/india-travel-atlas/",
-      "text": "5,383 places across all 36 states and union territories."
-    },
-    {
-      "id": "summits",
-      "name": "Summits",
-      "repo": "summit-atlas",
-      "url": "https://pyhrishi.github.io/summit-atlas/",
-      "text": "1,451 peaks and 187 treks on a 3D relief model of the world."
-    },
-    {
-      "id": "radius",
-      "name": "Radius",
-      "repo": "radius",
-      "url": "https://pyhrishi.github.io/radius/",
-      "short": "Finds things worth doing within 300 km of wherever you are and chains them into a trip.",
-      "text": "Finds things worth doing within 300 km of wherever you are, then chains them into a trip. No account needed."
-    },
-    {
-      "id": "cinematheque",
-      "name": "Cinematheque",
-      "url": "https://cinematheque-fawn.vercel.app/",
-      "text": "2,500 films sorted into 250 genres. No film appears twice."
-    },
-    {
-      "id": "csr",
-      "name": "CSR Copilot",
-      "repo": "csr-copilot",
-      "url": "https://csr-copilot-kit.vercel.app/",
-      "short": "Prototype that drafts clinical study reports with AI and checks every number.",
-      "text": "A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional."
-    },
-    {
-      "id": "canopy",
-      "name": "Canopy",
-      "private": true,
-      "text": "My guide to Bengaluru, sorted into 64 kinds of experience."
-    },
-    {
-      "id": "great-atlas",
-      "name": "The Great Atlas",
-      "repo": "world-atlas-map",
-      "private": true,
-      "text": "About 18,000 places to see on Earth, on one globe."
-    }
-  ],
-  "skills": [
-    {
-      "name": "Product",
-      "items": [
-        [
-          "Roadmaps",
-          "Multi-quarter, across three products at Zintlr"
-        ],
-        [
-          "PRDs",
-          "Edge cases, states and failures included"
-        ],
-        [
-          "Onboarding and activation",
-          "Five paths at Datahash, 50% faster to get going"
-        ],
-        [
-          "Prioritisation",
-          "Production telemetry feeds the backlog"
-        ],
-        [
-          "User research",
-          "Relationship managers, for a banking intelligence product"
-        ],
-        [
-          "Prototyping",
-          "A rough idea to something you can click, in days"
-        ],
-        [
-          "Competitive analysis",
-          "Behind strategy work at Zintlr"
-        ]
-      ]
-    },
-    {
-      "name": "AI",
-      "items": [
-        [
-          "Fraud detection",
-          "Rules, ML scores and LLM review in one engine"
-        ],
-        [
-          "Human in the loop",
-          "Alert triage at Zigram, 30% less review work"
-        ],
-        [
-          "RAG",
-          "Checks generated places against sources in Canopy"
-        ],
-        [
-          "LLM evals",
-          "Knowing whether a prompt change helped"
-        ],
-        [
-          "AI voice calling",
-          "Launched at Zintlr, with an AI coach beside it"
-        ],
-        [
-          "Scoring models",
-          "Lead and account scoring at Zintlr"
-        ],
-        [
-          "Agents and MCP",
-          "Tools wired together so work flows on its own"
-        ],
-        [
-          "Vector databases",
-          "Pinecone and Milvus"
-        ]
-      ]
-    },
-    {
-      "name": "Data",
-      "items": [
-        [
-          "SQL",
-          "Six years of it, from ad logs to funnels"
-        ],
-        [
-          "Funnel metrics",
-          "Adoption, activation, completion, retention"
-        ],
-        [
-          "Distributed tracing",
-          "Found a quarter of ad rendering time"
-        ],
-        [
-          "Runtime telemetry",
-          "Latency percentiles and error budgets"
-        ],
-        [
-          "Anomaly detection",
-          "Watches event match rates for 20,000+ clients"
-        ],
-        [
-          "Dashboards",
-          "Self-serve, so reports come 60% sooner"
-        ],
-        [
-          "Root cause analysis",
-          "Down to the line of code"
-        ]
-      ]
-    },
-    {
-      "name": "Business",
-      "items": [
-        [
-          "Go-to-market",
-          "Fraud Fighter and Zintlr's data products"
-        ],
-        [
-          "Pricing and packaging",
-          "Tiers, modules and subscriptions"
-        ],
-        [
-          "Customer segmentation",
-          "Who it's for, and who it isn't"
-        ],
-        [
-          "Positioning",
-          "Against established rivals"
-        ],
-        [
-          "P&L forecasting",
-          "Multi-quarter, at Zintlr"
-        ],
-        [
-          "Sales enablement",
-          "The story, the demo and the objections"
-        ],
-        [
-          "Compliance",
-          "Reporting rules in India, the UK and Southeast Asia"
-        ]
-      ]
-    },
-    {
-      "name": "Systems",
-      "items": [
-        [
-          "APIs and connectors",
-          "150+ at Datahash"
-        ],
-        [
-          "Event pipelines",
-          "Millions of events a day to Meta, Snap and Google"
-        ],
-        [
-          "Real-time bidding",
-          "Header bidding and auctions at Media.net"
-        ],
-        [
-          "Server-side tracking",
-          "Conversion APIs and offline conversions"
-        ],
-        [
-          "Access and audit logs",
-          "Role-based, tamper-proof"
-        ],
-        [
-          "Reading code",
-          "Python, TypeScript, React and Go"
-        ],
-        [
-          "QA and releases",
-          "UAT, test automation, Agile and Scrum"
-        ]
-      ]
-    }
-  ],
-  "education": [
-    {
-      "degree": "B.Tech, Computer Science and Engineering",
-      "school": "Mumbai University",
-      "dates": "2016 to 2020"
-    }
-  ],
-  "interests": "Treks, Formula 1, FC Barcelona, films, and lists of all of them.",
-  "board": [
+ "name": "Hrishikesh Sarode",
+ "title": "Senior Product Manager",
+ "headline": "A small city, running on time.",
+ "location": "Bengaluru, India",
+ "url": "https://pyhrishi.github.io/",
+ "email": "mail.sarodehrishi21@gmail.com",
+ "linkedin": "https://www.linkedin.com/in/hrishikeshsarode",
+ "github": "https://github.com/pyhrishi",
+ "githubUser": "pyhrishi",
+ "started": "2021-01-01",
+ "intro": "I'm Hrishikesh Sarode, a senior product manager in Bengaluru. Tap a building to see what I sped up there.",
+ "summary": "Senior product manager with six years in B2B SaaS, from real-time ad auctions to fraud detection and AI for utilities. I find where time is lost and take it out, for systems first and then for the people using them. I prototype fast with Claude Code and I'm all in on AI-native products.",
+ "roles": [
+  {
+   "id": "bidgely",
+   "company": "Bidgely",
+   "title": "Senior Product Manager, UtilityAI Pro",
+   "start": "2026-12-21",
+   "end": null,
+   "dates": "December 2026 to now",
+   "place": "Bengaluru",
+   "claim": "Day {day}.",
+   "body": [
+    "I've just joined Bidgely to work on UtilityAI Pro, which lets power utilities run Bidgely's AI models on their own cloud.",
+    "The idea at its heart is lovely: read one smart meter, and work out what each appliance in the home used. My own results go here when there are some."
+   ],
+   "resume": [
+    "Product manager for UtilityAI Pro, which runs Bidgely's AI models inside a utility's own cloud."
+   ],
+   "when": "Now"
+  },
+  {
+   "id": "zintlr",
+   "company": "Zintlr",
+   "title": "Senior Technical Product Manager",
+   "start": "2026-08",
+   "end": "2026-10",
+   "dates": "August to October 2026",
+   "place": "Bengaluru",
+   "claim": "Sales leads answered in 35% less time.",
+   "body": [
+    "That was Bhoomi, a CRM I took from first sketch to market: it takes in leads, scores them, routes them to the right person and can call them with an AI voice. I also shaped Zinbit, a data platform for large enterprise clients.",
+    "I led a team of 14. Clickable prototypes took discovery from weeks to days, and Claude Code workflows raised our release pace by half."
+   ],
+   "resume": [
+    "Took Bhoomi CRM to market and cut lead response time by 35%.",
+    "Led a team of 14 and raised its release pace by 50% with Claude Code workflows.",
+    "Took discovery from weeks to days with clickable Claude Code prototypes.",
+    "Architected Zinbit, a B2B2B platform for enterprise clients, and launched AI calling and an AI coach.",
+    "Owned go-to-market, pricing, packaging and segmentation for the B2B data products."
+   ],
+   "when": "2026"
+  },
+  {
+   "id": "zigram",
+   "company": "Zigram",
+   "title": "AI Product Manager",
+   "start": "2026-01",
+   "end": "2026-07",
+   "dates": "January to July 2026",
+   "place": "Gurugram",
+   "claim": "A fraud check in 80 milliseconds.",
+   "body": [
+    "I owned Fraud Fighter, an engine that checks about 20 lakh (2 million) transactions a day, each one while it is still going through.",
+    "Rules, machine learning scores and a language model work together. Alerts that need judgement still go to a person, but AI sorts them first, which cut our clients' review work by 30%."
+   ],
+   "resume": [
+    "Owned roadmap and architecture for Fraud Fighter: 20 lakh (2 million) transactions a day, 80 ms a check.",
+    "Shipped AI alert triage with a human in the loop, cutting client review work by 30%.",
+    "Fed production telemetry (latency percentiles, throughput, error budgets) into the engineering backlog.",
+    "Launched the enterprise MVP, with access control and tamper-proof audit logs, with a team of 8."
+   ],
+   "when": "2026"
+  },
+  {
+   "id": "datahash",
+   "company": "Datahash",
+   "title": "Technical Product Manager",
+   "start": "2024-05",
+   "end": "2026-01",
+   "dates": "May 2024 to January 2026",
+   "place": "Remote",
+   "claim": "Eight in ten support tickets, gone.",
+   "body": [
+    "I split one-size-fits-all onboarding into five paths, one for each kind of user.",
+    "Developers got going 50% faster, completion rose 25%, and support tickets fell by 80%. Behind it sat 150+ connectors moving millions of events a day to Meta, Snap and Google.",
+    "I also shipped AI feedback analysis and a way to ask your data questions in plain words, for about 20,000 clients."
+   ],
+   "resume": [
+    "Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.",
+    "Scaled a platform with 150+ API connectors, moving millions of events a day to Meta, Snap and Google.",
+    "Shipped AI feedback analysis for 20,000 clients and a GPT-based PRD workflow that cut spec time 40%."
+   ],
+   "when": "2024 to 2026"
+  },
+  {
+   "id": "medianet",
+   "company": "Media.net",
+   "title": "Product Analyst",
+   "start": "2021-01",
+   "end": "2024-05",
+   "dates": "January 2021 to May 2024",
+   "place": "Remote",
+   "claim": "25% less waiting for every ad.",
+   "body": [
+    "Ad auctions finish before a page does. I traced where the milliseconds went, through distributed tracing and a lot of SQL, and cut global ad rendering time by a quarter.",
+    "I also replaced manual reports with dashboards people could run themselves, so answers came back 60% sooner."
+   ],
+   "resume": [
+    "Cut global ad rendering latency by 25% using distributed tracing and SQL log analysis.",
+    "Replaced manual reports with automated pipelines and self-serve dashboards, cutting turnaround by 60%.",
+    "Defined and tracked performance metrics for real-time bidding and header bidding systems."
+   ],
+   "when": "2021 to 2024"
+  }
+ ],
+ "projects": [
+  {
+   "id": "india",
+   "name": "India Travel Atlas",
+   "repo": "india-travel-atlas",
+   "url": "https://pyhrishi.github.io/india-travel-atlas/",
+   "text": "5,383 places across all 36 states and union territories."
+  },
+  {
+   "id": "summits",
+   "name": "Summits",
+   "repo": "summit-atlas",
+   "url": "https://pyhrishi.github.io/summit-atlas/",
+   "text": "1,451 peaks and 187 treks on a 3D relief model of the world."
+  },
+  {
+   "id": "radius",
+   "name": "Radius",
+   "repo": "radius",
+   "url": "https://pyhrishi.github.io/radius/",
+   "short": "Finds things worth doing within 300 km of wherever you are and chains them into a trip.",
+   "text": "Finds things worth doing within 300 km of wherever you are, then chains them into a trip. No account needed."
+  },
+  {
+   "id": "cinematheque",
+   "name": "Cinematheque",
+   "url": "https://cinematheque-fawn.vercel.app/",
+   "text": "2,500 films sorted into 250 genres. No film appears twice."
+  },
+  {
+   "id": "csr",
+   "name": "CSR Copilot",
+   "repo": "csr-copilot",
+   "url": "https://csr-copilot-kit.vercel.app/",
+   "short": "Prototype that drafts clinical study reports with AI and checks every number.",
+   "text": "A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional."
+  },
+  {
+   "id": "canopy",
+   "name": "Canopy",
+   "private": true,
+   "text": "My guide to Bengaluru, sorted into 64 kinds of experience."
+  },
+  {
+   "id": "great-atlas",
+   "name": "The Great Atlas",
+   "repo": "world-atlas-map",
+   "private": true,
+   "text": "About 18,000 places to see on Earth, on one globe."
+  }
+ ],
+ "skills": [
+  {
+   "name": "Product",
+   "items": [
     [
-      "-80%",
-      "support tickets, after onboarding split into five paths",
-      "datahash",
-      "time"
+     "Roadmaps",
+     "Multi-quarter, across three products at Zintlr"
     ],
     [
-      "-60%",
-      "wait for reports, once people could run their own",
-      "medianet",
-      "time"
+     "PRDs",
+     "Edge cases, states and failures included"
     ],
     [
-      "-40%",
-      "time spent writing specs, with a GPT-based workflow",
-      "datahash",
-      "time"
+     "Onboarding and activation",
+     "Five paths at Datahash, 50% faster to get going"
     ],
     [
-      "-35%",
-      "time to answer a sales lead",
-      "zintlr",
-      "time"
+     "Prioritisation",
+     "Production telemetry feeds the backlog"
     ],
     [
-      "-30%",
-      "fraud review work, once AI sorted the alerts",
-      "zigram",
-      "time"
+     "User research",
+     "Relationship managers, for a banking intelligence product"
     ],
     [
-      "-25%",
-      "ad rendering time, worldwide",
-      "medianet",
-      "time"
+     "Prototyping",
+     "A rough idea to something you can click, in days"
     ],
     [
-      "+50%",
-      "release pace, with Claude Code workflows",
-      "zintlr",
-      "growth"
-    ],
-    [
-      "+50%",
-      "speed at which developers got going",
-      "datahash",
-      "growth"
-    ],
-    [
-      "+25%",
-      "developers who finished onboarding",
-      "datahash",
-      "growth"
-    ],
-    [
-      "80 ms",
-      "to check one transaction for fraud",
-      "zigram",
-      "scale"
-    ],
-    [
-      "20 lakh",
-      "transactions checked a day (2 million)",
-      "zigram",
-      "scale"
-    ],
-    [
-      "20,000+",
-      "clients on one data platform",
-      "datahash",
-      "scale"
-    ],
-    [
-      "150+",
-      "connectors, moving millions of events a day",
-      "datahash",
-      "scale"
-    ],
-    [
-      "14",
-      "people on the team I led",
-      "zintlr",
-      "scale"
+     "Competitive analysis",
+     "Behind strategy work at Zintlr"
     ]
+   ]
+  },
+  {
+   "name": "AI",
+   "items": [
+    [
+     "Fraud detection",
+     "Rules, ML scores and LLM review in one engine"
+    ],
+    [
+     "Human in the loop",
+     "Alert triage at Zigram, 30% less review work"
+    ],
+    [
+     "RAG",
+     "Checks generated places against sources in Canopy"
+    ],
+    [
+     "LLM evals",
+     "Knowing whether a prompt change helped"
+    ],
+    [
+     "AI voice calling",
+     "Launched at Zintlr, with an AI coach beside it"
+    ],
+    [
+     "Scoring models",
+     "Lead and account scoring at Zintlr"
+    ],
+    [
+     "Agents and MCP",
+     "Tools wired together so work flows on its own"
+    ],
+    [
+     "Vector databases",
+     "Pinecone and Milvus"
+    ]
+   ]
+  },
+  {
+   "name": "Data",
+   "items": [
+    [
+     "SQL",
+     "Six years of it, from ad logs to funnels"
+    ],
+    [
+     "Funnel metrics",
+     "Adoption, activation, completion, retention"
+    ],
+    [
+     "Distributed tracing",
+     "Found a quarter of ad rendering time"
+    ],
+    [
+     "Runtime telemetry",
+     "Latency percentiles and error budgets"
+    ],
+    [
+     "Anomaly detection",
+     "Watches event match rates for 20,000+ clients"
+    ],
+    [
+     "Dashboards",
+     "Self-serve, so reports come 60% sooner"
+    ],
+    [
+     "Root cause analysis",
+     "Down to the line of code"
+    ]
+   ]
+  },
+  {
+   "name": "Business",
+   "items": [
+    [
+     "Go-to-market",
+     "Fraud Fighter and Zintlr's data products"
+    ],
+    [
+     "Pricing and packaging",
+     "Tiers, modules and subscriptions"
+    ],
+    [
+     "Customer segmentation",
+     "Who it's for, and who it isn't"
+    ],
+    [
+     "Positioning",
+     "Against established rivals"
+    ],
+    [
+     "P&L forecasting",
+     "Multi-quarter, at Zintlr"
+    ],
+    [
+     "Sales enablement",
+     "The story, the demo and the objections"
+    ],
+    [
+     "Compliance",
+     "Reporting rules in India, the UK and Southeast Asia"
+    ]
+   ]
+  },
+  {
+   "name": "Systems",
+   "items": [
+    [
+     "APIs and connectors",
+     "150+ at Datahash"
+    ],
+    [
+     "Event pipelines",
+     "Millions of events a day to Meta, Snap and Google"
+    ],
+    [
+     "Real-time bidding",
+     "Header bidding and auctions at Media.net"
+    ],
+    [
+     "Server-side tracking",
+     "Conversion APIs and offline conversions"
+    ],
+    [
+     "Access and audit logs",
+     "Role-based, tamper-proof"
+    ],
+    [
+     "Reading code",
+     "Python, TypeScript, React and Go"
+    ],
+    [
+     "QA and releases",
+     "UAT, test automation, Agile and Scrum"
+    ]
+   ]
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Tech, Computer Science and Engineering",
+   "school": "Mumbai University",
+   "dates": "2016 to 2020"
+  }
+ ],
+ "interests": "Treks, Formula 1, FC Barcelona, films, and lists of all of them.",
+ "board": [
+  [
+   "-80%",
+   "support tickets, after onboarding split into five paths",
+   "datahash",
+   "time"
   ],
-  "method": [
-    {
-      "title": "Find where the time goes",
-      "text": "I pull the logs, write the SQL and read the funnel myself. Somewhere, a person or a packet is waiting.",
-      "proof": "This is how a quarter of ad rendering time came out at Media.net."
-    },
-    {
-      "title": "Write down what can break",
-      "text": "Timeouts, race conditions, empty states, the wrong person with access. It goes in the PRD before anyone writes code.",
-      "proof": "A GPT-based PRD workflow at Datahash cut spec-writing time by 40%."
-    },
-    {
-      "title": "Build one you can click",
-      "text": "A working prototype in Claude Code, in front of users before engineering spends a sprint on it.",
-      "proof": "At Zintlr that took discovery from weeks to days."
-    },
-    {
-      "title": "Keep a person in the loop",
-      "text": "AI sorts and drafts, people decide. Evals, access control and audit logs sit around both.",
-      "proof": "At Zigram it cut review work by 30%, with humans still making the call."
-    },
-    {
-      "title": "Measure, then go again",
-      "text": "Activation, completion, retention. If the number hasn't moved, it isn't finished.",
-      "proof": "At Datahash, onboarding completion rose 25%."
-    }
+  [
+   "-60%",
+   "wait for reports, once people could run their own",
+   "medianet",
+   "time"
+  ],
+  [
+   "-40%",
+   "time spent writing specs, with a GPT-based workflow",
+   "datahash",
+   "time"
+  ],
+  [
+   "-35%",
+   "time to answer a sales lead",
+   "zintlr",
+   "time"
+  ],
+  [
+   "-30%",
+   "fraud review work, once AI sorted the alerts",
+   "zigram",
+   "time"
+  ],
+  [
+   "-25%",
+   "ad rendering time, worldwide",
+   "medianet",
+   "time"
+  ],
+  [
+   "+50%",
+   "release pace, with Claude Code workflows",
+   "zintlr",
+   "growth"
+  ],
+  [
+   "+50%",
+   "speed at which developers got going",
+   "datahash",
+   "growth"
+  ],
+  [
+   "+25%",
+   "developers who finished onboarding",
+   "datahash",
+   "growth"
+  ],
+  [
+   "80 ms",
+   "to check one transaction for fraud",
+   "zigram",
+   "scale"
+  ],
+  [
+   "20 lakh",
+   "transactions checked a day (2 million)",
+   "zigram",
+   "scale"
+  ],
+  [
+   "20,000+",
+   "clients on one data platform",
+   "datahash",
+   "scale"
+  ],
+  [
+   "150+",
+   "connectors, moving millions of events a day",
+   "datahash",
+   "scale"
+  ],
+  [
+   "14",
+   "people on the team I led",
+   "zintlr",
+   "scale"
   ]
+ ],
+ "method": [
+  {
+   "title": "Find where the time goes",
+   "text": "I pull the logs, write the SQL and read the funnel myself. Somewhere, a person or a packet is waiting.",
+   "proof": "This is how a quarter of ad rendering time came out at Media.net."
+  },
+  {
+   "title": "Write down what can break",
+   "text": "Timeouts, race conditions, empty states, the wrong person with access. It goes in the PRD before anyone writes code.",
+   "proof": "A GPT-based PRD workflow at Datahash cut spec-writing time by 40%."
+  },
+  {
+   "title": "Build one you can click",
+   "text": "A working prototype in Claude Code, in front of users before engineering spends a sprint on it.",
+   "proof": "At Zintlr that took discovery from weeks to days."
+  },
+  {
+   "title": "Keep a person in the loop",
+   "text": "AI sorts and drafts, people decide. Evals, access control and audit logs sit around both.",
+   "proof": "At Zigram it cut review work by 30%, with humans still making the call."
+  },
+  {
+   "title": "Measure, then go again",
+   "text": "Activation, completion, retention. If the number hasn't moved, it isn't finished.",
+   "proof": "At Datahash, onboarding completion rose 25%."
+  }
+ ]
 }

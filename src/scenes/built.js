@@ -39,7 +39,7 @@ export const built = {
     // Even spacing in order of longitude: ranges keep their neighbours, oceans take no room.
     const order = P.map((_, i) => i).sort((a, b) => P[b][1] - P[a][1]);
     let pick = P.findIndex((p) => p[0] === 'Mount Everest'), t0 = 0;
-    const far = [150, 164, 178], near = [38, 48, 62], hot = css('--garnet');
+    const far = [214, 232, 240], near = [40, 92, 110], hot = css('--garnet');
     const s = stage(cv, (x, W, H, t) => {
       if (!t0) t0 = t;
       const k = calm ? 1 : ease(Math.min(1, (t - t0) / 1100)), n = P.length, h = H - 6;
@@ -72,7 +72,7 @@ export const built = {
       const R = Math.min(W, H) / 2 - 6, cx = W / 2, cy = H / 2, q = R / Math.max(20, show), ink = css('--ink'), blue = css('--blue'), hot = css('--garnet');
       x.clearRect(0, 0, W, H); x.lineWidth = 1.2;
       for (const ring of [25, 50, 100, 200, 300]) { if (ring > show * 1.02) continue; x.strokeStyle = ink; x.globalAlpha = .22; x.beginPath(); x.arc(cx, cy, ring * q, 0, 7); x.stroke(); if (ring * q > 30) { x.globalAlpha = .75; x.fillStyle = ink; x.font = font(600, 13); x.fillText(ring + ' km', cx + 5, cy - ring * q + 15); } }
-      if (!calm) { const g = x.createConicGradient ? x.createConicGradient(-sweep, cx, cy) : null; if (g) { g.addColorStop(0, 'rgba(28,79,196,.30)'); g.addColorStop(.14, 'rgba(28,79,196,0)'); g.addColorStop(1, 'rgba(28,79,196,0)'); x.globalAlpha = 1; x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill(); } }
+      if (!calm) { const g = x.createConicGradient ? x.createConicGradient(-sweep, cx, cy) : null; if (g) { g.addColorStop(0, 'rgba(31,111,168,.34)'); g.addColorStop(.14, 'rgba(31,111,168,0)'); g.addColorStop(1, 'rgba(31,111,168,0)'); x.globalAlpha = 1; x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill(); } }
       for (const p of near) {
         if (p.d > show) break; const X = cx + p.dx * q, Y = cy - p.dy * q; let da = ((sweep - p.an) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); if (!calm) p.lit = Math.max(0, 1 - da / 1.5);
         x.globalAlpha = .45 + .55 * p.lit; x.fillStyle = blue; x.beginPath(); x.arc(X, Y, 1.7 + p.lit * 1.7, 0, 7); x.fill();
@@ -98,7 +98,7 @@ export const built = {
     const s = stage(cv, (x, W, H) => {
       if (!drag) { ry -= calm ? 0 : vy; vy += (.0022 - vy) * .02; }
       const R = Math.min(W, H) / 2 - 4, cx = W / 2, cy = H / 2, cyy = Math.cos(ry), sy = Math.sin(ry), cxx = Math.cos(rx), sx = Math.sin(rx);
-      x.clearRect(0, 0, W, H); const g = x.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); g.addColorStop(0, '#3d4654'); g.addColorStop(1, '#1a1f26'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill();
+      x.clearRect(0, 0, W, H); const g = x.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); g.addColorStop(0, '#2b7a8c'); g.addColorStop(1, '#0e2f45'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill();
       const plot = (V, c, r0, r1) => { x.fillStyle = c; for (let i = 0; i < V.length; i += 3) { const X = V[i] * cyy + V[i + 2] * sy, Z0 = -V[i] * sy + V[i + 2] * cyy, Y = V[i + 1] * cxx - Z0 * sx, Z = V[i + 1] * sx + Z0 * cxx; if (Z < .02) continue; const r = r0 + r1 * Z; x.globalAlpha = .25 + .75 * Z; x.fillRect(cx + X * R - r / 2, cy - Y * R - r / 2, r, r); } x.globalAlpha = 1; };
       plot(A, '#dbe2e8', R / 150, R / 75); plot(B, '#ff6a5c', R / 130, R / 70); s.play(!calm || !!drag);
     });
