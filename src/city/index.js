@@ -24,7 +24,7 @@ export const PIN = { medianet: [1.55, 3.66, 6.45], datahash: [11.6, 1.75, 6.5], 
 
 export async function createCity(view, o) {
   const soft = o.kind === 'soft', R = await renderer(view, { soft, still: o.still }); if (!R) return null; const L = life(R.put);
-  const S = { cam: { t: [7, .4, 7], zoom: 30, yaw: 45, pitch: 30, ax: 0, ay: 0 }, hour: 18, rain: 0, night: 0, groups: new Float32Array(64), real: 0, ads: new Float32Array(4), brand: new Float32Array(2), intro: 0, T: 6, focus: '', open: 0, en: .3, now: 0, light: null }; for (let i = 0; i < 16; i++) S.groups[i * 4 + 1] = 1;
+  const S = { cam: { t: [7, .4, 7], zoom: 30, yaw: 45, pitch: 30, ax: 0, ay: 0 }, hour: 18, rain: 0, night: 0, groups: new Float32Array(64), real: 0, ads: new Float32Array(4), brand: new Float32Array(2), intro: 0, T: 6, focus: '', open: 0, en: .3, now: 0, light: skyAt(18, 0) }; for (let i = 0; i < 16; i++) S.groups[i * 4 + 1] = 1;
   let frozen = o.still || soft, on = false, raf = 0, last = 0, scale = 1, slow = 0, good = 0, tries = 0, rate = 1, want = 1, W = 1, H = 1, shot = 'hero', fly = null, turn = 0, spin = 0, drag = false, hourOf = o.hour, lapse = 0, t0 = 0, queued = 0; const bounce = {};
   const frame = (name) => { const s = SHOTS[name], a = o.area(name, W, H), z = Math.min(a.w / s.w, a.h / s.h); return { t: s.t, zoom: z, yaw: s.yaw, pitch: s.pitch, ax: a.x + a.w / 2, ay: a.y + a.h / 2 }; };
   const over = {}, goal = (name) => ({ hour: over[name] ?? SHOTS[name].hour ?? hourOf(), rain: SHOTS[name].rain || 0 });

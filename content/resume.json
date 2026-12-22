@@ -353,6 +353,44 @@
      "UAT, test automation, Agile and Scrum"
     ]
    ]
+  },
+  {
+   "name": "Studying",
+   "study": true,
+   "items": [
+    [
+     "Applied AI engineering",
+     "Agents, retrieval, evals, guardrails and voice"
+    ],
+    [
+     "AI product craft",
+     "Designing for software that is sometimes wrong"
+    ],
+    [
+     "How models work",
+     "From tokens to reasoning and alignment"
+    ],
+    [
+     "AI economics",
+     "Pricing, unit costs and what makes a moat"
+    ],
+    [
+     "Safety and the law",
+     "Privacy, regulation and governance"
+    ],
+    [
+     "Data and experiments",
+     "Knowing whether it really worked"
+    ],
+    [
+     "The AI industry",
+     "Labs, compute, money and India's place in it"
+    ],
+    [
+     "What comes next",
+     "Forecasting without fooling yourself"
+    ]
+   ]
   }
  ],
  "education": [
