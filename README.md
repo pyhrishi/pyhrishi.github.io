@@ -20,6 +20,10 @@ Edit it on GitHub and commit. A workflow rebuilds the page, the one-page r√©sum√
 - Transactions counted at Fraud Fighter's average daily rate (20 lakh a day)
 - Your lap time
 
+## The start
+
+The blue car is Fraud Fighter. It always leaves 0.080 s after the lights go out, which is how long that engine takes to check a transaction. You leave when you tap. Both cars follow the same acceleration curve, so the gap you see is your reaction time.
+
 ## How it's made
 
 No framework and no trackers. The road is one WebGL2 shader (`src/track.js`) and scrolling moves its camera. Everything else is canvas, SVG and CSS in `src/scenes/`, loaded just before you reach it, and the map and skyline draw from the data in my India Travel Atlas and Summits apps.

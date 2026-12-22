@@ -4,10 +4,9 @@ void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-
 
 const FS = `#version 300 es
 precision highp float;precision highp sampler2DArray;
-uniform vec2 R;uniform float T,HZ,W,GY,GS,A,CAM,BEND,FL,STAR,RAIN,LAYER,GAN,CARZ,FIN;
+uniform vec2 R,SH;uniform float T,HZ,W,GY,GS,A,CAM,BEND,FL,STAR,RAIN,LAYER,GAN,CARZ,CARX,FIN,F,SPD,SMK,SPR,BRI;
 uniform float L[5];uniform vec3 K0,K1,K2,AM,SC;uniform vec2 SP;uniform vec4 PT[3];uniform sampler2DArray N;
 out vec4 o;
-const float F=.95;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -35,18 +34,33 @@ float floodl(vec2 q,float w,float b){float s=0.;float m=mod(CAM,8.);
  for(int i=0;i<6;i++){float z=9.+float(i)*8.-m;float x=4.6/z*F,y=1.5/z*F;
   vec2 d=vec2(abs(q.x+BEND*z*.075*F)-x,q.y-y);float k=w*(.35+4./z);s+=exp(-d.x*d.x/(k*k)-d.y*d.y/(k*k*b*b))*(.3+3./z)*smoothstep(50.,34.,z);}
  return s*FL;}
-// car ahead: rear wing, tyres, body, blinking rain light. y up from the road, unit = metre-ish
-vec4 car(vec2 q){float z=CARZ;if(z<1.)return vec4(0);float s=F/z;vec2 c=q-vec2((.42*sin(T*.42)-BEND*z*z*.075)*s,-s);c/=s;
- float d=bx(c-vec2(0.,.52),vec2(.38,.055));d=min(d,bx(c-vec2(0.,.40),vec2(.045,.12)));
- d=min(d,bx(vec2(abs(c.x)-.40,c.y-.46),vec2(.018,.13)));
- d=min(d,bx(vec2(abs(c.x)-.46,c.y-.17),vec2(.095,.155))-.02);d=min(d,bx(c-vec2(0.,.20),vec2(.24,.085)));
- d=min(d,bx(c-vec2(0.,.33),vec2(.10,.10))-.02);
- float e=1.6/(R.y*s);float m=smoothstep(e,-e,d);
- vec3 col=mix(vec3(.02,.022,.028),vec3(.03,.10,.36),step(.46,c.y));
- float bl=step(.5,fract(T*2.1));float li=exp(-dot(c-vec2(0.,.22),c-vec2(0.,.22))*160.)*bl;
- return vec4(col*(.35+.65*AM)+vec3(2.6,.10,.05)*li,max(m,li*.9));}
+// car ahead, from behind. y is up from the road, the car is about 1.1 wide
+vec4 car(vec2 q){float z=CARZ;if(z<.7)return vec4(0);float s=F/z;vec2 c=(q-vec2((CARX-BEND*z*z*.075)*s,-s))/s;
+ if(abs(c.x)>.72||c.y<-.05||c.y>.8)return vec4(0);
+ float e=1.5/(R.y*s),ax=abs(c.x);vec3 k=vec3(0);float m=0.,d;
+ #define PUT(D,C) d=D;{float g=smoothstep(e,-e,d);k=mix(k,C,g);m=max(m,g);}
+ vec3 bl=vec3(.035,.13,.47),wh=vec3(.72,.75,.78),dk=vec3(.018,.02,.026);
+ PUT(bx(vec2(ax-.385,c.y-.145),vec2(.062,.115))-.014,dk*1.3)
+ PUT(bx(c-vec2(0.,.205),vec2(.40,.007)),dk*2.2) PUT(bx(c-vec2(0.,.125),vec2(.40,.007)),dk*2.2)
+ PUT(bx(vec2(ax*(1.+max(0.,c.y-.2)*1.2),c.y-.29),vec2(.215,.13))-.03,bl*(.55+.9*smoothstep(.12,.42,c.y)))
+ PUT(bx(vec2(ax,c.y-.46),vec2(.045+.05*smoothstep(.55,.38,c.y),.15))-.02,bl*1.15)
+ PUT(length(c-vec2(0.,.60))-.050,bl*.8) PUT(length((c-vec2(0.,.605))*vec2(1.,1.3))-.026,dk)
+ PUT(bx(c-vec2(0.,.085),vec2(.28,.045)),dk*1.6) PUT(max(abs(fract(c.x*14.)-.5)*.07-.010,bx(c-vec2(0.,.085),vec2(.26,.036))),dk*.4)
+ float ty=bx(vec2(ax-.462,c.y-.168),vec2(.080,.142))-.024;float ro=abs(ax-.462)/.104;
+ PUT(ty,mix(vec3(.070,.074,.084),dk,ro*ro)) PUT(max(ty+.006,abs(abs(ax-.462)-.078)-.006),vec3(.55,.42,.04))
+ PUT(bx(c-vec2(0.,.335),vec2(.25,.012)),dk*2.)
+ PUT(bx(c-vec2(0.,.505),vec2(.385,.020)),bl*1.35) PUT(bx(c-vec2(0.,.560),vec2(.385,.026)),wh) PUT(bx(vec2(ax-.150,c.y-.560),vec2(.018,.026)),bl)
+ PUT(bx(vec2(ax-.397,c.y-.475),vec2(.011,.125)),bl*.9)
+ PUT(bx(c-vec2(0.,.235),vec2(.036,.062)),dk)
+ float on=step(.5,fract(T*2.4));PUT(bx(c-vec2(0.,.235),vec2(.024,.048)),mix(vec3(.12,.01,.01),vec3(1.8,.09,.05),on))
+ float rl=0.;for(int i=0;i<5;i++)rl+=L[i];
+ k*=(.30+.72*AM+FL*.10);k+=k*vec3(2.2,.1,.05)*rl*.10*GAN+vec3(.9,.03,.015)*on*exp(-dot(c-vec2(0.,.235),c-vec2(0.,.235))*30.)*.35*m;
+ return vec4(k,m);}
+float spray(vec2 q){float z=CARZ;if(SPR<.02||z<.7)return 0.;float s=F/z;vec2 c=(q-vec2((CARX-BEND*z*z*.075)*s,-s))/s;
+ float wd=.55+c.y*.62,env=smoothstep(wd+.35,wd*.35,abs(c.x))*smoothstep(-.12,.16,c.y)*smoothstep(3.1,.25,c.y);if(env<.01)return 0.;
+ return env*(.25+1.1*fb(vec2(c.x*2.6,c.y*1.7-T*5.5)))*SPR;}
 void main(){
- vec2 p=(gl_FragCoord.xy-vec2(R.x*.5,R.y*HZ))/R.y;vec3 c;
+ vec2 p=(gl_FragCoord.xy-vec2(R.x*.5,R.y*HZ))/R.y+SH;vec3 c;
  if(p.y>0.){
   c=sky(p);c+=vec3(1.,.9,.74)*floodl(p,.012,1.)*1.1+vec3(.9,.72,.5)*floodl(p,.055,1.)*.16;
   if(GAN>0.){
@@ -63,38 +77,38 @@ void main(){
  }else{
   float t=1./max(-p.y,.0015);vec2 G=vec2(p.x*t,F*t);float z0=G.y;
   G.x+=BEND*G.y*G.y*.075;G.y+=CAM;
-  float px=t*t/R.y,near=exp(-px*9.);
+  float wy=G.y;G.y=mod(G.y+512.,256.);float px=t*t/R.y,near=exp(-px*9.)*(1.-.85*SPD);
   float grain=(mix(vn(G*vec2(300.,190.)),h1(gl_FragCoord.xy),.45)-.5)*near;
-  float agg=fb(G*vec2(9.,6.))-.5;
+  float agg=fb(G*vec2(9.,6.))-.5;if(SPD>.02)agg=mix(agg,(fb(vec2(G.x*30.,G.y*.22))-.5)*1.5,SPD*.9);
   float tone=.5+.34*agg*smoothstep(.0,.35,-p.y)+.36*grain;
   vec3 al=mix(vec3(.050,.058,.071),vec3(.158,.172,.192),clamp(tone,0.,1.));
   float rub=smoothstep(.26,.05,abs(abs(G.x+.05*sin(G.y*.35))-.62));al*=1.-.42*rub;
   float ed=abs(G.x)-W,aa=t*1.6/R.y;
   float ln=smoothstep(aa,-aa,abs(ed+.10)-.045);
-  float worn=smoothstep(.22,.55,fb(G*vec2(7.,4.))+.18);
-  al=mix(al,vec3(.80,.82,.82),ln*worn);
+  float worn=mix(smoothstep(.22,.55,fb(G*vec2(7.,4.))+.18),.85,SPD);
+  float fz=smoothstep(62.,24.,F*t);al=mix(al,vec3(.80,.82,.82),ln*worn*fz);
   float kb=smoothstep(-aa,aa,ed)*smoothstep(aa,-aa,ed-.42);
-  float st=smoothstep(-.06,.06,sin(G.y*2.6))*exp(-px*.6)+.5*(1.-exp(-px*.6));
-  al=mix(al,mix(vec3(.03,.13,.46),vec3(.46,.02,.09),st),kb);
+  float kd=exp(-px*.6)*(1.-.62*SPD);float st=smoothstep(-.06-SPD,.06+SPD,sin(G.y*2.6))*kd+.5*(1.-kd);
+  al=mix(al,mix(vec3(.03,.13,.46),vec3(.46,.02,.09),st),kb*fz);
   float gr=smoothstep(-aa,aa,ed-.42);
   vec3 gc=mix(vec3(.060,.088,.068),vec3(.105,.135,.095),fb(G*vec2(3.,2.2))*exp(-px*2.));gc*=.8+AM.g*.75;gc=mix(gc,K1*.20+.012,smoothstep(.10,.0,-p.y));al=mix(al,gc,gr);
   // names, painted on the road
-  float vv=G.y>.05?(F/G.y-.078)/(A-.078):-1.;vec2 uv=vec2(.5+G.x/(2.*W*.86),vv);float ink=0.;
+  float vv=wy>.05?(.95/wy-.078)/(A-.078):-1.;vec2 uv=vec2(.5+G.x/(2.*W*.86),vv);float ink=0.;
   if(uv.x>0.&&uv.x<1.&&vv>0.&&vv<1.&&LAYER>=0.)ink=texture(N,vec3(uv,LAYER)).r;
   // finish line
-  if(FIN>.5){float zf=G.y-1.1;if(zf>0.&&zf<1.5&&ed<0.){float ck=step(.5,fract(G.x*1.25))==step(.5,fract(zf*1.3333))?1.:0.;al=mix(al,mix(vec3(.03),vec3(.86),ck),.95);}}
+  if(FIN>.5){float zf=wy-1.1;if(zf>0.&&zf<1.5&&ed<0.){float ck=step(.5,fract(G.x*1.25))==step(.5,fract(zf*1.3333))?1.:0.;al=mix(al,mix(vec3(.03),vec3(.86),ck),.95);}}
   float wear=smoothstep(.20,.46,fb(G*vec2(11.,8.)+3.)+.12)*(1.-.16*step(.35,grain*2.));
   al=mix(al,vec3(.86,.88,.88),ink*wear);
   float wet=smoothstep(mix(.40,.22,RAIN),mix(.62,.48,RAIN),fb(G*vec2(.95,.42)+vec2(3.7,1.2)));
   wet=max(wet,.55*rub*smoothstep(.35,.6,fb(G*vec2(.7,.3)+9.)));
-  {vec2 e=(G-vec2(.12,4.75))/vec2(1.35,.95);wet=max(wet,smoothstep(1.15,.35,length(e)+.55*(fb(G*vec2(1.7,1.1))-.5)));}
+  {vec2 e=(vec2(G.x,wy)-vec2(.12,4.75))/vec2(1.35,.95);wet=max(wet,smoothstep(1.15,.35,length(e)+.55*(fb(G*vec2(1.7,1.1))-.5)));}
   wet*=1.-gr;
   vec2 nr=vec2(vn(G*vec2(26.,17.))-.5,vn(G*vec2(26.,17.)+31.)-.5)*.10*near;
   vec2 rp=vec2(0);
   for(int j=0;j<2;j++){float fj=float(j);vec2 g=G*(2.6+fj*1.7)+fj*5.;vec2 id=floor(g);float k=h1(id),ph=fract(T*(.55+RAIN*.6)+k*7.);vec2 ce=.5+.22*vec2(h1(id+3.)-.5,h1(id+9.)-.5);
    vec2 d=fract(g)-ce;float r=length(d);float w=sin((r-ph*.30)*70.)*smoothstep(.055,0.,abs(r-ph*.30))*(1.-ph)*step(mix(.45+fj,.05,RAIN),k);
    rp+=d/(r+.001)*w*.055*exp(-px*7.);}
-  for(int j=0;j<3;j++){float ag=PT[j].z;if(ag<2.6){vec2 d=(G-PT[j].xy)*vec2(1.,.8);float r=length(d),f=ag*.75;
+  for(int j=0;j<3;j++){float ag=PT[j].z;if(ag<2.6){vec2 d=(vec2(G.x,wy)-PT[j].xy)*vec2(1.,.8);float r=length(d),f=ag*.75;
    float w=sin((r-f)*34.)*smoothstep(.34,0.,abs(r-f))*exp(-ag*1.5)*PT[j].w;rp+=d/(r+.001)*w*.13;wet=max(wet,smoothstep(.5,.0,abs(r-f))*exp(-ag*1.1)*.85*(1.-gr));}}
   vec2 n=mix(nr,nr*.10+rp+.006*vec2(vn(G*3.+T*.3)-.5,vn(G*3.-T*.25)-.5),wet);
   vec3 D=normalize(vec3(p,F));vec3 r=reflect(D,normalize(vec3(n.x,1.,n.y)));
@@ -109,7 +123,8 @@ void main(){
   c=al*(AM*(1.-.5*wet*(1.-ink*.55))+vec3(1.,.10,.05)*redw*.05*exp(-abs(G.x)*.35)+vec3(1.,.9,.75)*FL*.05)+S*rf+lt*(rf*2.0+.05*(1.-gr*.7));
   c=mix(c,K1*.22+vec3(.012,.016,.024),smoothstep(.03,.0,-p.y)*.8*(1.-smoothstep(W+.6,W-.2,abs(G.x))));
   // reflection of the car ahead
-  if(CARZ>1.){float s=F/CARZ;if(-p.y>s){vec2 m=vec2(p.x+n.x*.8,-2.*s-p.y);vec4 k=car(m);c=mix(c,k.rgb,k.a*.55*wet);}}
+  if(CARZ>.7){float s=F/CARZ;if(-p.y>s){vec2 m=vec2(p.x+n.x*.8,-2.*s-p.y);vec4 k=car(m);c=mix(c,k.rgb,k.a*(.16+.5*wet));}
+   vec2 sd=(p-vec2((CARX-BEND*CARZ*CARZ*.075)*s,-s))/s;c*=1.-.62*exp(-pow(abs(sd.x)/.56,4.)-pow(abs(sd.y)/.11,2.));}
  }
  // roadside distance boards
  for(int i=0;i<3;i++){float z=2.+float(i)*5.5-CAM;if(z>.45&&LAYER>0.){float s=F/z;vec2 d=(p-vec2(0.,-s))/s;d.x-=W+.95-BEND*z*z*.075;d.y-=.92;
@@ -117,7 +132,11 @@ void main(){
   vec3 f=vec3(.82,.84,.84);float ba=1.;for(int j=0;j<=i;j++)ba=min(ba,bx(vec2(d.x-(float(j)-float(i)*.5)*.21-d.y*.22,d.y),vec2(.055,.20)));
   f=mix(f,vec3(.03,.05,.12),smoothstep(e,-e,ba));
   vec3 li=(AM*.85+FL*.22);c=mix(c,vec3(.05)*li,smoothstep(e,-e,po));c=mix(c,f*li,smoothstep(e,-e,b));}}
- {vec4 k=car(p);c=mix(c,k.rgb,k.a);}
+ // bridges across the track, only once you are moving
+ if(BRI>.5){float bz=56.-mod(CAM+24.,56.);if(bz>.5){float s=F/bz;vec2 d=(p-vec2(-BEND*bz*bz*.075*s,-s))/s;float e=1.6/(R.y*s);float b=bx(d-vec2(0.,3.25),vec2(W+1.6,.30));b=min(b,bx(vec2(abs(d.x)-W-1.35,d.y-1.6),vec2(.16,1.7)));
+  vec3 f=K1*.10+vec3(.010,.012,.016)+vec3(1.,.86,.62)*step(abs(d.y-3.02),.045)*step(.35,fract(d.x*1.5))*(.5+FL*.55);c=mix(c,f,smoothstep(e,-e,b));}}
+ {vec4 k=car(p);c=mix(c,k.rgb,k.a);float sp=spray(p);if(sp>0.)c=mix(c,K1*.72+vec3(.05)+vec3(.8,.05,.03)*.10*step(.5,fract(T*2.4)),clamp(sp,0.,.86));}
+ if(SMK>.01){float g=smoothstep(.0,-.46,p.y)*smoothstep(.02,.32,abs(p.x));float f=fb(vec2(abs(p.x)*4.+T*.35,p.y*4.-T*2.4+p.x*.6));c=mix(c,K1*.8+vec3(.10),clamp(g*smoothstep(.22,.82,f)*SMK*1.05,0.,.72));}
  if(RAIN>.01){for(int j=0;j<2;j++){float fj=float(j);vec2 u=p*vec2(34.+fj*22.,2.1+fj)+vec2(p.y*2.2,T*(5.2+fj*1.8));vec2 id=floor(u);float k=h1(id);
    float s=smoothstep(.10,.0,abs(fract(u.x)-.5))*smoothstep(.0,.25,fract(u.y))*smoothstep(1.,.55,fract(u.y))*step(.58,k);c+=s*RAIN*(K1*.32+.03)*(.6-.2*fj);}}
  float vg=smoothstep(1.25,.25,length((gl_FragCoord.xy/R-.5)*vec2(1.05,1.)));
@@ -196,7 +215,7 @@ export async function createTrack(view, names, opts) {
   await rest();
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getShaderInfoLog(fs)); return null; }
   gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
-  const U = {}; for (const n of ['R', 'T', 'HZ', 'W', 'GY', 'GS', 'A', 'CAM', 'BEND', 'FL', 'STAR', 'RAIN', 'LAYER', 'GAN', 'CARZ', 'FIN', 'L', 'K0', 'K1', 'K2', 'AM', 'SC', 'SP', 'PT']) U[n] = gl.getUniformLocation(pr, n);
+  const U = {}; for (const n of ['R', 'T', 'HZ', 'W', 'GY', 'GS', 'A', 'CAM', 'BEND', 'FL', 'STAR', 'RAIN', 'LAYER', 'GAN', 'CARZ', 'CARX', 'FIN', 'F', 'SPD', 'SMK', 'SPR', 'BRI', 'SH', 'L', 'K0', 'K1', 'K2', 'AM', 'SC', 'SP', 'PT']) U[n] = gl.getUniformLocation(pr, n);
   const k = Math.min(1, Math.max(.5, innerWidth * Math.min(devicePixelRatio || 1, 2) / 1600)), art = paintNames(names, k);
   const levels = Math.floor(Math.log2(art.w)) + 1;
   gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture());
@@ -226,7 +245,7 @@ export async function createTrack(view, names, opts) {
     gl.uniform2f(U.R, canvas.width, canvas.height); gl.uniform1f(U.T, still ? 1.7 : (now - t0) / 1000);
     gl.uniform1f(U.HZ, s.horizon); gl.uniform1f(U.W, s.half); gl.uniform1f(U.A, s.nameEnd);
     gl.uniform1f(U.GY, s.lampY * (gs || 1)); gl.uniform1f(U.GS, s.gap * (gs || 1)); gl.uniform1f(U.GAN, s.layer === 0 && gs ? 1 : 0);
-    gl.uniform1f(U.CAM, s.cam); gl.uniform1f(U.BEND, s.bend); gl.uniform1f(U.LAYER, s.layer); gl.uniform1f(U.CARZ, s.car || 0); gl.uniform1f(U.FIN, s.finish ? 1 : 0);
+    gl.uniform1f(U.CAM, s.cam); gl.uniform1f(U.BEND, s.bend); gl.uniform1f(U.LAYER, s.layer); gl.uniform1f(U.CARZ, s.car || 0); gl.uniform1f(U.CARX, s.carX || 0); gl.uniform1f(U.F, s.fov || .95); gl.uniform1f(U.SPD, s.speed || 0); gl.uniform1f(U.SMK, s.smoke || 0); gl.uniform1f(U.SPR, s.spray || 0); gl.uniform1f(U.BRI, s.bridge ? 1 : 0); gl.uniform2f(U.SH, s.shakeX || 0, s.shakeY || 0); gl.uniform1f(U.FIN, s.finish ? 1 : 0);
     gl.uniform1f(U.FL, fl); gl.uniform1f(U.STAR, star); gl.uniform1f(U.RAIN, rain);
     gl.uniform3fv(U.K0, k0); gl.uniform3fv(U.K1, k1); gl.uniform3fv(U.K2, k2); gl.uniform3fv(U.AM, am); gl.uniform3fv(U.SC, sc); gl.uniform2fv(U.SP, sun);
     gl.uniform1fv(U.L, showL);
@@ -248,7 +267,7 @@ export async function createTrack(view, names, opts) {
     get still() { return still; },
     set(i, v) { lamps[i] = v; once(); }, all(v) { lamps.fill(v); if (!v) showL.fill(0); once(); },
     // a tap on the road: find where the finger meets the ground
-    drop(cx, cy) { const s = opts.scene(canvas.width / canvas.height, performance.now()), H = view.clientHeight, px = (cx - view.clientWidth / 2) / H, py = (1 - cy / H) - s.horizon; if (py > -.02) return; const t = -1 / py; drops.unshift({ x: px * t, z: .95 * t + s.cam, t: performance.now() }); drops.length = Math.min(3, drops.length); once(); },
+    drop(cx, cy) { const s = opts.scene(canvas.width / canvas.height, performance.now()), H = view.clientHeight, px = (cx - view.clientWidth / 2) / H, py = (1 - cy / H) - s.horizon; if (py > -.02) return; const t = -1 / py; drops.unshift({ x: px * t, z: (s.fov || .95) * t + s.cam, t: performance.now() }); drops.length = Math.min(3, drops.length); once(); },
     resize() { size(); once(); }, poke: once,
     run(v) { if (still || v === on) return; on = v; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } },
   };
