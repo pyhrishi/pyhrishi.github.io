@@ -81,11 +81,11 @@
    "end": "2026-01",
    "dates": "May 2024 to January 2026",
    "place": "Remote",
-   "claim": "Eight in ten support tickets, gone.",
+   "claim": "New connectors in hours, not days.",
    "body": [
-    "I split one-size-fits-all onboarding into five paths, one for each kind of user. Developers got going 50% faster, completion rose 25%, and support tickets fell by 80%.",
-    "Behind it sat 150+ connectors moving millions of events a day to Meta, Snap and Google. I led the move from hand-built connector screens to ones drawn from settings, which took a new one from days to hours.",
-    "I also shipped a detector that spots falling match rates for about 20,000 clients, AI feedback analysis, and a way to ask your data questions in plain words."
+    "Datahash had 150+ connectors moving millions of events a day to Meta, Snap and Google. I led the move from hand-built connector screens to ones drawn from settings, which took a new one from days to hours.",
+    "I also shipped a detector that spots falling match rates for about 20,000 clients, AI feedback analysis, and a way to ask your data questions in plain words.",
+    "And I split one-size-fits-all onboarding into five paths, one for each kind of user. Developers got going 50% faster, completion rose 25%, and support tickets fell by 80%."
    ],
    "resume": [
     "Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.",

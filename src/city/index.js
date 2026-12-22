@@ -13,7 +13,7 @@ export const SHOTS = {
   bidgely: { t: [6.72, .40, 11.66], w: 3.42, h: 3.15, yaw: 38, pitch: 47, hour: 5.7 },
   zintlr: { t: [2.3, 1.45, 3.1], w: 5.2, h: 5.6, yaw: 50, pitch: 32, hour: 10.2 },
   zigram: { t: [6.95, .5, 2.75], w: 3.6, h: 2.9, yaw: 34, pitch: 34, hour: 15, rain: 1 },
-  datahash: { t: [11.8, .3, 7.75], w: 3.9, h: 3.2, yaw: 28, pitch: 55, hour: 16.9 },
+  datahash: { t: [11.62, .44, 5.92], w: 2.42, h: 1.56, yaw: 14, pitch: 32, hour: 19.7 },
   medianet: { t: [1.75, 1.75, 6.55], w: 3.6, h: 3.9, yaw: 45, pitch: 26, hour: 21 },
   tea: { t: [8.35, .42, 11.2], w: 2.7, h: 2.3, yaw: 48, pitch: 30, hour: 19.4 },
   sky: { t: [7, 3.6, 7], w: 12.5, h: 14, yaw: 45, pitch: 22, hour: 20 },
