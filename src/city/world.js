@@ -7,7 +7,7 @@ export const C = { cream: '#f6e3c2', coral: '#f0795b', blue: '#5aa0c8', mint: '#
 // signs: one picture, cut into rows
 export const SIGNS = [['Media.net', C.white, '#b23a24'], ['Datahash', C.white, '#1f5c86'], ['Zigram', C.white, '#1f5c86'], ['Zintlr', C.white, '#14715a'], ['Bidgely', C.dark, C.sun], ['ಬೆಂಗಳೂರು', '#3b1d52', C.white, 1], ['ಚಹಾ', '#8a2d1c', '#ffe6a8', 1], ['ಬೇಕರಿ', '#8a2d1c', '#ffe6a8', 1], ['ಪುಸ್ತಕ', '#ffe6a8', '#1f5c86', 1], ['ಹೋಟೆಲ್', C.white, '#14715a', 1], ['Before', C.white, C.dark], ['After', C.dark, C.sun], ['Mangoes!', '#ffe6a8', '#b23a24'], ['ಬ್ಯಾಂಕ್', '#14494f', C.white, 1]];
 // groups move on their own: 1 house roof, 2 house front walls, 3 to 7 the five job buildings (for a little bounce)
-export const GROUP = { roof: 1, front: 2, bidgely: 3, zintlr: 4, zigram: 5, datahash: 6, medianet: 7 };
+export const GROUP = { roof: 1, front: 2, bidgely: 3, zintlr: 4, zigram: 5, datahash: 6, medianet: 7, bankroof: 8, bankfront: 9 };
 
 export function world() {
   const V = [], I = { box: [], ball: [], cyl: [] }, foot = [], lamps = [], glows = []; let g = 0, d = 0;
@@ -48,10 +48,13 @@ export function world() {
     sign(1, 'f', x + 1.2, KERB + 1.42 * HK, z + 2.24, 1.15, 1.5); box(x + .1, z + .1, 1.4, .8, 1.5, .34, C.blue); box(x + 1.2, z + .2, 1.4, 1.0, .9, .72, C.blue); wins(x + 1.2, z + .2, 1.48, 1.0, .9, .56, 4, 4, 1, 47); cyl(x + 2.0, z + 1.7, 1.4, .26, .10, C.grey); cyl(x + 2.0, z + 1.7, 1.5, .05, .28, C.grey); inst('ball', x + 2.0, KERB + 1.92 * HK, z + 1.7, .20, .07, .20, C.white);
   });
   job('zigram', 9, () => {
-    const x = 5.6, z = .5; foot.push([x, z, 2.3, 1.8, 1.4]); box(x - .12, z, 0, 2.54, 2.02, .10, C.grey); box(x - .05, z, .1, 2.4, 1.92, .10, '#dfe6e8'); box(x + .12, z + .1, .2, 2.06, 1.5, 1.15, C.cream); wins(x + .12, z + .1, .3, 2.06, 1.5, .9, 0, 5, 1, 29);
-    for (let i = 0; i < 6; i++) cyl(x + .20 + i * .38, z + 1.72, .2, .062, 1.15, C.white, .052, 12); front(x + .96, x + 1.34, KERB + .2 * HK, KERB + .92 * HK, z + 1.61, '#5b3a2c'); box(x, z, 1.35, 2.3, 1.84, .16, C.white); const y = KERB + 1.51 * HK, t = y + .34, m = x + 1.15; g = GROUP.zigram; const tri = (a, b, c, n, col) => { const k = rgb(col); vert(a, n, k, 0, 0, 0); vert(b, n, k, 0, 0, 0); vert(c, n, k, 0, 0, 0); };
+    const x = 5.6, z = .5, base = GROUP.zigram; foot.push([x, z, 2.3, 1.8, 1.4]); box(x - .12, z, 0, 2.54, 2.02, .10, C.grey); box(x - .05, z, .1, 2.4, 1.92, .10, '#dfe6e8');
+    // the engine room: dark tiles, a back wall and a side wall that stay up
+    const f0 = KERB + .2 * HK; for (let i = 0; i < 14; i++) for (let j = 0; j < 10; j++) flat(x + .18 + i * .139, x + .18 + (i + 1) * .139, z + .16 + j * .138, z + .16 + (j + 1) * .138, f0 + .003, (i + j) % 2 ? '#2f5a68' : '#376877'); box(x + .12, z + .1, .2, 2.06, .06, 1.15, C.cream, '#d3a56c'); box(x + .12, z + .1, .2, .06, 1.5, 1.15, C.cream, '#d3a56c'); front(x + .20, x + 2.10, f0 + .02, f0 + .10, z + .166, '#5aa0c8'); side(z + .2, z + 1.55, f0 + .02, f0 + .10, x + .186, '#5aa0c8');
+    g = GROUP.bankfront; box(x + .12, z + 1.54, .2, .82, .06, 1.15, C.cream, '#d3a56c'); box(x + 1.36, z + 1.54, .2, .82, .06, 1.15, C.cream, '#d3a56c'); box(x + 2.12, z + .1, .2, .06, 1.5, 1.15, C.cream, '#d3a56c'); wins(x + .12, z + .1, .3, 2.06, 1.5, .9, 0, 5, 1, 29); for (let i = 0; i < 6; i++) cyl(x + .20 + i * .38, z + 1.72, .2, .062, 1.15, C.white, .052, 12); front(x + .94, x + 1.36, f0, f0 + .62, z + 1.57, '#5b3a2c');
+    g = GROUP.bankroof; box(x + .92, z + 1.54, .95, .46, .06, .4, C.cream); box(x, z, 1.35, 2.3, 1.84, .16, C.white); const y = KERB + 1.51 * HK, t = y + .34, m = x + 1.15; const tri = (a, b, c, n, col) => { const k = rgb(col); vert(a, n, k, 0, 0, 0); vert(b, n, k, 0, 0, 0); vert(c, n, k, 0, 0, 0); };
     tri([x, y, z + 1.84], [x + 2.3, y, z + 1.84], [m, t, z + 1.84], [0, 0, 1], C.white); tri([x + 2.3, y, z], [x, y, z], [m, t, z], [0, 0, -1], C.white); quad([x + 2.3, y, z + 1.84], [x + 2.3, y, z], [m, t, z], [m, t, z + 1.84], [.28, .96, 0], C.blue); quad([x, y, z], [x, y, z + 1.84], [m, t, z + 1.84], [m, t, z], [-.28, .96, 0], C.blue);
-    sign(2, 'f', x + 1.15, KERB + 1.055 * HK, z + 1.86, .80, .84);
+    sign(2, 'f', x + 1.15, KERB + 1.055 * HK, z + 1.86, .80, .84); g = base;
   });
   // the belt and gate in front of the bank
   mark(10); d += .7; box(5.25, 2.98, 0, 3.4, .26, .16, '#3f5963', '#2b3f47'); for (const x of [6.86, 7.10]) for (const z of [2.92, 3.24]) box(x, z, 0, .06, .06, .62, C.white); box(6.84, 2.90, .62, .34, .42, .12, C.sun); foot.push([5.25, 2.98, 3.4, .26, .3]); box(5.35, 3.52, 0, .5, .24, .26, '#8c6a4e');

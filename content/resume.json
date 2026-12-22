@@ -62,8 +62,8 @@
    "place": "Gurugram",
    "claim": "A fraud check in 80 milliseconds.",
    "body": [
-    "I owned Fraud Fighter, an engine that checks about 20 lakh (2 million) transactions a day, each one while it is still going through.",
-    "Rules, machine learning scores and a language model work together. Alerts that need judgement still go to a person, but AI sorts them first, which cut our clients' review work by 30%."
+    "I owned Fraud Fighter, an engine that checks about 20 lakh (2 million) payments a day, each one while it is still going through. Rules, machine learning and a language model work together, and the harder cases still go to a person.",
+    "I ran a team of 8 to its first enterprise release, with access control and audit logs nobody can edit, and wrote the requirements for regulatory reports in India, the Philippines, Southeast Asia and the UK."
    ],
    "resume": [
     "Owned roadmap and architecture for Fraud Fighter: 20 lakh (2 million) transactions a day, 80 ms a check.",

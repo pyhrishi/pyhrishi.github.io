@@ -2,6 +2,7 @@
 import { KERB, C, rgb, rnd } from './world.js';
 import { home as makeHome } from './home.js';
 import { zintlr as makeZintlr } from './zintlr.js';
+import { zigram as makeZigram } from './zigram.js';
 const K = Object.fromEntries(Object.entries({ ...C, leaf: C.white, rust: C.white, black: '#1b2629', tyre: '#20282b', skin1: '#a8734f', skin2: '#7d5238', skin3: '#c08a62', hair: '#1f1a1a', green: '#2f9a5f', lime: '#4fd68a', red: '#ff5a47', amber: '#ffc53d', purple: '#7d3fa0', pave: '#a9b9b4' }).map(([k, v]) => [k, rgb(v)]));
 const SKIN = [K.skin1, K.skin2, K.skin3], WEAR = ['#e4573d', '#ffd15c', '#3a8fd0', '#fbfaf5', '#c94f8a', '#2f9a5f', '#7d3fa0', '#f0906a', '#2b3f6b', '#5fc4b0'].map(rgb), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, mixc = (a, b, k) => a.map((v, i) => mix(v, b[i], k)), sm = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 
@@ -37,9 +38,7 @@ export function life(put) {
 
   const zin = makeZintlr(put, person); zin.lanes = lanes;
 
-  /* ---------- Zigram: 23 coins a second, 80 ms each ---------- */
-  const bank = { draw(T, dt, S) { const f = S.focus === 'zigram', v = 2.6, rate = 23.15, gap = v / rate, y = KERB + .125, z = 3.11, gate = 6.98, n = Math.ceil(3.3 / gap), off = (T * v) % (gap * 111); for (let i = 0; i < n; i++) { const k = Math.floor(T * rate) - i, u = ((T * rate) % 1 + i) * gap, x = 8.6 - u; if (x < 5.28 || (!f && i % 2)) continue; const past = (gate - x) / v, ok = past > .08, bad = k % 41 === 0; if (bad && past > .08) { const w = clamp((past - .08) * 5); if (w >= 1) continue; put.cyl(mix(x, 5.6, sm(w)), y + Math.sin(w * 3.14) * .5, mix(z, 3.64, sm(w)), .058, .022, .058, K.red, 8); continue; } put.cyl(x, y, z, .052, .020, .052, ok ? K.lime : K.amber, 8); if (past > 0 && past < .16) put.glow(x, y + .02, z, .22, (ok ? K.lime : K.amber).map((q) => q * .5)); }
-      put.box(gate, KERB + .13, 3.11, .012, .30, .30, 0, K.sun, 3); put.glow(gate, KERB + .22, 3.11, .55, [.30, .24, .10]); person(5.32, KERB, 3.78, WEAR[2], 1, S, { s: 1.12 }); const p = Math.min(6, Math.floor((T * rate) / 41) % 7); for (let i = 0; i < p; i++) put.cyl(5.62, KERB + .19 + i * .022, 3.64, .05, .02, .05, K.red, 8); } };
+  const bank = makeZigram(put, person);
 
   /* ---------- Datahash: one queue or five doors ---------- */
   const doorX = (i) => 10.4 + .24 + i * .48, DZ = 7.62, line = [[11.6, 7.78], [11.6, 8.10], [10.35, 8.10], [10.35, 8.36], [12.75, 8.36], [12.75, 8.62], [10.35, 8.62], [10.35, 8.82], [12.9, 8.82]];

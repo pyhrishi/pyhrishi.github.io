@@ -24,7 +24,7 @@ export const css = (c) => `rgb(${c.map((v) => Math.round(Math.min(1, v) * 255)).
 
 const HEAD = '#version 300 es\nprecision highp float;precision highp int;';
 const POP = `uniform float I;const float B=${KERB};float pop(float d){if(d<=0.)return 1.;float t=clamp((I-d)/.62,0.,1.);if(t<=0.)return 0.;t-=1.;return 1.+t*t*(2.5*t+1.5);}`;
-const VMESH = `${HEAD}layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 c;layout(location=3)in vec4 a;uniform mat4 M,K;uniform vec4 G[8];${POP}
+const VMESH = `${HEAD}layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 c;layout(location=3)in vec4 a;uniform mat4 M,K;uniform vec4 G[12];${POP}
 out vec3 P,N,Q;out vec4 S;out vec2 U;flat out float E;
 void main(){vec3 q=p;float s=pop(a.w);int gi=int(a.z+.5);vec4 g=G[gi];float b=gi==1?.816:B;if(q.y>B-.001||a.z>.5)q.y=b+(q.y-b)*g.y*s+g.x;if(s<=.001||g.y<.01)q=vec3(0,-90,0);P=q;N=n;Q=c.rgb;E=c.a;U=a.xy;S=K*vec4(q+n*.022,1);gl_Position=M*vec4(q,1);}`;
 const VINST = `${HEAD}layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 o;layout(location=3)in vec4 s;layout(location=4)in vec4 c;layout(location=5)in float d;uniform mat4 M,K;uniform float T;${POP}
