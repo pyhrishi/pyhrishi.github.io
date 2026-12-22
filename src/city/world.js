@@ -7,7 +7,7 @@ export const C = { cream: '#f6e3c2', coral: '#f0795b', blue: '#5aa0c8', mint: '#
 // signs: one picture, cut into rows
 export const SIGNS = [['Media.net', C.white, '#b23a24'], ['Datahash', C.white, '#1f5c86'], ['Zigram', C.white, '#1f5c86'], ['Zintlr', C.white, '#14715a'], ['Bidgely', C.dark, C.sun], ['ಬೆಂಗಳೂರು', '#3b1d52', C.white, 1], ['ಚಹಾ', '#8a2d1c', '#ffe6a8', 1], ['ಬೇಕರಿ', '#8a2d1c', '#ffe6a8', 1], ['ಪುಸ್ತಕ', '#ffe6a8', '#1f5c86', 1], ['ಹೋಟೆಲ್', C.white, '#14715a', 1], ['Before', C.white, C.dark], ['After', C.dark, C.sun], ['Mangoes!', '#ffe6a8', '#b23a24'], ['ಬ್ಯಾಂಕ್', '#14494f', C.white, 1]];
 // groups move on their own: 1 house roof, 2 house front walls, 3 to 7 the five job buildings (for a little bounce)
-export const GROUP = { roof: 1, front: 2, bidgely: 3, zintlr: 4, zigram: 5, datahash: 6, medianet: 7, bankroof: 8, bankfront: 9 };
+export const GROUP = { roof: 1, front: 2, bidgely: 3, zintlr: 4, zigram: 5, datahash: 6, medianet: 7, bankroof: 8, bankfront: 9, deskroof: 10, deskfront: 11 };
 
 export function world() {
   const V = [], I = { box: [], ball: [], cyl: [] }, foot = [], lamps = [], glows = []; let g = 0, d = 0;
@@ -43,9 +43,12 @@ export function world() {
     for (const [f, a, e, s] of [['f', x + .85, 6, 10], ['s', z + .85, 7, 11]]) { const y0 = KERB + 2.02 * HK, y1 = KERB + 3.42 * HK; if (f === 'f') { raw(x + .12, z + 1.7, y0 - .05, 1.46, .05, y1 - y0 + .1, C.dark); front(a - .67, a + .67, y0, y1, z + 1.757, C.dark, e); } else { raw(x + 1.7, z + .12, y0 - .05, .05, 1.46, y1 - y0 + .1, C.dark); side(a - .67, a + .67, y0, y1, x + 1.757, C.dark, e); } sign(s, f, a, y1 + .075, f === 'f' ? z + 1.7 : x + 1.7, .56, .62); }
   });
   job('datahash', 17, () => {
-    const x = 10.4, z = 5.3; foot.push([x, z, 2.4, 2.3, 1.4]); box(x, z, 0, 2.4, 2.3, 1.3, C.cream); box(x - .04, z - .04, 1.3, 2.48, 2.38, .10, '#e6cda2'); wins(x, z, .72, 2.4, 2.3, .52, 9, 8, 1, 11); wins(x + 2.399, z, .05, 0, 2.3, .6, 0, 7, 1, 19);
+    const x = 10.4, z = 5.3, base = g; foot.push([x, z, 2.4, 2.3, 1.4]);
+    // the exchange floor, a back wall for the switchboard and a side wall that stay up
+    for (let i = 0; i < 15; i++) for (let j = 0; j < 14; j++) flat(x + .06 + i * .152, x + .06 + (i + 1) * .152, z + .06 + j * .1557, z + .06 + (j + 1) * .1557, KERB + .012, (i + j) % 2 ? '#d9b98a' : '#cfab78'); box(x, z, 0, 2.4, .07, 1.3, C.cream, '#d3a56c'); box(x, z, 0, .07, 2.3, 1.3, C.cream, '#d3a56c'); front(x + .07, x + 2.33, KERB + .012, KERB + .10, z + .074, '#8a4a14'); side(z + .07, z + 2.23, KERB + .012, KERB + .10, x + .074, '#8a4a14');
+    g = GROUP.deskfront; box(x, z + 2.23, 0, 2.4, .07, 1.3, C.cream, '#d3a56c'); box(x + 2.33, z, 0, .07, 2.3, 1.3, C.cream, '#d3a56c'); wins(x, z, .72, 2.4, 2.3, .52, 9, 8, 1, 11); wins(x + 2.399, z, .05, 0, 2.3, .6, 0, 7, 1, 19);
     for (let i = 0; i < 5; i++) { const a = x + .24 + i * .48; front(a - .13, a + .13, KERB, KERB + .34, z + 2.306, '#1c2f38'); front(a - .15, a + .15, KERB, KERB + .37, z + 2.303, C.white); flat(a - .13, a + .13, z + 2.31, z + 2.62, KERB + .008, [C.coral, C.sun, C.blue, C.mint, C.rose][i]); }
-    sign(1, 'f', x + 1.2, KERB + 1.42 * HK, z + 2.24, 1.15, 1.5); box(x + .1, z + .1, 1.4, .8, 1.5, .34, C.blue); box(x + 1.2, z + .2, 1.4, 1.0, .9, .72, C.blue); wins(x + 1.2, z + .2, 1.48, 1.0, .9, .56, 4, 4, 1, 47); cyl(x + 2.0, z + 1.7, 1.4, .26, .10, C.grey); cyl(x + 2.0, z + 1.7, 1.5, .05, .28, C.grey); inst('ball', x + 2.0, KERB + 1.92 * HK, z + 1.7, .20, .07, .20, C.white);
+    g = GROUP.deskroof; box(x - .04, z - .04, 1.3, 2.48, 2.38, .10, '#e6cda2'); sign(1, 'f', x + 1.2, KERB + 1.42 * HK, z + 2.24, 1.15, 1.5); box(x + .1, z + .1, 1.4, .8, 1.5, .34, C.blue); box(x + 1.2, z + .2, 1.4, 1.0, .9, .72, C.blue); wins(x + 1.2, z + .2, 1.48, 1.0, .9, .56, 4, 4, 1, 47); cyl(x + 2.0, z + 1.7, 1.4, .26, .10, C.grey); cyl(x + 2.0, z + 1.7, 1.5, .05, .28, C.grey); g = base;
   });
   job('zigram', 9, () => {
     const x = 5.6, z = .5, base = GROUP.zigram; foot.push([x, z, 2.3, 1.8, 1.4]); box(x - .12, z, 0, 2.54, 2.02, .10, C.grey); box(x - .05, z, .1, 2.4, 1.92, .10, '#dfe6e8');

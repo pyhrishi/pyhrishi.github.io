@@ -3,6 +3,7 @@ import { KERB, C, rgb, rnd } from './world.js';
 import { home as makeHome } from './home.js';
 import { zintlr as makeZintlr } from './zintlr.js';
 import { zigram as makeZigram } from './zigram.js';
+import { datahash as makeDatahash } from './datahash.js';
 const K = Object.fromEntries(Object.entries({ ...C, leaf: C.white, rust: C.white, black: '#1b2629', tyre: '#20282b', skin1: '#a8734f', skin2: '#7d5238', skin3: '#c08a62', hair: '#1f1a1a', green: '#2f9a5f', lime: '#4fd68a', red: '#ff5a47', amber: '#ffc53d', purple: '#7d3fa0', pave: '#a9b9b4' }).map(([k, v]) => [k, rgb(v)]));
 const SKIN = [K.skin1, K.skin2, K.skin3], WEAR = ['#e4573d', '#ffd15c', '#3a8fd0', '#fbfaf5', '#c94f8a', '#2f9a5f', '#7d3fa0', '#f0906a', '#2b3f6b', '#5fc4b0'].map(rgb), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, mixc = (a, b, k) => a.map((v, i) => mix(v, b[i], k)), sm = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 
@@ -40,16 +41,7 @@ export function life(put) {
 
   const bank = makeZigram(put, person);
 
-  /* ---------- Datahash: one queue or five doors ---------- */
-  const doorX = (i) => 10.4 + .24 + i * .48, DZ = 7.62, line = [[11.6, 7.78], [11.6, 8.10], [10.35, 8.10], [10.35, 8.36], [12.75, 8.36], [12.75, 8.62], [10.35, 8.62], [10.35, 8.82], [12.9, 8.82]];
-  const along = (s) => { for (let i = 1; i < line.length; i++) { const [a, b] = [line[i - 1], line[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (s <= l) return [mix(a[0], b[0], s / l), mix(a[1], b[1], s / l)]; s -= l; } return line.at(-1); };
-  const desk = { five: 0, tickets: 100, open: 0, next: 0, id: 36, crowd: Array.from({ length: 36 }, (_, i) => { const [x, z] = along(i * .235); return { x, z, i, d: -1 }; }),
-    draw(T, dt, S) { this.open += ((this.five ? 1 : 0) - this.open) * Math.min(1, dt * 5); this.tickets += ((this.five ? 20 : 100) - this.tickets) * Math.min(1, dt * 1.5); if (Math.abs(this.tickets - (this.five ? 20 : 100)) < .4) this.tickets = this.five ? 20 : 100;
-      for (let i = 0; i < 5; i++) { const o = i === 2 ? 1 : this.open; put.box(doorX(i), KERB + .30 * o, DZ + .012, .24, .32 * (1 - o * .86), .02, 0, i === 2 ? K.sun : K.brick); if (o > .5) put.disc(doorX(i), KERB + .012, DZ + .18, .20, .26, 0, [.30 * o * (.35 + S.night), .22 * o * (.35 + S.night), .10], 0); }
-      const cr = this.crowd; this.next -= dt; const rows = [0, 0, 0, 0, 0]; if (this.next <= 0) { this.next = this.five ? .16 : 1.7; const lead = this.five ? cr.find((p) => p.z < DZ + .30 && Math.abs(p.x - doorX(p.d)) < .1) : cr[0]; if (lead) lead.gone = 1; if (cr.length < (this.five ? 5 : 36)) { const i = this.id++; cr.push({ x: 13.7, z: 8.8, i, d: this.five ? i % 5 : -1, s: 0 }); } }
-      if (this.five && cr.length < 5 && this.next > .3) this.next = .3;
-      cr.forEach((p, k) => { if (this.five && p.d < 0) p.d = k % 5; if (!this.five) p.d = -1; let g; if (p.gone) g = [p.d < 0 ? 11.6 : doorX(p.d), DZ - .1]; else if (p.d >= 0) g = [doorX(p.d), DZ + .22 + rows[p.d]++ * .20]; else g = along(k * .235); const dx = g[0] - p.x, dz = g[1] - p.z, l = Math.hypot(dx, dz), v = Math.min(l, dt * (this.five ? 2.0 : 1.1)); if (l > .001) { p.x += dx / l * v; p.z += dz / l * v; } p.w = l > .02 ? 1 : 0; p.s = Math.min(1, (p.s ?? 1) + dt * 3); if (p.gone && p.z < DZ + .03) p.out = 1; person(p.x, KERB, p.z, WEAR[p.i % 10], p.i, S, { s: 1.05 * p.s, hop: p.w * Math.abs(Math.sin(T * 9 + p.i)) * .02 }); }); this.crowd = cr.filter((p) => !p.out);
-      const n = Math.round(this.tickets); for (let i = 0; i < n; i++) { const l = Math.floor(i / 20), a = i % 5, b = Math.floor((i % 20) / 5); put.box(13.12 + a * .135, KERB + l * .10, 7.72 + b * .165, .125, .095, .155, (rnd(i) - .5) * .16, [K.gold, rgb('#dca86a'), rgb('#f0c27a')][i % 3]); } } };
+  const desk = makeDatahash(put, person);
 
   /* ---------- Media.net: two hoardings, one race ---------- */
   const ads = { t: 9, race() { this.t = 0; }, draw(T, dt, S) { this.t += dt; const a = clamp(this.t / 4), b = clamp(this.t / 3), fl = (x) => (x > 0 && x < .5 ? 1 - x * 2 : 0); S.ads.set([a, b, fl(this.t - 4), fl(this.t - 3)]); const n = S.night; if (n > .2) { put.glow(1.55, KERB + 2.7 * .72, 7.5, 2.0, [.28 * n, .20 * n, .08 * n]); put.glow(2.55, KERB + 2.7 * .72, 6.45, 2.0, [.28 * n, .20 * n, .08 * n]); }

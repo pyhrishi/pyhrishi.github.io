@@ -83,13 +83,13 @@
    "place": "Remote",
    "claim": "Eight in ten support tickets, gone.",
    "body": [
-    "I split one-size-fits-all onboarding into five paths, one for each kind of user.",
-    "Developers got going 50% faster, completion rose 25%, and support tickets fell by 80%. Behind it sat 150+ connectors moving millions of events a day to Meta, Snap and Google.",
-    "I also shipped AI feedback analysis and a way to ask your data questions in plain words, for about 20,000 clients."
+    "I split one-size-fits-all onboarding into five paths, one for each kind of user. Developers got going 50% faster, completion rose 25%, and support tickets fell by 80%.",
+    "Behind it sat 150+ connectors moving millions of events a day to Meta, Snap and Google. I led the move from hand-built connector screens to ones drawn from settings, which took a new one from days to hours.",
+    "I also shipped a detector that spots falling match rates for about 20,000 clients, AI feedback analysis, and a way to ask your data questions in plain words."
    ],
    "resume": [
     "Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.",
-    "Scaled a platform with 150+ API connectors, moving millions of events a day to Meta, Snap and Google.",
+    "Scaled 150+ API connectors, moving millions of events a day; new connector screens went from days to hours.",
     "Shipped AI feedback analysis for 20,000 clients and a GPT-based PRD workflow that cut spec time 40%."
    ],
    "when": "2024 to 2026"

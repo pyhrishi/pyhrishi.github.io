@@ -28,7 +28,7 @@
 
 ### Datahash, Technical Product Manager (May 2024 to January 2026)
 - Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.
-- Scaled a platform with 150+ API connectors, moving millions of events a day to Meta, Snap and Google.
+- Scaled 150+ API connectors, moving millions of events a day; new connector screens went from days to hours.
 - Shipped AI feedback analysis for 20,000 clients and a GPT-based PRD workflow that cut spec time 40%.
 
 ### Media.net, Product Analyst (January 2021 to May 2024)

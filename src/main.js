@@ -38,14 +38,14 @@ function onframe(S, screen, fly) {
 
 /* ---------- start ---------- */
 async function start() {
-  const { createCity, probe, PIN: P, homeCard, zintlrCard, zigramCard } = await import('./city/index.js'); PIN = P; const kind = window.__gpu || probe();
+  const { createCity, probe, PIN: P, homeCard, zintlrCard, zigramCard, datahashCard } = await import('./city/index.js'); PIN = P; const kind = window.__gpu || probe();
   if (!kind) return document.body.classList.add('flat');
   // Without a real GPU a still picture stands in until someone actually does something.
   if (kind === 'soft') { document.body.classList.add('flat'); await new Promise((r) => ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'].forEach((e) => addEventListener(e, r, { once: true, passive: true }))); }
   await Promise.all([document.fonts.load('800 40px Baloo'), document.fonts.load('700 40px BalooKn', 'ಬ')]).catch(() => {});
   try { city = await createCity(canvas, { kind, still: calm, hour: bengaluru, area, onframe, onlapse: (h) => { clockBtn.classList.toggle('run', h != null); }, lean: () => lean }); } catch (e) { console.warn(e); }
   if (!city) return document.body.classList.add('flat');
-  document.body.classList.remove('flat'); canvas.classList.add('ready'); window.__city = city; act.bidgely = homeCard($('#bidgely'), city); act.zintlr = zintlrCard($('#zintlr'), city); act.zigram = zigramCard($('#zigram'), city); city.life.sky.on = () => sound.boom();
+  document.body.classList.remove('flat'); canvas.classList.add('ready'); window.__city = city; act.bidgely = homeCard($('#bidgely'), city); act.zintlr = zintlrCard($('#zintlr'), city); act.zigram = zigramCard($('#zigram'), city); act.datahash = datahashCard($('#datahash'), city); city.life.sky.on = () => sound.boom();
   const first = where(); if (first !== 'hero') { city.look(first, true); act[first]?.enter?.(); } else city.poke();
   new ResizeObserver(() => city.resize()).observe(canvas); $$('.act').forEach((a) => (a.hidden = false)); city.resize();
   const vis = new Set(), run = () => city.run(vis.size > 0 && !document.hidden), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); run(); }); [hero, ...stops].forEach((s) => io.observe(s)); document.addEventListener('visibilitychange', run);
@@ -73,8 +73,7 @@ const act = {
   bidgely: {},
   zintlr: {},
   zigram: {},
-  datahash: (() => { const el = $('#datahash'), b = $$('.seg .chip', el), n = $('#left'); let was = -1; b.forEach((c, i) => c.addEventListener('click', () => { const l = life(); if (!l) return; press(b, c); if (l.desk.five !== i) { l.desk.five = i; l.desk.next = 0; l.desk.crowd.forEach((p) => (p.gone = 0)); } used('Opened five doors'); i ? sound.doors() : sound.bad(); settle(); }));
-    return { enter() { settle(); }, frame() { const v = Math.round(life().desk.tickets); if (v !== was) n.textContent = was = v; } }; })(),
+  datahash: {},
   medianet: (() => { const el = $('#medianet'), b = $('.race', el), out = $('.tell', el); let on = false; const go = () => { const l = life(); if (!l) return; l.ads.race(); on = true; out.textContent = 'Loading both hoardings.'; }; b.addEventListener('click', () => { go(); used('Raced two ads'); sound.tick(); if (city.frozen) { settle(); } });
     return { enter() { if (!city.frozen) setTimeout(go, 900); }, frame() { if (on && life().ads.t >= 3 && out.dataset.s !== '1' && life().ads.t < 4) { out.dataset.s = '1'; out.textContent = 'After: loaded.'; sound.yes(); } if (on && life().ads.t >= 4) { on = false; out.dataset.s = ''; out.textContent = 'After finished in three quarters of the time.'; sound.tick(); } } }; })(),
 };
