@@ -2,6 +2,7 @@
 import { renderer, probe, skyAt, css } from './draw.js';
 import { life } from './life.js';
 export { homeCard } from './home.js';
+export { zintlrCard } from './zintlr.js';
 export { probe, skyAt, css };
 const lerp = (a, b, k) => a + (b - a) * k, ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // target, how much of the city to fit (width, height), turn, tilt, hour, rain
@@ -20,7 +21,7 @@ export const PIN = { medianet: [1.55, 3.66, 6.45], datahash: [11.6, 1.75, 6.5], 
 
 export async function createCity(view, o) {
   const soft = o.kind === 'soft', R = await renderer(view, { soft, still: o.still }); if (!R) return null; const L = life(R.put);
-  const S = { cam: { t: [7, .4, 7], zoom: 30, yaw: 45, pitch: 30, ax: 0, ay: 0 }, hour: 18, rain: 0, night: 0, groups: new Float32Array(32), ads: new Float32Array(4), intro: 0, T: 6, focus: '', open: 0, now: 0, light: null }; for (let i = 0; i < 8; i++) S.groups[i * 4 + 1] = 1;
+  const S = { cam: { t: [7, .4, 7], zoom: 30, yaw: 45, pitch: 30, ax: 0, ay: 0 }, hour: 18, rain: 0, night: 0, groups: new Float32Array(32), ads: new Float32Array(4), intro: 0, T: 6, focus: '', open: 0, en: .3, now: 0, light: null }; for (let i = 0; i < 8; i++) S.groups[i * 4 + 1] = 1;
   let frozen = o.still || soft, on = false, raf = 0, last = 0, scale = 1, slow = 0, good = 0, tries = 0, rate = 1, want = 1, W = 1, H = 1, shot = 'hero', fly = null, turn = 0, spin = 0, drag = false, hourOf = o.hour, lapse = 0, t0 = 0, queued = 0; const bounce = {};
   const frame = (name) => { const s = SHOTS[name], a = o.area(name, W, H), z = Math.min(a.w / s.w, a.h / s.h); return { t: s.t, zoom: z, yaw: s.yaw, pitch: s.pitch, ax: a.x + a.w / 2, ay: a.y + a.h / 2 }; };
   const over = {}, goal = (name) => ({ hour: over[name] ?? SHOTS[name].hour ?? hourOf(), rain: SHOTS[name].rain || 0 });
@@ -44,8 +45,8 @@ export async function createCity(view, o) {
   const poke = () => { if (!on && !queued) queued = requestAnimationFrame((t) => { queued = 0; if (fly) fly.t0 = -1e6; update(t, 0); }); };
   size(); Object.assign(S.cam, frame(shot)); S.hour = hourOf();
   const ray = (px, py) => { const c = S.cam, a = c.yaw * Math.PI / 180, p = c.pitch * Math.PI / 180, u = (px - c.ax) / c.zoom, v = (c.ay - py) / c.zoom, f = [Math.cos(p) * Math.sin(a), Math.sin(p), Math.cos(p) * Math.cos(a)], r = [Math.cos(a), 0, -Math.sin(a)], w = [-Math.sin(p) * Math.sin(a), Math.cos(p), -Math.sin(p) * Math.cos(a)]; return { o: [0, 1, 2].map((i) => c.t[i] + r[i] * u + w[i] * v + f[i] * 30), d: f.map((x) => -x) }; };
-  return { life: L, S, get frozen() { return frozen; }, get shot() { return shot; }, poke, settle, time(n, h) { over[n] = h; }, look: (n, cut) => { look(n, performance.now(), cut); poke(); }, resize() { size(); poke(); },
-    run(v) { if (frozen || v === on) return; on = v; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, rate(v) { want = v; }, bounce(k) { bounce[k] = performance.now(); poke(); }, lapse() { lapse = lapse ? 0 : performance.now(); if (!lapse) o.onlapse?.(null); return !!lapse; }, get lapsing() { return !!lapse; },
+  return { life: L, S, shots: SHOTS, get frozen() { return frozen; }, get shot() { return shot; }, poke, settle, time(n, h) { over[n] = h; }, look: (n, cut) => { look(n, performance.now(), cut); poke(); }, resize() { size(); poke(); },
+    run(v) { if (frozen || v === on) return; on = v; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, rate(v) { want = v; }, bounce(k) { bounce[k] = performance.now(); poke(); }, lapse() { lapse = lapse ? 0 : performance.now(); if (!lapse) o.onlapse?.(null); return !!lapse; }, get lapsing() { return !!lapse; }, rawstep(n) { on = false; for (let i = 0; i < n; i++) { R.begin(); S.now += 50; S.T += .05; L.step(S.T, .05, S); } o.onframe?.(S, R.screen, null); fly = null; queued = 0; requestAnimationFrame((t) => update(t, .001)); },
     drag(dx) { drag = true; turn = clamp(turn - dx * .22, -42, 42); }, drop(v) { drag = false; spin = clamp(-v * 130, -160, 160); },
     // what is under a finger: a job, the tea stall, the clock, or a vehicle to honk at
     pick(px, py) { const q = ray(px, py); let best = null, bt = 1e9; for (const k in BOX) { const [x, z, w, l, h] = BOX[k], lo = [x, 0, z], hi = [x + w, h, z + l]; let a = -1e9, b = 1e9; for (let i = 0; i < 3; i++) { const t1 = (lo[i] - q.o[i]) / q.d[i], t2 = (hi[i] - q.o[i]) / q.d[i]; a = Math.max(a, Math.min(t1, t2)); b = Math.min(b, Math.max(t1, t2)); } if (a <= b && a < bt) { bt = a; best = { building: k }; } } let m = null, md = Math.max(.35, 24 / S.cam.zoom); const t = q.o[1] / -q.d[1], gx = q.o[0] + q.d[0] * t, gz = q.o[2] + q.d[2] * t; for (const l of L.lanes) for (const c of l.cars) { const e = Math.hypot(c.x - gx, c.z - gz); if (e < md) { md = e; m = c; } } return m && !(best && bt < t - .8) ? { vehicle: m } : best; },

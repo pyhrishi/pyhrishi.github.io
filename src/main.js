@@ -10,7 +10,9 @@ let city = null, PIN = {}, jump = null;
 function area(name, W, H) {
   if (name === 'hero') { const short = H <= 560 && W >= 560; if (W < 900 && !short) { const t = $('.hero .say').offsetHeight + 40, h = H - t - 58; return { x: 0, y: 62, w: W, h: Math.max(220, h) }; } return { x: W * .37, y: 54, w: W * .63, h: H - 54 }; }
   if (name === 'sky') return wide() ? { x: W * .34, y: 0, w: W * .66, h: H } : { x: 0, y: 64, w: W, h: H * .59 - 64 };
-  return wide() || (H <= 560 && W >= 560) ? { x: Math.min(W * .42, 600), y: 70, w: W - Math.min(W * .42, 600) - 20, h: H - 100 } : { x: 0, y: 64, w: W, h: H * .57 - 72 };
+  if (wide() || (H <= 560 && W >= 560)) return { x: Math.min(W * .42, 600), y: 70, w: W - Math.min(W * .42, 600) - 20, h: H - 100 };
+  // on a phone the scene fills whatever the card leaves free
+  const c = $(`[data-shot="${name}"] .board-card`)?.getBoundingClientRect().top ?? H; return { x: 0, y: 64, w: W, h: clamp(c, H * .38, H * .59) - 72 };
 }
 
 /* ---------- the camera follows the page ---------- */
@@ -36,14 +38,14 @@ function onframe(S, screen, fly) {
 
 /* ---------- start ---------- */
 async function start() {
-  const { createCity, probe, PIN: P, homeCard } = await import('./city/index.js'); PIN = P; const kind = window.__gpu || probe();
+  const { createCity, probe, PIN: P, homeCard, zintlrCard } = await import('./city/index.js'); PIN = P; const kind = window.__gpu || probe();
   if (!kind) return document.body.classList.add('flat');
   // Without a real GPU a still picture stands in until someone actually does something.
   if (kind === 'soft') { document.body.classList.add('flat'); await new Promise((r) => ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'].forEach((e) => addEventListener(e, r, { once: true, passive: true }))); }
   await Promise.all([document.fonts.load('800 40px Baloo'), document.fonts.load('700 40px BalooKn', 'ಬ')]).catch(() => {});
   try { city = await createCity(canvas, { kind, still: calm, hour: bengaluru, area, onframe, onlapse: (h) => { clockBtn.classList.toggle('run', h != null); }, lean: () => lean }); } catch (e) { console.warn(e); }
   if (!city) return document.body.classList.add('flat');
-  document.body.classList.remove('flat'); canvas.classList.add('ready'); window.__city = city; act.bidgely = homeCard($('#bidgely'), city); city.life.sky.on = () => sound.boom();
+  document.body.classList.remove('flat'); canvas.classList.add('ready'); window.__city = city; act.bidgely = homeCard($('#bidgely'), city); act.zintlr = zintlrCard($('#zintlr'), city); city.life.sky.on = () => sound.boom();
   const first = where(); if (first !== 'hero') { city.look(first, true); act[first]?.enter?.(); } else city.poke();
   new ResizeObserver(() => city.resize()).observe(canvas); $$('.act').forEach((a) => (a.hidden = false)); city.resize();
   const vis = new Set(), run = () => city.run(vis.size > 0 && !document.hidden), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); run(); }); [hero, ...stops].forEach((s) => io.observe(s)); document.addEventListener('visibilitychange', run);
@@ -69,9 +71,7 @@ const press = (list, on) => list.forEach((b) => b.setAttribute('aria-pressed', S
 const life = () => city?.life, settle = () => city?.settle();
 const act = {
   bidgely: {},
-  zintlr: (() => { const el = $('#zintlr'), b = $$('.seg .chip', el), bars = $$('.wait i', el), team = $('.team', el), out = $('.tell', el);
-    const set = (fast) => { press(b, b[fast]); const l = life(); if (l) { l.leads.fast = fast; l.leads.at.forEach((q, i) => (q.t = -i * .3)); } bars[0].parentElement.classList.toggle('dim', !!fast); bars[1].parentElement.classList.toggle('dim', !fast); settle(); };
-    b.forEach((c, i) => c.addEventListener('click', () => { set(i); used('Answered some leads'); i ? sound.yes() : sound.tick(); })); team.addEventListener('click', () => { const l = life(); if (l) l.leads.wave = performance.now(); out.textContent = '3 in product, 7 engineers, 1 designer and 3 in QA. That\'s the team of 14 waving.'; used('Met the team'); [523, 587, 659, 784].forEach((f, i) => sound.tone(f, .14, 'triangle', .05, 0, i * .12)); }); return { enter() { settle(); } }; })(),
+  zintlr: {},
   zigram: (() => { const el = $('#zigram'), r = $('input', el), o = $('output', el), n = $('#count'), t0 = performance.now(); let last = 0, k = 1;
     const set = () => { const v = +r.value / 100; k = Math.pow(60, v); o.textContent = k < 1.5 ? 'Real speed' : `${Math.round(k)} times slower`; r.setAttribute('aria-valuetext', o.textContent); city?.rate(1 / k); };
     r.addEventListener('input', () => { set(); used('Slowed the city down'); sound.tone(700 - r.value * 4, .05, 'sine', .04); }); $('.slow', el).addEventListener('click', () => { const from = +r.value, to = from > 50 ? 0 : 100; used('Slowed the city down'); sound.tone(to ? 500 : 200, .6, 'sine', .08, to ? 120 : 520); tween(calm ? 1 : 900, (q) => { r.value = from + (to - from) * q; set(); }).then(() => ($('.slow', el).textContent = to ? 'Back to real speed' : 'Slow the city down')); });

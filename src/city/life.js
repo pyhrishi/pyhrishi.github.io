@@ -1,6 +1,7 @@
 // Everything that moves: traffic that stops at signals, people, the metro, and the five jobs.
 import { KERB, C, rgb, rnd } from './world.js';
 import { home as makeHome } from './home.js';
+import { zintlr as makeZintlr } from './zintlr.js';
 const K = Object.fromEntries(Object.entries({ ...C, leaf: C.white, rust: C.white, black: '#1b2629', tyre: '#20282b', skin1: '#a8734f', skin2: '#7d5238', skin3: '#c08a62', hair: '#1f1a1a', green: '#2f9a5f', lime: '#4fd68a', red: '#ff5a47', amber: '#ffc53d', purple: '#7d3fa0', pave: '#a9b9b4' }).map(([k, v]) => [k, rgb(v)]));
 const SKIN = [K.skin1, K.skin2, K.skin3], WEAR = ['#e4573d', '#ffd15c', '#3a8fd0', '#fbfaf5', '#c94f8a', '#2f9a5f', '#7d3fa0', '#f0906a', '#2b3f6b', '#5fc4b0'].map(rgb), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, mixc = (a, b, k) => a.map((v, i) => mix(v, b[i], k)), sm = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 
@@ -34,15 +35,7 @@ export function life(put) {
 
   const home = makeHome(put, person);
 
-  /* ---------- Zintlr: leads wait, the tower answers ---------- */
-  const spots = [[3.25, 1.75, 1.0], [3.2, 1.75, 5.85], [1.1, 1.35, 8.2], [3.25, 1.3, 7.75], [6.3, 1.45, 3.1], [2.2, .35, 4.35]], ROLES = ['product', 'product', 'product', 'eng', 'eng', 'eng', 'eng', 'eng', 'eng', 'eng', 'design', 'qa', 'qa', 'qa'], RC = { product: K.sun, eng: rgb('#3a8fd0'), design: rgb('#e4573d'), qa: rgb('#2f9a5f') };
-  const leads = { fast: 1, wave: -9, at: Array.from({ length: 6 }, (_, i) => ({ t: -i * .62, w: 0, st: 0 })),
-    draw(T, dt, S) { const f = S.focus === 'zintlr', top = [1.6, KERB + 4.55 * .72, 1.5];
-      ROLES.forEach((r, i) => { const x = .52 + (i % 7) * .30, z = 2.86 + Math.floor(i / 7) * .34, h = (S.now - this.wave) / 1000 - i * .07, hop = h > 0 && h < 1.5 ? Math.abs(Math.sin(h * 6.28)) * .16 * (1 - h / 1.6) : 0; person(x, KERB, z, RC[r], i, S, { s: 1.12, hop }); });
-      for (let i = 0; i < 3; i++) { const u = (T * .7 + i / 3) % 1; put.disc(top[0], top[1] + .02, top[2], .12 + u * .75, .12 + u * .75, 0, [.55 * (1 - u), .46 * (1 - u), .2 * (1 - u)], 0, 1); } if (!f) return;
-      const wait = this.fast ? 1.95 : 3; this.at.forEach((q, i) => { q.t += dt; const [x, y, z] = [spots[i][0], KERB + spots[i][1] * .72 * 1.02, spots[i][2]], t = q.t; if (t < 0) return; const send = .5, done = send + wait, h = t < done ? clamp(t / 3.5) : clamp(done / 3.5) * (1 - sm((t - done - .9) / .4)), c = t < done ? K.amber : K.lime; if (t > done + 1.5) { q.t = -.25 - rnd(i + Math.floor(T)) * .5; return; }
-        const a = sm(t / .25); put.box(x, y, z, .11 * a, h * 1.35 + .02, .11 * a, 0, c, 8); put.ball(x, y + h * 1.35 + .12, z, .085 * a * (h > .02 ? 1 : 0), .085 * a * (h > .02 ? 1 : 0), .085 * a * (h > .02 ? 1 : 0), c, 3); put.glow(x, y + h * 1.35 + .12, z, .5 * a, c.map((v) => v * .35 * (h > .02 ? 1 : 0)));
-        const arc = (u, k) => { for (let j = 0; j < 9; j++) { const v = u - j * .028; if (v < 0 || v > 1) continue; put.glow(mix(x, top[0], v), mix(y + h * 1.35, top[1], v) + Math.sin(v * 3.14) * .55, mix(z, top[2], v), .16 - j * .012, k.map((m) => m * (1 - j / 9))); } }; if (t < send + .25) arc(t / send, K.amber); if (t > done - .45 && t < done + .2) arc(1 - (t - done + .45) / .45, K.lime); }); } };
+  const zin = makeZintlr(put, person); zin.lanes = lanes;
 
   /* ---------- Zigram: 23 coins a second, 80 ms each ---------- */
   const bank = { draw(T, dt, S) { const f = S.focus === 'zigram', v = 2.6, rate = 23.15, gap = v / rate, y = KERB + .125, z = 3.11, gate = 6.98, n = Math.ceil(3.3 / gap), off = (T * v) % (gap * 111); for (let i = 0; i < n; i++) { const k = Math.floor(T * rate) - i, u = ((T * rate) % 1 + i) * gap, x = 8.6 - u; if (x < 5.28 || (!f && i % 2)) continue; const past = (gate - x) / v, ok = past > .08, bad = k % 41 === 0; if (bad && past > .08) { const w = clamp((past - .08) * 5); if (w >= 1) continue; put.cyl(mix(x, 5.6, sm(w)), y + Math.sin(w * 3.14) * .5, mix(z, 3.64, sm(w)), .058, .022, .058, K.red, 8); continue; } put.cyl(x, y, z, .052, .020, .052, ok ? K.lime : K.amber, 8); if (past > 0 && past < .16) put.glow(x, y + .02, z, .22, (ok ? K.lime : K.amber).map((q) => q * .5)); }
@@ -77,7 +70,7 @@ export function life(put) {
     for (let i = 0; i < 30; i++) { const u = (T * .7 + i / 30) % 1, a = i * 2.4, r = u * .36; put.ball(7.95 + Math.cos(a) * r, KERB + .16 + u * 1.15 - u * u * 1.32, 7.75 + Math.sin(a) * r, .015, .02, .015, rgb('#d8f4fa'), 8); }
     put.glow(1.6, KERB + 4.75 * .72, 1.5, .7, [.9, .25, .2].map((v) => v * (Math.sin(T * 3) > .3 ? .8 : .1))); };
 
-  return { home, leads, bank, desk, ads, tea, sky, lanes,
+  return { home, zintlr: zin, bank, desk, ads, tea, sky, lanes,
     honk(m, now) { m.hop = now; },
-    step(T, dt, S) { traffic(T, dt, S); metro(T, dt, S); for (const w of walkers) { w.u += w.v * dt; const [x, z] = ring(w.b, w.u); person(x, KERB, z, w.wear, w.i, S, { s: w.s, hop: Math.abs(Math.sin(T * 7 + w.i)) * .012 }); } extras(T, S); home.draw(T, dt, S); leads.draw(T, dt, S); bank.draw(T, dt, S); desk.draw(T, dt, S); ads.draw(T, dt, S); tea.draw(T, dt, S); sky.draw(S.now, S.cam.zoom); } };
+    step(T, dt, S) { traffic(T, dt, S); metro(T, dt, S); for (const w of walkers) { w.u += w.v * dt; const [x, z] = ring(w.b, w.u); person(x, KERB, z, w.wear, w.i, S, { s: w.s, hop: Math.abs(Math.sin(T * 7 + w.i)) * .012 }); } extras(T, S); home.draw(T, dt, S); zin.draw(T, dt, S); bank.draw(T, dt, S); desk.draw(T, dt, S); ads.draw(T, dt, S); tea.draw(T, dt, S); sky.draw(S.now, S.cam.zoom); } };
 }

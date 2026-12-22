@@ -14,11 +14,11 @@
 - Product manager for UtilityAI Pro, which runs Bidgely's AI models inside a utility's own cloud.
 
 ### Zintlr, Senior Technical Product Manager (August to October 2026)
-- Took Bhoomi CRM to market and cut lead response time by 35%.
-- Led a team of 14 and raised its release pace by 50% with Claude Code workflows.
-- Took discovery from weeks to days with clickable Claude Code prototypes.
-- Architected Zinbit, a B2B2B platform for enterprise clients, and launched AI calling and an AI coach.
-- Owned go-to-market, pricing, packaging and segmentation for the B2B data products.
+- Led the product division, a team of 14, across a B2B2B data platform, a CRM and a sales dashboard.
+- Forward deployed with enterprise clients: a 400-dimension data portal, onboarding time cut by 85%.
+- Led product for an AI layer giving a bank's relationship managers one view of 500+ accounts.
+- Took Bhoomi CRM to market, cutting lead response time 35%; launched AI calling and an AI coach.
+- Took discovery from weeks to days with Claude Code prototypes and raised release pace by 50%.
 
 ### Zigram, AI Product Manager (January to July 2026)
 - Owned roadmap and architecture for Fraud Fighter: 20 lakh (2 million) transactions a day, 80 ms a check.
