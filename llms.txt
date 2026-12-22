@@ -4,6 +4,10 @@
 
 - [Website](https://pyhrishi.github.io/)
 - [One-page résumé](https://pyhrishi.github.io/resume/)
+- [The numbers, explained](https://pyhrishi.github.io/numbers/)
+- [How I work](https://pyhrishi.github.io/method/)
+- [Skills and study map](https://pyhrishi.github.io/skills/)
+- [Projects](https://pyhrishi.github.io/projects/)
 - [LinkedIn](https://www.linkedin.com/in/hrishikeshsarode)
 - [GitHub](https://github.com/pyhrishi)
 - [Email](mailto:mail.sarodehrishi21@gmail.com)
@@ -11,9 +15,15 @@
 ## Experience
 
 ### Bidgely, Senior Product Manager, UtilityAI Pro (December 2026 to now)
+
+Full story: https://pyhrishi.github.io/work/bidgely/
+
 - Product manager for UtilityAI Pro, which runs Bidgely's AI models inside a utility's own cloud.
 
 ### Zintlr, Senior Technical Product Manager (August to October 2026)
+
+Full story: https://pyhrishi.github.io/work/zintlr/
+
 - Led the product division, a team of 14, across a B2B2B data platform, a CRM and a sales dashboard.
 - Forward deployed with enterprise clients: a 400-dimension data portal, onboarding time cut by 85%.
 - Led product for an AI layer giving a bank's relationship managers one view of 500+ accounts.
@@ -21,17 +31,26 @@
 - Took discovery from weeks to days with Claude Code prototypes and raised release pace by 50%.
 
 ### Zigram, AI Product Manager (January to July 2026)
+
+Full story: https://pyhrishi.github.io/work/zigram/
+
 - Owned roadmap and architecture for Fraud Fighter: 20 lakh (2 million) transactions a day, 80 ms a check.
 - Shipped AI alert triage with a human in the loop, cutting client review work by 30%.
 - Fed production telemetry (latency percentiles, throughput, error budgets) into the engineering backlog.
 - Launched the enterprise MVP, with access control and tamper-proof audit logs, with a team of 8.
 
-### Datahash, Technical Product Manager (May 2024 to January 2026)
+### Datahash, Technical Product Manager (May 2024 to December 2025)
+
+Full story: https://pyhrishi.github.io/work/datahash/
+
 - Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.
-- Scaled 150+ connectors to millions of events a day; cut new connector builds from days to hours.
+- Built the connectors platform to 90+ live integrations; cut new connector builds from days to hours.
 - Shipped AI feedback analysis for 20,000 clients and a GPT-based PRD workflow that cut spec time 40%.
 
-### Media.net, Product Analyst (January 2021 to May 2024)
+### Media.net, Product Analyst (February 2021 to May 2024)
+
+Full story: https://pyhrishi.github.io/work/medianet/
+
 - Cut global ad rendering latency by 25% using distributed tracing and SQL log analysis.
 - Replaced manual reports with automated pipelines and self-serve dashboards, cutting turnaround by 60%.
 - Defined and tracked performance metrics for real-time bidding and header bidding systems.
@@ -48,4 +67,4 @@
 
 ## Education
 
-- B.Tech, Computer Science and Engineering, Mumbai University, 2016 to 2020
+- B.Tech, Computer Engineering, Mumbai University, 2016 to 2020

@@ -40,8 +40,9 @@
    "place": "Bengaluru",
    "claim": "I took the product to the customer.",
    "body": [
-    "I led the product division across a B2B2B data platform, the Bhoomi CRM, an AI layer for bankers and Zintlr's own sales dashboard.",
-    "Most of it happened at clients' desks. I built clickable prototypes in Claude Code with them in the room, so working out what they needed took days, not weeks."
+    "I led the product division across Zinbit, a B2B2B platform used by Jio BlackRock, the Bhoomi CRM for property firms like Gopalan Enterprises, an AI layer for bankers, and Zintlr's own sales dashboard.",
+    "Most of it happened at clients' desks. I built clickable prototypes in Claude Code with them in the room, so working out what they needed took days, not weeks.",
+    "I also launched AI voice calling and an AI coach, and owned positioning, pricing and packaging."
    ],
    "resume": [
     "Led the product division, a team of 14, across a B2B2B data platform, a CRM and a sales dashboard.",
@@ -78,30 +79,30 @@
    "company": "Datahash",
    "title": "Technical Product Manager",
    "start": "2024-05",
-   "end": "2026-01",
-   "dates": "May 2024 to January 2026",
+   "end": "2025-12",
+   "dates": "May 2024 to December 2025",
    "place": "Remote",
    "claim": "New connectors in hours, not days.",
    "body": [
-    "Datahash had 150+ connectors moving millions of events a day to Meta, Snap and Google. I led the move from hand-built connector screens to ones drawn from settings, which took a new one from days to hours.",
-    "I also shipped a detector that spots falling match rates for about 20,000 clients, AI feedback analysis, and a way to ask your data questions in plain words.",
+    "I built the connectors platform end to end, to 90+ live integrations sending millions of events a day to Meta, Snap, Google and more. I also led the move from hand-built connector screens to ones drawn from settings, which took a new one from days to hours.",
+    "I launched the Meta Conversions API Gateway and Signals, and shipped a detector that spots falling match rates for about 20,000 clients, AI feedback analysis, and a way to ask your data questions in plain words.",
     "And I split one-size-fits-all onboarding into five paths, one for each kind of user. Developers got going 50% faster, completion rose 25%, and support tickets fell by 80%."
    ],
    "resume": [
     "Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.",
-    "Scaled 150+ connectors to millions of events a day; cut new connector builds from days to hours.",
+    "Built the connectors platform to 90+ live integrations; cut new connector builds from days to hours.",
     "Shipped AI feedback analysis for 20,000 clients and a GPT-based PRD workflow that cut spec time 40%."
    ],
-   "when": "2024 to 2026"
+   "when": "2024 to 2025"
   },
   {
    "id": "medianet",
    "company": "Media.net",
    "title": "Product Analyst",
-   "start": "2021-01",
+   "start": "2021-02",
    "end": "2024-05",
-   "dates": "January 2021 to May 2024",
-   "place": "Remote",
+   "dates": "February 2021 to May 2024",
+   "place": "Mumbai",
    "claim": "25% less waiting for every ad.",
    "body": [
     "Every time a page opens, bidders compete for its ad space in about a second. I defined and tracked the numbers behind those auctions, for real-time bidding and header bidding.",
@@ -321,7 +322,7 @@
    "items": [
     [
      "APIs and connectors",
-     "150+ at Datahash"
+     "90+ live integrations at Datahash"
     ],
     [
      "Event pipelines",
@@ -356,7 +357,7 @@
  ],
  "education": [
   {
-   "degree": "B.Tech, Computer Science and Engineering",
+   "degree": "B.Tech, Computer Engineering",
    "school": "Mumbai University",
    "dates": "2016 to 2020"
   }
@@ -442,8 +443,8 @@
    "scale"
   ],
   [
-   "150+",
-   "connectors, moving millions of events a day",
+   "90+",
+   "live integrations, moving millions of events a day",
    "datahash",
    "scale"
   ],

@@ -45,13 +45,13 @@ main{position:relative}
 .hero .say{position:absolute;left:var(--pad);right:var(--pad);bottom:max(22px,env(safe-area-inset-bottom));color:#fff;user-select:text;-webkit-user-select:text}.sky-bot .hero .say{color:var(--ink)}
 .hero h1{font-size:clamp(2.7rem,12.2vw,5.4rem);line-height:.92;max-width:8.2em}.hero .lead{margin-top:10px;font-size:1.0625rem;line-height:1.45;max-width:44ch}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hero .acts .btn{flex:1}.hero .btn:not(.line){background:var(--sun);color:var(--ink)}
-.pin{position:absolute;left:0;top:0;background:#fff;color:var(--ink);font:700 .9375rem/1 var(--display);padding:12px 11px 8px;border-radius:9px;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .3s}.pin::after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50%;border:7px solid transparent;border-top-color:#fff;border-bottom:0}.pin::before{content:"";position:absolute;inset:-8px -4px}.pin.on{opacity:1;pointer-events:auto}.pin:hover{background:var(--sun)}.pin:hover::after{border-top-color:var(--sun)}
+.pin{position:absolute;left:0;top:0;background:#fff;color:var(--ink);font:700 .9375rem/1 var(--display);padding:12px 11px 8px;border-radius:9px;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;gap:7px}.pin img{width:24px;height:24px;margin:-9px 0 -5px -4px}.pin::after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50%;border:7px solid transparent;border-top-color:#fff;border-bottom:0}.pin::before{content:"";position:absolute;inset:-8px -4px}.pin.on{opacity:1;pointer-events:auto}.pin:hover{background:var(--sun)}.pin:hover::after{border-top-color:var(--sun)}
 .flat .pin{display:none}
 
 /* one stop for each job: the city shows through on top, the board follows */
 .stop{position:relative;padding:59svh 0 clamp(20px,6vw,40px);touch-action:pan-y}
 .board-card{position:relative;margin:0 clamp(8px,2vw,var(--pad));background:var(--white);border-radius:20px;overflow:hidden}
-.sign{background:var(--c);color:var(--on,#fff);padding:13px 20px 8px;font:800 1.5rem/1 var(--display);display:flex;justify-content:space-between;gap:12px;align-items:baseline}.sign span{font-weight:600;font-size:1rem;white-space:nowrap}
+.sign{background:var(--c);color:var(--on,#fff);padding:13px 20px 8px;font:800 1.5rem/1 var(--display);display:flex;justify-content:space-between;gap:12px;align-items:center}.sign b{display:flex;align-items:center;gap:11px}.sign img{width:40px;height:40px;border-radius:9px;margin:-6px 0 -1px;background:#fff}.board-card .full{margin-top:18px;width:100%}.sign span{font-weight:600;font-size:1rem;white-space:nowrap}
 .in{padding:18px 20px 24px}.in h3{font-size:clamp(1.9rem,7.6vw,2.5rem)}.act{margin-top:16px;display:grid;gap:12px}.act .btn{width:100%}
 .meta{margin-top:20px;font-weight:600;line-height:1.4}.in .t{margin-top:10px}.tell{font-weight:600;line-height:1.35;min-height:2.7em}
 .tally{display:flex;align-items:baseline;gap:9px;line-height:1.25}.tally b{font:800 2.5rem/1 var(--display);min-width:1.32em}.tally b{flex:none}.tally b.w{min-width:0}

@@ -6,6 +6,7 @@ import { SIGNALS } from './src/city/payments.js';
 import { PLACES } from './src/city/signals.js';
 import { STEPS, SLOW } from './src/city/auction.js';
 import { createHash } from 'node:crypto';
+import { buildPages, PAGES } from './pages.mjs';
 // a made-up shopper, and the real SHA-256 of their details
 const HASH = Object.fromEntries([['email', 'asha@example.com'], ['phone', '910000000000']].map(([k, v]) => [k, [k === 'phone' ? '+91 00000 00000' : v, createHash('sha256').update(v).digest('hex').slice(0, 18) + '…']]));
 
@@ -26,9 +27,9 @@ pushes = pushes.filter((p) => known.has(p.name));
 
 /* scripts: a small one that boots, then the city, then each section when it is close */
 await rm('assets', { recursive: true, force: true });
-const js = await build({ entryPoints: ['src/main.js'], bundle: true, splitting: true, minify: true, format: 'esm', target: ['safari16.4', 'chrome111', 'firefox115'], outdir: 'assets', entryNames: 'app.[hash]', chunkNames: '[name].[hash]', metafile: true,
+const js = await build({ entryPoints: { app: 'src/main.js', pages: 'src/pages.js' }, bundle: true, splitting: true, minify: true, format: 'esm', target: ['safari16.4', 'chrome111', 'firefox115'], outdir: 'assets', entryNames: '[name].[hash]', chunkNames: '[name].[hash]', metafile: true,
   plugins: [{ name: 'glsl', setup(b) { b.onLoad({ filter: /city\/draw\.js$/ }, async (a) => ({ contents: (await readFile(a.path, 'utf8')).replace(/`#version 300 es[\s\S]*?`/g, (m) => { const l = m.replace(/\/\/.*$/gm, '').split('\n').map((x) => x.trim()).filter(Boolean); return l.map((x, i) => x + (/[;{},]$/.test(x) && x[0] !== '#' && l[i + 1]?.[0] !== '#' ? '' : '\n')).join(''); }), loader: 'js' })); } }] });
-const entry = Object.entries(js.metafile.outputs).find(([, o]) => o.entryPoint)[0];
+const out = (f) => Object.entries(js.metafile.outputs).find(([, o]) => o.entryPoint === f)[0], entry = out('src/main.js');
 const shared = js.metafile.outputs[entry].imports.filter((i) => i.kind === 'import-statement').map((i) => i.path);
 const size = Object.values(js.metafile.outputs).reduce((t, o) => t + o.bytes, 0);
 
@@ -66,7 +67,7 @@ const ACTS = {
 };
 const PAINT = { bidgely: ['#ffd15c', '#14262e'], zintlr: ['#14715a'], zigram: ['#1f5c86'], datahash: ['#8a4a14'], medianet: ['#b23a24'] };
 const claim = (r) => esc(r.claim).replace('Day {day}.', 'I\'ve just moved in.');
-const roles = D.roles.map((r) => `<article class="stop" id="${r.id}" data-shot="${r.id}" aria-labelledby="${r.id}-h"><div class="board-card" style="--c:${PAINT[r.id][0]}${PAINT[r.id][1] ? `;--on:${PAINT[r.id][1]}` : ''}"><p class="sign">${esc(r.company)}<span>${esc(r.when)}</span></p><div class="in"><h3 id="${r.id}-h">${claim(r)}</h3>${ACTS[r.id]}<p class="meta">${esc(r.title)}<br>${esc(r.dates)}, ${esc(r.place)}</p>${r.body.map((p) => `<p class="t">${esc(p)}</p>`).join('')}</div></div></article>`).join('\n');
+const roles = D.roles.map((r) => `<article class="stop" id="${r.id}" data-shot="${r.id}" aria-labelledby="${r.id}-h"><div class="board-card" style="--c:${PAINT[r.id][0]}${PAINT[r.id][1] ? `;--on:${PAINT[r.id][1]}` : ''}"><p class="sign"><b><img src="./logos/${r.id}.webp" width="40" height="40" alt="">${esc(r.company)}</b><span>${esc(r.when)}</span></p><div class="in"><h3 id="${r.id}-h">${claim(r)}</h3>${ACTS[r.id]}<p class="meta">${esc(r.title)}<br>${esc(r.dates)}, ${esc(r.place)}</p>${r.body.map((p) => `<p class="t">${esc(p)}</p>`).join('')}<a class="btn line full" href="./work/${r.id}/">Open the full ${esc(r.company)} story</a></div></div></article>`).join('\n');
 
 const company = Object.fromEntries(D.roles.map((r) => [r.id, r.company]));
 const flaps = (v) => { const t = v.replace('-', '−'); return `<span class="v num${t.length > 5 ? ' long' : ''}" aria-hidden="true">${[...t].map((c) => `<i data-c="${c}"${c === ' ' ? ' class="s"' : ''}>${c}</i>`).join('')}</span><span class="vh">${v.replace('-', 'minus ').replace('+', v[0] === '+' ? 'plus ' : ' plus')} </span>`; };
@@ -124,7 +125,7 @@ ${shared.map((f) => `<link rel="modulepreload" href="./${f}">`).join('')}<script
 <nav aria-label="Main"><a class="nav wide" href="#work">Work</a><a class="nav wide" href="#skills">Skills</a><a class="nav wide" href="#built">Built</a><a class="nav wide" href="#contact">Contact</a><a class="nav" href="./resume/">Résumé</a></nav>
 <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="currentColor"/><path class="wv" d="M15 9q2 3 0 6M17.500 6.500q4 5.500 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mu" d="M15.500 9.500l5 5M20.500 9.500l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
 <main id="top">
-<section class="hero" aria-label="Introduction">${D.roles.map((r) => `<a class="pin" href="#${r.id}" data-id="${r.id}">${esc(r.company)}</a>`).join('')}
+<section class="hero" aria-label="Introduction">${D.roles.map((r) => `<a class="pin" href="#${r.id}" data-id="${r.id}"><img src="./logos/${r.id}.webp" width="24" height="24" alt="">${esc(r.company)}</a>`).join('')}
   <div class="say"><h1>${esc(D.headline)}</h1><p class="lead">${esc(D.intro)}</p><div class="acts"><a class="btn" href="#work">See the work</a><a class="btn line" href="./resume/">One-page résumé</a></div></div></section>
 <section id="work" aria-labelledby="work-h"><h2 class="vh" id="work-h">Work</h2>
 ${roles}</section>
@@ -161,14 +162,18 @@ ${D.roles.map((r) => `<section class="job"><div class="h"><h3>${esc(r.company)}<
 await mkdir('resume', { recursive: true });
 await writeFile('resume/index.html', r1);
 
+/* the detail pages */
+const pcss = await min(await readFile('src/pages.css', 'utf8'));
+const pageBytes = await buildPages({ D, head, css: pcss, mark, script: out('src/pages.js'), paint: PAINT });
+
 /* 404 */
 await writeFile('404.html', `${head('/', 'Wrong turn', 'That page does not exist.', '404.html', css)}<meta name="robots" content="noindex"></head><body style="background:#10303a;color:#fff"><main style="min-height:100svh;display:grid;align-content:center;padding:24px;gap:14px;justify-items:start"><h2>Wrong turn</h2><p>There's no page here. The link may have a typo.</p><a class="btn sun" href="/">Back to the city</a></main></body></html>`);
 
 /* for machines */
 await writeFile('icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#10303a"/><g transform="translate(9 7)"><path d="M2 2h9v10h11q6 0 6 6v14h-9V21h-8v11H2z" fill="#fff"/><path d="M5 6h3v4H5zM22 17h3v4h-3z" fill="#ffd15c"/><path d="M5 14h3v4H5z" fill="#7fa3ab"/></g></svg>`);
-await writeFile('llms.txt', `# ${D.name}\n\n> ${D.title}, ${D.location}. ${D.summary}\n\n- [Website](${D.url})\n- [One-page résumé](${D.url}resume/)\n- [LinkedIn](${D.linkedin})\n- [GitHub](${D.github})\n- [Email](mailto:${D.email})\n\n## Experience\n\n${D.roles.map((r) => `### ${r.company}, ${r.title} (${r.dates})\n${r.resume.map((b) => `- ${b}`).join('\n')}`).join('\n\n')}\n\n## Projects\n\n${D.projects.map((p) => `- ${p.url ? `[${p.name}](${p.url})` : `${p.name} (private)`}: ${p.text}`).join('\n')}\n\n## Education\n\n${D.education.map((e) => `- ${e.degree}, ${e.school}, ${e.dates}`).join('\n')}\n`);
+await writeFile('llms.txt', `# ${D.name}\n\n> ${D.title}, ${D.location}. ${D.summary}\n\n- [Website](${D.url})\n- [One-page résumé](${D.url}resume/)\n- [The numbers, explained](${D.url}numbers/)\n- [How I work](${D.url}method/)\n- [Skills and study map](${D.url}skills/)\n- [Projects](${D.url}projects/)\n- [LinkedIn](${D.linkedin})\n- [GitHub](${D.github})\n- [Email](mailto:${D.email})\n\n## Experience\n\n${D.roles.map((r) => `### ${r.company}, ${r.title} (${r.dates})\n\nFull story: ${D.url}work/${r.id}/\n\n${r.resume.map((b) => `- ${b}`).join('\n')}`).join('\n\n')}\n\n## Projects\n\n${D.projects.map((p) => `- ${p.url ? `[${p.name}](${p.url})` : `${p.name} (private)`}: ${p.text}`).join('\n')}\n\n## Education\n\n${D.education.map((e) => `- ${e.degree}, ${e.school}, ${e.dates}`).join('\n')}\n`);
 await writeFile('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${D.url}sitemap.xml\n`);
 const today = new Date().toISOString().slice(0, 10);
-await writeFile('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${D.url}</loc><lastmod>${today}</lastmod></url><url><loc>${D.url}resume/</loc><lastmod>${today}</lastmod></url></urlset>`);
+await writeFile('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${D.url}</loc><lastmod>${today}</lastmod></url>${[...PAGES, 'resume/'].map((p) => `<url><loc>${D.url}${p}</loc><lastmod>${today}</lastmod></url>`).join('')}</urlset>`);
 await writeFile('.nojekyll', '');
-console.log(`index.html ${(html.length / 1024).toFixed(1)} KB, script ${(size / 1024).toFixed(1)} KB in ${Object.keys(js.metafile.outputs).length} files, résumé ${(r1.length / 1024).toFixed(1)} KB`);
+console.log(`index.html ${(html.length / 1024).toFixed(1)} KB, script ${(size / 1024).toFixed(1)} KB in ${Object.keys(js.metafile.outputs).length} files, résumé ${(r1.length / 1024).toFixed(1)} KB, 9 detail pages ${(pageBytes / 1024).toFixed(0)} KB`);
