@@ -3,7 +3,7 @@ name: Rebuild the site
 on:
   push:
     branches: [main]
-    paths: ['content/**', 'src/**', 'build.mjs', 'tools/**']
+    paths: ['content/**', 'src/**', 'build.mjs', 'pages.mjs', 'logos/**', 'tools/**']
   workflow_dispatch:
 permissions:
   contents: write
