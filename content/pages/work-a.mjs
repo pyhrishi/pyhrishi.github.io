@@ -1,5 +1,6 @@
 // Bidgely and Zintlr, in detail.
 import { p, ul, h, ch, fig, flow, table, nums, terms, links, tools, code, cards, bars, team, note, lab } from '../kit.mjs';
+import { evening, question, record, phonecall } from './trails.mjs';
 
 export const bidgely = {
   lead: 'I joined on 21 December 2026 to work on UtilityAI Pro. This page explains the product and what I bring to it. My own results will go here when there are some.',
@@ -19,10 +20,12 @@ export const bidgely = {
         ['Solar panels', 'The line sinks through the day and can go below zero', 'The home becomes a small power station'],
         ['Washing machine', 'A lump with a rough edge as the drum turns', 'Flexible, if the price makes it worth waiting'],
       ], 'General shapes, not Bidgely\'s internal rules. You can guess them yourself in the city, with the roof on.')),
+    ch('Follow one evening', p('From a number on a gate to a decision about a street. Go through it one step at a time.'), evening),
     ch('What UtilityAI Pro is', p('Many utilities would rather not send their data to anyone else\'s cloud. So [UtilityAI Pro](https://www.bidgely.com/utilityai-pro) goes to them. The same models run inside the utility\'s own environment, next to its data, and nothing has to leave.'),
       flow('How UtilityAI Pro fits together', [['The utility\'s data', 'Meter readings, customer records and grid records, already in its own cloud', '', '#5aa0c8'], ['Bidgely\'s models', 'Appliance breakdown, EV detection, load forecasting, who is likely to join which programme', 'Run in place', '#d99100'], ['One shared layer', 'Results as ordinary tables, plus an MCP server that AI assistants can ask', '', '#2f9a5f'], ['The tools people use', 'Copilot, Claude, ChatGPT, dashboards, the CRM, grid systems', '', '#7d3fa0']], 'Drawn from Bidgely\'s public product page.'),
       p('It can be installed from the AWS, Azure or Google Cloud marketplace, on Snowflake or Databricks, or on the utility\'s own servers. It was [announced in October 2025](https://www.businesswire.com/news/home/20251023257654/en).'),
       tools(['Snowflake', 'Snowflake'], ['Databricks', 'Databricks'], ['Google Cloud', 'Google Cloud'], 'AWS', 'Azure', ['MCP', 'Model Context Protocol'], ['Claude', 'Claude'], 'ChatGPT', 'Copilot')),
+    ch('Asking the grid a question', p('Once the results sit in one place, an assistant can ask them things in plain words. Here is what I think a good answer sounds like, and why.'), question),
     ch('What makes a product like this hard', p('Software you host yourself has one version and one set of problems. Software that lives in your customers\' clouds has as many as you have customers. These are the questions that decide whether it works:'),
       cards([['Whose data shape?', 'No two utilities store a meter reading the same way. Setup has to absorb that without a custom project each time.', '#1f5c86'], ['Which version is where?', 'A better model is only better once it is running at the customer, so upgrades have to be boring and safe.', '#2f9a5f'], ['How do you see a fault?', 'You can\'t look at data you promised never to take. Health signals have to say enough without saying too much.', '#d9472f'], ['Who can ask what?', 'Once an AI assistant can query every meter, access rules matter more than the model.', '#7d3fa0'], ['What does it cost to run?', 'It runs on the customer\'s cloud bill, so an efficient model is a feature they can feel.', '#d99100'], ['Can they build on it?', 'Data scientists at the utility should be able to extend it, not just look at it.', '#14715a']])),
     ch('What I bring to it', p('I didn\'t plan it this way, but my last four jobs were each a piece of this one.'),
@@ -61,6 +64,7 @@ export const zintlr = {
       fig('zintlr-fund', 'A glass tower whose windows are lighting up, with people arriving outside', 'In the city, every window of this tower is one of the 400 dimensions.', 'zintlr'),
       h('Running in someone else\'s building'), p('It ran **on-premises**, on the client\'s own servers. That changes a product manager\'s job. You can\'t log in to look. A fix isn\'t live when you ship it, it is live when they install it. So the setup, the error messages and the logs become features, because they are all your customer has when something goes wrong at night.'),
       nums([['-85%', 'time to get a client onboarded', 'What used to be typed and chased by hand arrived already filled in and checked.'], ['60%', 'onboarding retention', 'The share who stayed with it after onboarding.']])),
+    ch('Follow one new customer', p('Here is a company signing up through a portal like Zinbit, one step at a time.'), record),
     ch('Bhoomi: a CRM for people who sell property', p('When someone asks about a flat, they have usually asked three other builders too. Whoever calls back first gets to show theirs. So the number that matters is **lead response time**: from "I\'m interested" to a person answering.'),
       flow('What happens to one enquiry', [['It arrives', 'From a portal, an ad, a hoarding or a walk-in', '', '#1f5c86'], ['It finds an owner', 'By project, language and who is free', '', '#d99100'], ['Someone replies', 'With the right plan and price in front of them', '35% sooner', '#d9472f'], ['A site visit', 'Booked, reminded, followed up', '', '#2f9a5f'], ['A booking', 'And a record of what it took', '', '#14715a']]),
       fig('zintlr-site', 'A half-built block of flats with a working crane beside the glass tower', 'The property developer\'s stop. Compare the wait before and with Bhoomi.', 'zintlr'),
@@ -78,6 +82,7 @@ export const zintlr = {
         ['The lookup is slow', 'Other systems have bad days', 'Say something useful, then give up gracefully after a set time'],
         ['The agent isn\'t sure', 'Some questions need a person', 'Hand over, with the whole conversation attached'],
       ]),
+      h('One call, line by line'), phonecall,
       p('**The AI coach** worked on the other side of the call. It helped the human sellers, by reading what was said and pointing at what to do differently next time.')),
     ch('An AI layer for bankers', p('A relationship manager at a bank looks after a long list of companies and has one pair of hands. This product put more than 500 corporate accounts in a single view, and answered the question they start each day with: **who should I call today, and why?**'),
       fig('zintlr-bank', 'A field of 500 small blocks in front of a bank, five of them glowing', 'Five hundred accounts. Five are worth a call today. Tap to score them again.', 'zintlr'),

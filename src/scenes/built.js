@@ -148,4 +148,24 @@ export const built = {
     });
     const mv = (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; s.kick(); }; cv.addEventListener('pointermove', mv); cv.addEventListener('pointerdown', (e) => { mv(e); used('Shook the canopy'); }); cv.addEventListener('pointerleave', () => { mx = my = -9; });
   },
+
+  /* AI Leader Library: 954 topics, one book each, shelved in the order of the curriculum */
+  async shelf(el) {
+    const cv = el.querySelector('canvas'), read = el.querySelector('.read'), first = read.innerHTML, PART = [64, 56, 86, 107, 74, 33, 72, 91, 48, 57, 45, 45, 40, 40, 36, 36, 24], HUE = ['#1f5c86', '#3aa6dd', '#7d3fa0', '#d9472f', '#14715a', '#2f9a5f', '#d99100', '#e4573d', '#8a4a14', '#b23a24', '#5aa0c8', '#c94f8a', '#5a6fd0', '#4b7380', '#2b3f6b', '#c98a3c', '#5fa58c'];
+    const rnd = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); }, B = []; PART.forEach((n, p) => { for (let i = 0; i < n; i++) { const k = B.length; B.push({ p, w: .62 + rnd(k) * .8, h: .70 + rnd(k + 5000) * .24, up: 0 }); } });
+    let L = null, w0 = 0, h0 = 0, pick = -1, t0 = 0, T = null, last = 0; const total = B.reduce((a, b) => a + b.w, 0);
+    const lay = (W, H) => { const bw = Math.sqrt(W * H / (B.length * 1.02 * 7.4)), R = Math.max(4, Math.round(H / (bw * 7.4))), rh = H / R; let c = 0; B.forEach((b) => { const r = Math.min(R - 1, Math.floor(c / total * R)), x = (c / total * R - r) * (W - 12) + 6; b.r = r; b.x = x; b.W = b.w / total * R * (W - 12); b.y = (r + 1) * rh - Math.max(3, rh * .09); b.H = (rh * .91) * b.h; c += b.w; }); L = { R, rh }; };
+    const s = stage(cv, (x, W, H, t) => {
+      if (W !== w0 || H !== h0) { w0 = W; h0 = H; lay(W, H); } if (!t0) t0 = last = t; const dt = Math.min(50, t - last) / 1000; last = t; const k = calm ? 9 : (t - t0) / 900; let busy = k < 2;
+      x.fillStyle = '#3d2417'; x.fillRect(0, 0, W, H);
+      B.forEach((b, i) => { const want = i === pick ? 1 : 0; b.up = calm ? want : b.up + (want - b.up) * Math.min(1, dt * 16); if (Math.abs(want - b.up) > .01) busy = true; const inn = clamp((k - b.r / L.R - b.x / W * .5) * 3); if (!inn) return; const h = b.H * inn, y = b.y - h - b.up * L.rh * .16; x.fillStyle = HUE[b.p]; x.fillRect(b.x, y, b.W - .7, h); if (b.W > 3.4) { x.fillStyle = 'rgba(255,255,255,.34)'; x.fillRect(b.x + b.W * .2, y + h * .16, b.W * .5, Math.max(1, h * .07)); } });
+      x.fillStyle = '#a86a3c'; for (let r = 1; r <= L.R; r++) x.fillRect(0, r * L.rh - Math.max(3, L.rh * .09), W, Math.max(3, L.rh * .09));
+      if (pick >= 0) { const b = B[pick], bw = Math.max(9, b.W * 1.7), cx = clamp(b.x + b.W / 2, bw / 2 + 2, W - bw / 2 - 2), h = b.H * (1 + .18 * b.up), y = b.y - h - b.up * L.rh * .10; x.fillStyle = '#ffd15c'; x.fillRect(cx - bw / 2 - 2, y - 2, bw + 4, h + 4); x.fillStyle = HUE[b.p]; x.fillRect(cx - bw / 2, y, bw, h); x.fillStyle = 'rgba(255,255,255,.7)'; x.fillRect(cx - bw * .3, y + h * .16, bw * .6, Math.max(2, h * .07)); }
+      s.play(busy);
+    });
+    const label = () => { if (!T || pick < 0) return; const q = T[pick]; read.innerHTML = ''; read.append(q[0]); const m = document.createElement('small'); m.textContent = q[1]; read.append(m); };
+    const load = async () => { if (T) return; T = null; const A = JSON.parse(await text('atlas.json')); T = A.flatMap((p) => p[2].flatMap((m) => m[2].map((a) => [a[0], `${p[1]}, ${m[0]}`]))); label(); }; let asked = false;
+    const move = (e) => { if (!L) return; if (!asked) { asked = true; load(); } const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, row = clamp(Math.floor((e.clientY - r.top) / L.rh), 0, L.R - 1); let b = -1, bd = 1e9; B.forEach((q, i) => { if (q.r === row) { const d = Math.abs(q.x + q.W / 2 - mx); if (d < bd) { bd = d; b = i; } } }); if (b !== pick) { pick = b; if (T) label(); else read.innerHTML = first; s.kick(); } };
+    cv.addEventListener('pointerdown', () => used('Took a book down')); cv.addEventListener('pointermove', move); cv.addEventListener('pointerdown', move);
+  },
 };

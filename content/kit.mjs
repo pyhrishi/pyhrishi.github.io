@@ -23,3 +23,7 @@ export const bars = (label, rows, unit = '', note = '') => { const top = Math.ma
 export const team = (rows) => { let i = 0; const c = ['#e4573d', '#1f6fa8', '#7d3fa0', '#2f9a5f', '#d99100']; return `<figure class="team">${rows.map(([n, t], k) => `<div style="--c:${c[k]}"><span aria-hidden="true">${Array.from({ length: n }, () => { i++; return '<i></i>'; }).join('')}</span><b>${n} ${md(t)}</b></div>`).join('')}</figure>`; };
 export const note = (t) => `<p class="note">${md(t)}</p>`;
 export const lab = (id, html = '') => `<div class="lab" data-lab="${id}">${html}</div>`;
+
+// "follow one of these": the whole story is in the page, and the script turns it into one step at a time
+export const trail = (what, small, steps) => `<div class="trail" data-steps="${steps.length}" role="group" aria-label="Follow ${esc(what)}"><ol>${steps.map((s, i) => `<li${i ? '' : ' class="on"'}><div class="say"><p class="at">${md(s.at)}</p><h3>${md(s.t)}</h3><p>${md(s.x)}</p></div><div class="rec"><dl>${s.rec.map(([a, b]) => `<div><dt>${md(a)}</dt><dd>${md(b)}</dd></div>`).join('')}</dl></div><div class="think"><p><b>What can go wrong</b>${md(s.bad)}</p><p><b>What I'd ask</b>${md(s.ask)}</p></div></li>`).join('')}</ol><p class="small">${md(small)}</p></div>`;
+export const chat = (label, rows, small) => `<figure class="chat"><ol aria-label="${esc(label)}">${rows.map(([who, t, n]) => `<li class="${who}"><p>${md(t)}</p>${n ? `<small>${md(n)}</small>` : ''}</li>`).join('')}</ol><figcaption>${md(small)}</figcaption></figure>`;

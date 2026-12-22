@@ -1,5 +1,6 @@
 // Zigram, Datahash and Media.net, in detail.
 import { p, ul, h, ch, fig, flow, table, nums, terms, links, tools, code, cards, bars, team, note, lab } from '../kit.mjs';
+import { payment, sale, slow } from './trails.mjs';
 
 export const zigram = {
   lead: 'I built Fraud Fighter from a blank page to its first enterprise release. It checks about 20 lakh payments a day, each in 80 milliseconds, and leaves the hard ones to a person.',
@@ -13,6 +14,7 @@ export const zigram = {
       flow('One payment, start to finish', [['Arrives', 'Who, to whom, how much, from which phone', '', '#5aa0c8'], ['Gets context', 'How does this compare with this person\'s own past?', 'Usually the slowest part', '#1f5c86'], ['Meets the rules', 'Clear-cut things a bank must always stop or flag', '', '#d99100'], ['Meets the model', 'Many weak signs, weighed together', '', '#7d3fa0'], ['Checks its company', 'Is this account linked to ones that went bad?', '', '#d9472f'], ['Gets an answer', 'Pass, review or block, with the reasons', '', '#2f9a5f']], 'How real-time fraud engines work in general. Zigram describes [Fraud Fighter\'s own approach](https://www.zigram.tech/what-is-fraud-monitoring/) as rules, machine learning and graph intelligence together, ending in pass, review or block.'),
       lab('blink', '<h3>How long is 80 milliseconds?</h3><p>Tap to flash the light for exactly that long, then compare it with a blink, which takes about 300.</p>'),
       fig('zigram-speed', 'Coins passing a gate in front of a bank in the rain, turning from gold to green', 'At this rate a new payment arrives about 23 times a second, all day and all night.', 'zigram')),
+    ch('Follow one payment', p('This one is suspicious, but only just. Go through it one step at a time and decide what you would have done.'), payment),
     ch('Why rules alone aren\'t enough', p('Rules are easy to explain and easy to fool. "Stop anything over ₹50,000" catches a thief once. After that they send ₹49,900, and you\'re left stopping honest people buying sofas.'),
       fig('zigram-rules', 'The fraud engine room with its roof off, payments on a belt and customers waiting at a counter', 'Try it: pick from five rules and catch 16 of 20 frauds without stopping 20 honest people. No mix of rules can do it.', 'zigram'),
       table(['', 'Rules', 'A model', 'A language model'], [
@@ -63,6 +65,7 @@ export const datahash = {
       lab('hash', '<h3>Scramble an email</h3><p>Type anything. This is the real SHA-256, done on your own device. Nothing is sent anywhere.</p>'),
       p('I also shipped upgrades to the plumbing underneath. They cut repeated API calls and made partners\' side of the connection more reliable, and fewer enterprise accounts switched their integrations off.'),
       tools(['Meta', 'Meta'], ['Google Ads', 'Google Ads'], ['Snapchat', 'Snapchat'], ['TikTok', 'TikTok'], 'LinkedIn', ['Reddit', 'Reddit'], ['X', 'X'], ['Shopify', 'Shopify'], ['HubSpot', 'HubSpot'], 'Salesforce', ['Snowflake', 'Snowflake'], ['Google Tag Manager', 'Google Tag Manager'])),
+    ch('Follow one sale', p('From an ad on Tuesday to the credit on Saturday, one step at a time. There are ten chances to lose it.'), sale),
     ch('A new screen in hours, not days', p('Every connector needs a setup screen, and every screen was built by hand. They were all nearly the same, which is the most tiring kind of different. So we stopped drawing screens and started **describing** them. A short file says what a connector needs, and one piece of code draws the screen from it.'),
       lab('config', '<h3>Change the file, watch the screen</h3><p>This is a small working version of the idea. Switch things on and off.</p>'),
       note('Building a new connector\'s screen went from days to hours.'),
@@ -126,6 +129,7 @@ where  day = '2023-03-14'
 group  by step
 order  by was_blocking desc, slow_ms desc`, 'The shape of the question I kept asking, not a real query. Sorting by what was blocking, not by what was longest, is the whole trick.'),
       note('Found and fixed in the codebase. Loading got 25% faster.')),
+    ch('Follow one complaint', p('This is what the work feels like from the inside: somebody says a thing is slow, and you go looking.'), slow),
     ch('Reports that write themselves', p('Every week, people waited for numbers someone else had to pull by hand. I automated the heavy manual steps and built dashboards on our Hive-based database and internal BI tools, so anyone could answer their own question.'),
       flow('Before, and after', [['Before', 'Ask, wait, get a file, spot a mistake, ask again', '', '#d9472f'], ['Automate', 'The same query, run on time and checked', '', '#d99100'], ['Open it up', 'A page with filters instead of a file', '', '#1f5c86'], ['After', 'Look it up yourself', '60% sooner', '#2f9a5f']])),
     ch('The numbers an ad business runs on', table(['Number', 'What it asks', 'How it is worked out'], [

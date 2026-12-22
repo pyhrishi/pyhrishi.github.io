@@ -1,5 +1,6 @@
 // The pages behind the numbers, the way of working, the skills and the projects.
 import { p, ul, h, ch, fig, flow, table, nums, terms, links, tools, code, cards, bars, note, lab, icon, md, esc, slug } from '../kit.mjs';
+import { clinic } from './trails.mjs';
 
 /* ---------- every number, explained ---------- */
 const EX = [
@@ -21,9 +22,29 @@ const EX = [
   ['400', 'zintlr', 'dimensions per record', 'Facts the platform could add to a company\'s name.', 'Matched on the company\'s registration number, then filled and checked.', 'dots:400'],
   ['14', 'zintlr', 'people on the team', 'Three in product, seven engineers, one designer and three in QA.', 'I led the three product people directly and worked alongside the rest.', 'people'],
 ];
+// what would make each number less good than it looks
+const CATCH = [
+  'Quick is no use if people leave afterwards. Of those onboarded, 60% stayed.',
+  'Fewer tickets can mean people gave up quietly. Onboarding completion rose by 25% with the same rebuild, so they hadn\'t.',
+  'When everyone can run a report, two people can run it differently. Shared definitions have to come first.',
+  'A quick draft can hide a shallow one. The time saved belongs in the edge cases.',
+  'A fast reply that says nothing doesn\'t count. The visit booked afterwards is the better test.',
+  'Less reading can mean more misses. So you also check a sample of what was ranked low.',
+  'An average can improve while the oldest phones stay slow. Look at the slow end as well as the middle.',
+  'Shipping more often can just mean breaking more often. Count the releases that had to be undone.',
+  'A test message isn\'t a customer. What counts is the first real one.',
+  'Cutting questions from a form moves this too, if you don\'t mind missing the answers later.',
+  'One number hides the queue. The slowest payment in a hundred matters more than the typical one.',
+  'A daily total says nothing about the worst minute, and the worst minute is when systems fail.',
+  'Clients aren\'t all one size. A few big ones can carry most of the data.',
+  'A long list can include ones nobody uses. This counts only the live ones.',
+  'A longer list isn\'t the win. If it doesn\'t change who gets called, it is only a list.',
+  'Nobody needs 400 facts at once. The skill is in which five to show first.',
+  'Headcount isn\'t output. It is here so you can judge the size of the job.',
+];
 export const ANCHOR = (at, v) => { const e = EX.find((x) => x[1] === at && x[0] === v); if (!e) throw new Error(`No explanation for ${v} at ${at}`); return slug(at + '-' + e[2]); };
 const PLACE = { zintlr: 'Zintlr', zigram: 'Zigram', datahash: 'Datahash', medianet: 'Media.net' }, INK = { zintlr: '#14715a', zigram: '#1f5c86', datahash: '#8a4a14', medianet: '#b23a24' };
-const one = ([v, at, t, what, how, pic]) => `<article class="big" id="${slug(at + '-' + t)}" style="--c:${INK[at]}"><h3><b class="num">${v.replace('-', '−')}</b>${esc(t)}</h3><div><p><b>What it is.</b> ${md(what)}</p><p><b>How it moved.</b> ${md(how)}</p>${Array.isArray(pic) ? bars(t, [[pic[0], pic[1], '#9fb6ba'], [pic[2], pic[3], INK[at]]]) : pic === 'blink' ? lab('blink', '<p>Tap to flash the light for exactly 80 ms, then compare it with a blink.</p>') : pic === 'rate' ? lab('rate', '<p>Payments since you opened this page, at that rate:</p>') : pic === 'people' ? '' : `<canvas class="dots-c" data-n="${pic.split(':')[1]}" data-c="${INK[at]}" role="img" aria-label="${pic.split(':')[1]} dots"></canvas>`}<a class="from" href="%B%work/${at}/"><img src="%B%logos/${at}.webp" width="32" height="32" alt="" loading="lazy">The ${PLACE[at]} story</a></div></article>`;
+const one = ([v, at, t, what, how, pic]) => `<article class="big" id="${slug(at + '-' + t)}" style="--c:${INK[at]}"><h3><b class="num">${v.replace('-', '−')}</b>${esc(t)}</h3><div><p><b>What it is.</b> ${md(what)}</p><p><b>How it moved.</b> ${md(how)}</p><p><b>The catch to look for.</b> ${md(CATCH[EX.findIndex((e) => e[1] === at && e[2] === t)])}</p>${Array.isArray(pic) ? bars(t, [[pic[0], pic[1], '#9fb6ba'], [pic[2], pic[3], INK[at]]]) : pic === 'blink' ? lab('blink', '<p>Tap to flash the light for exactly 80 ms, then compare it with a blink.</p>') : pic === 'rate' ? lab('rate', '<p>Payments since you opened this page, at that rate:</p>') : pic === 'people' ? '' : `<canvas class="dots-c" data-n="${pic.split(':')[1]}" data-c="${INK[at]}" role="img" aria-label="${pic.split(':')[1]} dots"></canvas>`}<a class="from" href="%B%work/${at}/"><img src="%B%logos/${at}.webp" width="32" height="32" alt="" loading="lazy">The ${PLACE[at]} story</a></div></article>`;
 export const numbers = () => ({
   title: 'Seventeen numbers, explained', lead: 'What each one measures, how it moved, and what it looks like. Percentages are drawn with "before" set to 100, because the change is the honest part to compare.',
   desc: 'Every number on Hrishikesh Sarode\'s résumé, with what it measures, how it moved and a picture of it.', c: '#10303a', sign: 'The numbers',
@@ -64,6 +85,7 @@ order  by min(step_order)`, 'An example. The last column is the one people forge
     ch('Measure, then go again', p('Shipping is the middle. I pick the number before we build, along with the one that tells on us if we cheat.'),
       table(['If the goal is', 'I watch', 'And the one that catches cheating'], [['Get people started', 'Time to the first useful result', 'How many are still here in week four'], ['Fewer support tickets', 'Tickets per active customer', 'People leaving without asking'], ['Faster answers', 'p95, not the average', 'Mistakes per thousand'], ['Better AI', 'Share of drafts accepted unchanged', 'Drafts corrected later']]),
       note('At Datahash, onboarding completion rose by 25%. If the number hasn\'t moved, it isn\'t finished.')),
+    ch('All five stops, once', p('It is easier to see on a small problem. This one is about a waiting room.'), clinic),
     ch('What I need from a team', cards([['Engineers early', 'In the first conversation, not the handover. They know which half is cheap.', '#1f5c86'], ['Design with real data', 'The longest name in the database, not "John Smith"', '#d9472f'], ['One place for decisions', 'What we chose, and what we turned down', '#d99100'], ['Disagreement', 'In the room, before it ships, with evidence', '#2f9a5f']])),
   ],
 });
@@ -77,12 +99,55 @@ const MORE = {
   'Go-to-market': 'Who it is for, how they hear about it, and why they\'d switch.', B2B2B: 'Two customers in a row, and both have to win.', 'Pricing and packaging': 'Charging along whatever grows when the customer does.', 'Customer segmentation': 'Choosing who to disappoint.', Positioning: 'One sentence a buyer can repeat to their boss.', 'P&L forecasting': 'What it earns, what it costs, and when those cross.', 'Sales enablement': 'The story, the demo and the honest answer to "why not them?"', Compliance: 'Turning a rulebook into something a system can do.',
   'APIs and connectors': 'How systems shake hands, and what happens when one lets go.', 'Event pipelines': 'Moving millions of small facts without losing or doubling any.', 'Real-time bidding': 'An auction for one view of one page, over in about a second.', 'Server-side tracking': 'Telling ad platforms about a sale from the server, with consent.', 'Config-driven UI': 'Describing screens instead of drawing them.', 'Access and audit logs': 'Who may see what, and proof of who did.', 'Reading code': 'Enough to ask engineers better questions and to prototype for real.', 'QA and releases': 'Making shipping boring.',
 };
+// the usual mistake with each one
+const TRAP = {
+  'Roadmaps': 'A list of features with dates isn\'t one. It should say what changes, and for whom.',
+  'PRDs': 'Leaving out what you are not building. People will assume it.',
+  'Onboarding and activation': 'Counting sign-ups. Nobody ever got value from signing up.',
+  'Prioritisation': 'Letting the loudest customer stand in for the typical one.',
+  'Forward-deployed work': 'Building something only that one client could ever use.',
+  'User research': 'Asking "would you use this?" People are kind, so they say yes.',
+  'Prototyping': 'Falling in love with it. It is there to be thrown away.',
+  'Competitive analysis': 'Comparing lists of features instead of asking why people switched.',
+  'Fraud detection': 'Celebrating the fraud you caught without counting the honest people you stopped.',
+  'Human in the loop': 'Someone who approves four hundred things a day isn\'t really checking any of them.',
+  'RAG': 'Blaming the model when the search brought back the wrong page.',
+  'LLM evals': 'Scoring answers before anyone has read a hundred of them.',
+  'AI voice calling': 'Making it clever before making it quick.',
+  'Scoring models': 'A score with no reason beside it. Nobody acts on one.',
+  'Agents and MCP': 'Giving an agent every tool you have. Fewer, clearer ones work better.',
+  'Vector databases': 'Expecting one to find an exact code or name. Plain search is better at that.',
+  'SQL': 'A join that quietly counts some rows twice.',
+  'Funnel metrics': 'Fixing the step with the biggest drop, when it was the one before that confused them.',
+  'Distributed tracing': 'Shortening the longest bar when nothing was waiting for it.',
+  'Runtime telemetry': 'Watching the average. The pain is in the slowest one in a hundred.',
+  'Anomaly detection': 'One threshold for everybody, when each customer has their own normal.',
+  'Dashboards': 'Twenty charts and no answer. Start from the question.',
+  'Root cause analysis': '"Human error" is where to start asking, not where to stop.',
+  'Data enrichment': 'Filling a gap with a confident wrong fact. Blank is better.',
+  'Go-to-market': 'Launching to everyone at once, so it is for nobody in particular.',
+  'B2B2B': 'Pleasing the company that pays and forgetting the people who use it.',
+  'Pricing and packaging': 'Naming plans after what you built, not the job they do.',
+  'Customer segmentation': 'Grouping by size when the real difference is how they work.',
+  'Positioning': 'Claiming to be better at everything. Pick one thing.',
+  'P&L forecasting': 'Forgetting that an AI feature costs money every time it is used.',
+  'Sales enablement': 'A forty-slide deck. A good demo and three honest answers go further.',
+  'Compliance': 'Leaving it to the end, when it means rebuilding.',
+  'APIs and connectors': 'Assuming the other side will answer. Plan for the day it doesn\'t.',
+  'Event pipelines': 'Trying again without a way to spot the same event twice.',
+  'Real-time bidding': 'Waiting for one more bid while the reader leaves.',
+  'Server-side tracking': 'Treating it as a way round consent. It isn\'t one.',
+  'Config-driven UI': 'A file so flexible that it turns into a programming language.',
+  'Access and audit logs': 'Hiding a button and calling it security. Check on the server.',
+  'Reading code': 'Thinking it makes you the engineer.',
+  'QA and releases': 'A release nobody can undo at 2 am.',
+};
 const where = (t) => { const k = Object.keys(WORK).find((n) => t.includes(n)); return k ? `<a href="%B%work/${WORK[k]}/">${k}</a>` : t.includes('Canopy') ? '<a href="%B%projects/#canopy">Canopy</a>' : ''; };
 export const skills = (D) => ({
-  title: 'Skills, where I used them, and what I\'m studying', lead: 'Forty skills with what each one means and where it was put to work. After that, the tools, and the 17-part curriculum I study from.',
+  title: 'Skills, where I used them, and what I\'m studying', lead: 'Forty skills: what each one means, where it was put to work, and the usual way to get it wrong. After that, the tools, and the 17-part curriculum I study from.',
   desc: 'Forty product, AI, data, business and systems skills with proof, plus a searchable 954-topic AI product leader curriculum.', c: '#1f5c86', sign: 'The tower',
   chapters: [
-    ...D.skills.filter((s) => !s.study).map((s) => ch(s.name, `<ul class="skills">${s.items.map(([n, t]) => `<li id="${slug(n)}"><b>${esc(n)}</b><p>${esc(MORE[n] || '')}</p><p class="at">${esc(t)}${where(t) ? `. See ${where(t)}` : ''}</p></li>`).join('')}</ul>`)),
+    ...D.skills.filter((s) => !s.study).map((s) => ch(s.name, `<ul class="skills">${s.items.map(([n, t]) => `<li id="${slug(n)}"><b>${esc(n)}</b><p>${esc(MORE[n] || '')}</p><p class="at">${esc(t)}${where(t) ? `. See ${where(t)}` : ''}</p><p class="trap"><b>Easy to get wrong.</b> ${esc(TRAP[n])}</p></li>`).join('')}</ul>`)),
     ch('The tools', p('What I\'ve used at work or on my own projects.'),
       h('AI'), tools(['Claude Code', 'Claude'], ['MCP', 'Model Context Protocol'], ['LangGraph', 'LangGraph'], ['PydanticAI', 'Pydantic'], 'Pinecone', ['Milvus', 'Milvus'], 'Antigravity'),
       h('Data'), tools(['SQL', 'PostgreSQL'], ['Apache Hive', 'Apache Hive'], ['Google Cloud', 'Google Cloud'], ['Tag Manager, server side', 'Google Tag Manager'], ['Firebase', 'Firebase']),
@@ -127,7 +192,8 @@ export const projects = (D) => ({
       p('My guide to the city I live in. Not only where to eat, but 64 different kinds of thing to do. A model helps write it, and **retrieval** checks each place against real sources before it is allowed in.')),
     item(D, 'great-atlas', [['Places', 'About 18,000'], ['Shown on', 'One globe'], ['Synced', 'Across my phone and tablet']], scene('globe', '<canvas role="img" aria-label="A globe of dots. Drag to spin it."></canvas><p class="hint">Drag it. The red dots are 1,451 summits.</p>'),
       p('The world version. It grew from 5,000 places to 10,000 to about 18,000. I had planned to go to a lakh, and then stopped, because past a point more places make a list worse. It keeps trips, a journal, and flying time from Bengaluru.')),
-    ch('The AI Product Leader Library', `<p class="big-lead">The study app for my curriculum: 17 parts you can read, review and be quizzed on, installable on a phone.</p>`, p('I couldn\'t find one map of everything an AI product leader should understand, so I made one. You can browse all 954 topics on the [skills page](%B%skills/#what-i-m-studying-the-ai-product-leader-curriculum).'), '<div class="acts"><a class="btn" href="https://pyhrishi.github.io/ai-product-leader-library/" target="_blank" rel="noopener">Open the library</a></div>'),
+    item(D, 'library', [['Parts', '17'], ['Modules', '159'], ['Topics', '954'], ['Works on', 'A phone, from the home screen']], scene('shelf', '<canvas role="img" aria-label="Bookshelves holding 954 books in 17 colours, one book for each topic"></canvas><div class="read">Touch a book<small>There are 954, one for each topic</small></div>'),
+      p('I couldn\'t find one map of everything an AI product leader should understand, so I made one. It runs from the maths under a model to the law around it, with product craft in the middle.'), h('What was hard'), ul('**Deciding what to leave out.** Every module has an honest target level. Most only need to be good enough to make a decision with.', '**Making it stick.** Reading once isn\'t learning, so it brings topics back for review and asks questions.'), p('You can search all 954 topics on the [skills page](%B%skills/#what-i-m-studying-the-ai-product-leader-curriculum).')),
     ch('This website', p('A small city drawn live with code: no 3D models, no pictures of buildings, no libraries for the 3D. The five buildings are my five jobs, and the clock shows the real time in Bengaluru.'), table(['Part', 'How'], [['The city', 'WebGL 2, written by hand. One sun, one shadow map, and every person and coin drawn as a simple shape'], ['Old phones', 'If a phone can\'t keep up, it draws fewer pixels. If it can\'t draw at all, you get a photograph of the city'], ['No motion, please', 'If your phone asks for less movement, the city holds still and still answers your taps'], ['Speed', 'Everything you read is plain HTML. The city arrives after the words'], ['Privacy', 'No trackers and no cookies']]), tools(['WebGL', 'WebGL'], ['esbuild', 'esbuild'], ['Claude Code', 'Claude'], ['GitHub Pages', 'GitHub Pages'])),
   ],
 });

@@ -141,6 +141,13 @@
    "text": "Finds things worth doing within 300 km of wherever you are, then chains them into a trip. No account needed."
   },
   {
+   "id": "library",
+   "name": "AI Leader Library",
+   "url": "https://pyhrishi.github.io/ai-product-leader-library/",
+   "web": true,
+   "text": "The study app for my AI product leader curriculum: 17 parts, 159 modules and 954 topics to read, review and be quizzed on."
+  },
+  {
    "id": "cinematheque",
    "name": "Cinematheque",
    "url": "https://cinematheque-fawn.vercel.app/",
