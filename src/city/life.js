@@ -4,6 +4,7 @@ import { home as makeHome } from './home.js';
 import { zintlr as makeZintlr } from './zintlr.js';
 import { zigram as makeZigram } from './zigram.js';
 import { datahash as makeDatahash } from './datahash.js';
+import { medianet as makeMedianet } from './medianet.js';
 const K = Object.fromEntries(Object.entries({ ...C, leaf: C.white, rust: C.white, black: '#1b2629', tyre: '#20282b', skin1: '#a8734f', skin2: '#7d5238', skin3: '#c08a62', hair: '#1f1a1a', green: '#2f9a5f', lime: '#4fd68a', red: '#ff5a47', amber: '#ffc53d', purple: '#7d3fa0', pave: '#a9b9b4' }).map(([k, v]) => [k, rgb(v)]));
 const SKIN = [K.skin1, K.skin2, K.skin3], WEAR = ['#e4573d', '#ffd15c', '#3a8fd0', '#fbfaf5', '#c94f8a', '#2f9a5f', '#7d3fa0', '#f0906a', '#2b3f6b', '#5fc4b0'].map(rgb), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, mixc = (a, b, k) => a.map((v, i) => mix(v, b[i], k)), sm = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 
@@ -43,10 +44,7 @@ export function life(put) {
 
   const desk = makeDatahash(put, person);
 
-  /* ---------- Media.net: two hoardings, one race ---------- */
-  const ads = { t: 9, race() { this.t = 0; }, draw(T, dt, S) { this.t += dt; const a = clamp(this.t / 4), b = clamp(this.t / 3), fl = (x) => (x > 0 && x < .5 ? 1 - x * 2 : 0); S.ads.set([a, b, fl(this.t - 4), fl(this.t - 3)]); const n = S.night; if (n > .2) { put.glow(1.55, KERB + 2.7 * .72, 7.5, 2.0, [.28 * n, .20 * n, .08 * n]); put.glow(2.55, KERB + 2.7 * .72, 6.45, 2.0, [.28 * n, .20 * n, .08 * n]); }
-      if (S.focus === 'medianet') { const u = this.t; if (u > 3 && u < 4.4) burst(2.5, 2.2, 6.45, u - 3); if (u > 4 && u < 5.4) burst(1.55, 2.2, 7.4, u - 4); } } };
-  const burst = (x, y, z, u) => { for (let i = 0; i < 16; i++) { const a = i * .393, r = u * .95; put.glow(x + Math.cos(a) * r * .8, y + Math.sin(a) * r * .8 - u * u * .4, z + .1, .16 * (1 - u / 1.4), [1, .78, .3].map((v) => v * (1 - u / 1.4))); } };
+  const ads = makeMedianet(put, person);
 
   /* ---------- the tea stall, fairy lights and fireworks ---------- */
   const tea = { draw(T, dt, S) { const f = S.focus === 'tea', n = S.night; for (const [x, z, i] of [[8.95, 10.55, 2], [9.0 - .02, 11.05, 5], [8.25, 11.52, 7], [8.62, 11.62, 4], [8.05, 11.40, 0]]) person(Math.min(x, 8.86), KERB, z, WEAR[i], i, S, { s: 1.1, hop: Math.max(0, Math.sin(T * 1.7 + i * 2)) * .012 }); person(8.36, KERB + .02, 10.46, WEAR[3], 8, S, { s: 1.12, dry: 1 }); for (let i = 0; i < 5; i++) { const u = (T * .4 + i / 5) % 1, r = .022 + u * .05; put.ball(8.25 + Math.sin(T * 1.4 + i * 3) * .03, KERB + .46 + u * .20, 10.62, r * (1 - u * .7), r * (1 - u * .7), r * (1 - u * .7), K.white, 8); }

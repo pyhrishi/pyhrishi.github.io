@@ -5,9 +5,9 @@ export const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) /
 export const rnd = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 export const C = { cream: '#f6e3c2', coral: '#f0795b', blue: '#5aa0c8', mint: '#8fd0b5', gold: '#e9a93a', rose: '#f8a184', brick: '#c4553f', white: '#fbfaf5', grey: '#cfd8dc', dark: '#27414a', glass: '#35566a', sun: '#ffd15c', leaf: ['#3a8f5f', '#57a95b', '#8dc466'], rust: ['#c9603f', '#df7a4f', '#f0a06a'] };
 // signs: one picture, cut into rows
-export const SIGNS = [['Media.net', C.white, '#b23a24'], ['Datahash', C.white, '#1f5c86'], ['Zigram', C.white, '#1f5c86'], ['Zintlr', C.white, '#14715a'], ['Bidgely', C.dark, C.sun], ['ಬೆಂಗಳೂರು', '#3b1d52', C.white, 1], ['ಚಹಾ', '#8a2d1c', '#ffe6a8', 1], ['ಬೇಕರಿ', '#8a2d1c', '#ffe6a8', 1], ['ಪುಸ್ತಕ', '#ffe6a8', '#1f5c86', 1], ['ಹೋಟೆಲ್', C.white, '#14715a', 1], ['Before', C.white, C.dark], ['After', C.dark, C.sun], ['Mangoes!', '#ffe6a8', '#b23a24'], ['ಬ್ಯಾಂಕ್', '#14494f', C.white, 1]];
+export const SIGNS = [['Media.net', C.white, '#b23a24'], ['Datahash', C.white, '#1f5c86'], ['Zigram', C.white, '#1f5c86'], ['Zintlr', C.white, '#14715a'], ['Bidgely', C.dark, C.sun], ['ಬೆಂಗಳೂರು', '#3b1d52', C.white, 1], ['ಚಹಾ', '#8a2d1c', '#ffe6a8', 1], ['ಬೇಕರಿ', '#8a2d1c', '#ffe6a8', 1], ['ಪುಸ್ತಕ', '#ffe6a8', '#1f5c86', 1], ['ಹೋಟೆಲ್', C.white, '#14715a', 1], ['Before', C.white, C.dark], ['After', C.dark, C.sun], ['Mangoes!', '#ffe6a8', '#b23a24'], ['ಬ್ಯಾಂಕ್', '#14494f', C.white, 1], ['Umbrellas', '#ffe6a8', '#1f5c86'], ['Kites', '#ffe6a8', '#14715a'], ['Coffee', '#ffe6a8', '#6b3f24']];
 // groups move on their own: 1 house roof, 2 house front walls, 3 to 7 the five job buildings (for a little bounce)
-export const GROUP = { roof: 1, front: 2, bidgely: 3, zintlr: 4, zigram: 5, datahash: 6, medianet: 7, bankroof: 8, bankfront: 9, deskroof: 10, deskfront: 11 };
+export const GROUP = { roof: 1, front: 2, bidgely: 3, zintlr: 4, zigram: 5, datahash: 6, medianet: 7, bankroof: 8, bankfront: 9, deskroof: 10, deskfront: 11, adfront: 12, adtags: 13, hood: 14 };
 
 export function world() {
   const V = [], I = { box: [], ball: [], cyl: [] }, foot = [], lamps = [], glows = []; let g = 0, d = 0;
@@ -38,9 +38,13 @@ export function world() {
   /* the five jobs */
   const job = (n, dep, f) => { g = GROUP[n]; mark(dep); d += .5; f(); g = 0; };
   job('medianet', 6, () => {
-    const x = .7, z = 5.6; foot.push([x, z, 1.7, 1.7, 4]); box(x, z, 0, 1.7, 1.7, 4.3, C.coral); box(x - .04, z - .04, 0, 1.78, 1.78, .52, '#d9614a'); wins(x, z, .56, 1.7, 1.7, 3.6, 5, 5, 8, 3, { band: '#f5937a' });
-    front(x + .55, x + 1.15, KERB, KERB + .30, z + 1.75, C.glass, .1); awning(x + .4, z + 1.74, .56, .9, C.sun); box(x + .1, z + 1.55, 4.3, 1.5, .06, .62, C.dark); sign(0, 'f', x + .85, KERB + 4.42 * HK, z + 1.61, 1.25, 1.42); roofBits(x, z, 4.3, 1.7, 1.7, '#f8a184', 4);
-    for (const [f, a, e, s] of [['f', x + .85, 6, 10], ['s', z + .85, 7, 11]]) { const y0 = KERB + 2.02 * HK, y1 = KERB + 3.42 * HK; if (f === 'f') { raw(x + .12, z + 1.7, y0 - .05, 1.46, .05, y1 - y0 + .1, C.dark); front(a - .67, a + .67, y0, y1, z + 1.757, C.dark, e); } else { raw(x + 1.7, z + .12, y0 - .05, .05, 1.46, y1 - y0 + .1, C.dark); side(a - .67, a + .67, y0, y1, x + 1.757, C.dark, e); } sign(s, f, a, y1 + .075, f === 'f' ? z + 1.7 : x + 1.7, .56, .62); }
+    const x = .7, z = 5.6, base = g, wall = 1.63, y0 = KERB + 2.02 * HK, y1 = KERB + 3.42 * HK, led = (k) => KERB + .56 * HK + 3.6 * HK * k / 8 - .012; foot.push([x, z, 1.7, 1.7, 4]);
+    // three walls, a roof and five floors that stay up
+    box(x, z, 0, 1.7, .07, 4.3, C.coral); box(x, z, 0, .07, 1.7, 4.3, C.coral); box(x + wall, z, 0, .07, 1.7, 4.3, C.coral); box(x + wall, z - .04, 0, .11, 1.78, .52, '#d9614a'); box(x, z, 4.2, 1.7, 1.7, .10, C.coral); wins(x, z, .56, 1.7, 1.7, 3.6, 0, 5, 8, 3); for (let k = 1; k < 8; k++) raw(x + 1.7, z, led(k), .025, 1.725, .024, '#f5937a');
+    for (let k = 0; k < 5; k++) { const y = KERB + k * .84 * HK; raw(x + .07, z + .07, y, 1.56, 1.60, .036, '#e6cda2', '#f1dcb4'); front(x + .07, x + wall, y + .036, y + .84 * HK, z + .072, '#f6e3c2'); side(z + .07, z + wall + .04, y + .036, y + .84 * HK, x + .072, '#f0d6ab'); }
+    box(x + .1, z + 1.55, 4.3, 1.5, .06, .62, C.dark); sign(0, 'f', x + .85, KERB + 4.42 * HK, z + 1.61, 1.25, 1.42); roofBits(x, z, 4.3, 1.7, 1.7, '#f8a184', 4); raw(x + 1.7, z + .12, y0 - .05, .05, 1.46, y1 - y0 + .1, C.dark); side(z + .85 - .67, z + .85 + .67, y0, y1, x + 1.757, C.dark, 7);
+    g = GROUP.adfront; box(x, z + wall, 0, 1.7, .07, 4.2, C.coral); box(x - .04, z + wall, 0, 1.78, .11, .52, '#d9614a'); wins(x, z, .56, 1.7, 1.7, 3.6, 5, 0, 8, 3); for (let k = 1; k < 8; k++) raw(x, z + 1.7, led(k), 1.725, .025, .024, '#f5937a'); front(x + .55, x + 1.15, KERB, KERB + .30, z + 1.75, C.glass, .1); awning(x + .4, z + 1.74, .56, .9, C.sun); raw(x + .12, z + 1.7, y0 - .05, 1.46, .05, y1 - y0 + .1, C.dark); front(x + .85 - .67, x + .85 + .67, y0, y1, z + 1.757, C.dark, 6);
+    g = GROUP.adtags; sign(10, 'f', x + .85, y1 + .075, z + 1.76, .56, .62); sign(11, 's', z + .85, y1 + .075, x + 1.76, .56, .62); g = base;
   });
   job('datahash', 17, () => {
     const x = 10.4, z = 5.3, base = g; foot.push([x, z, 2.4, 2.3, 1.4]);
@@ -100,11 +104,11 @@ export function world() {
 
   /* neighbours: flats, shops, a school of water tanks */
   [[2.75, .5, 1, 1, 1.5, C.gold, 7], [2.75, 5.4, .95, .9, 1.55, C.blue], [2.7, 7.2, 1, 1.1, 1.4, C.cream, 9], [.5, 7.75, 1.2, .9, 1.5, C.mint], [10.35, .35, 1.2, 1.0, 1.7, C.rose, 8], [12.0, .35, 1.1, .95, 2.3, C.cream], [.5, 10.5, 1.2, 1.2, 2.6, C.gold], [2.4, 10.5, 1.1, 1.2, 1.5, C.blue], [.6, 12.3, 1.2, 1.1, 1.3, C.coral], [2.5, 12.4, 1.1, 1.0, .9, C.cream, 7], [12.75, 10.45, 1.0, 1.1, 1.9, C.coral], [12.85, 12.45, .95, 1.0, 1.0, C.mint, 9]].forEach(([x, z, w, l, h, col, s], i) => {
-    mark(x + z); foot.push([x, z, w, l, h]); box(x, z, 0, w, l, h, col); const f = Math.max(1, Math.round(h * 1.9)), y0 = s ? .5 : .1; wins(x, z, y0, w, l, h - y0 - .05, Math.round(w * 3), Math.round(l * 3), s ? Math.max(1, f - 1) : f, i * 17 + 60, { band: C.white }); roofBits(x, z, h, w, l, col, i * 3 + 9);
+    g = i > 0 && i < 4 ? GROUP.hood : 0; mark(x + z); foot.push([x, z, w, l, h]); box(x, z, 0, w, l, h, col); const f = Math.max(1, Math.round(h * 1.9)), y0 = s ? .5 : .1; wins(x, z, y0, w, l, h - y0 - .05, Math.round(w * 3), Math.round(l * 3), s ? Math.max(1, f - 1) : f, i * 17 + 60, { band: C.white }); roofBits(x, z, h, w, l, col, i * 3 + 9);
     if (s) { front(x + .12, x + w - .12, KERB, KERB + .27, z + l + .008, C.glass, .1); awning(x + .06, z + l, .50, w - .12, [C.coral, C.sun, C.blue][i % 3]); sign(s, 'f', x + w / 2, KERB + .42, z + l + .005, .62, w * .7); }
-    else if (i % 2) for (let k = 1; k < f; k++) { const y = .1 + (h - .15) * k / f; box(x + w * .1, z + l, y, w * .36, .14, .04, C.white); box(x + w * .1, z + l + .12, y, w * .36, .02, .17, C.white); if (rnd(i + k) > .4) inst('ball', x + w * .18, KERB + (y + .16) * HK, z + l + .07, .05, .06, .05, C.leaf[k % 3], .5); }
+    else if (i % 2) for (let k = 1; k < f; k++) { const y = .1 + (h - .15) * k / f; box(x + w * .1, z + l, y, w * .36, .14, .04, C.white); box(x + w * .1, z + l + .12, y, w * .36, .02, .17, C.white); if (!g && rnd(i + k) > .4) inst('ball', x + w * .18, KERB + (y + .16) * HK, z + l + .07, .05, .06, .05, C.leaf[k % 3], .5); }
   });
-  mark(18); foot.push([5.4, 13.0, .9, .8, .8]); box(5.4, 13.0, 0, .9, .8, .7, C.mint); wins(5.4, 13.0, .15, .9, .8, .45, 3, 2, 1, 77); box(5.36, 12.96, .7, .98, .88, .08, C.brick);
+  g = 0; mark(18); foot.push([5.4, 13.0, .9, .8, .8]); box(5.4, 13.0, 0, .9, .8, .7, C.mint); wins(5.4, 13.0, .15, .9, .8, .45, 3, 2, 1, 77); box(5.36, 12.96, .7, .98, .88, .08, C.brick);
 
   /* the tea stall */
   mark(18.4); { const x = 8.05, z = 10.3; foot.push([x, z, .62, .8, .7]); box(x, z, 0, .62, .8, .42, '#c4553f'); box(x - .03, z - .03, .42, .68, .86, .04, '#8c4a33'); for (const [a, b] of [[0, 0], [.57, 0], [0, .75], [.57, .75]]) box(x + a, z + b, .42, .05, .05, .50, C.dark); box(x, z, .42, .62, .04, .5, '#a8432f'); box(x - .10, z - .06, .92, .82, .98, .05, C.sun); awning(x - .1, z + .92, .95, .82, C.coral, 6); awningS(z - .06, x + .72, .95, .98, C.coral, 7); sign(6, 'f', x + .31, KERB + .06, z + .8, .50, .56); sign(6, 's', z + .4, KERB + .06, x + .62, .50, .7);

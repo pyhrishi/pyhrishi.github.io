@@ -104,8 +104,9 @@
    "place": "Remote",
    "claim": "25% less waiting for every ad.",
    "body": [
-    "Ad auctions finish before a page does. I traced where the milliseconds went, through distributed tracing and a lot of SQL, and cut global ad rendering time by a quarter.",
-    "I also replaced manual reports with dashboards people could run themselves, so answers came back 60% sooner."
+    "Every time a page opens, bidders compete for its ad space in about a second. I defined and tracked the numbers behind those auctions, for real-time bidding and header bidding.",
+    "I also traced where the milliseconds went, with distributed tracing and a lot of SQL, and cut ad rendering time worldwide by a quarter.",
+    "And I replaced manual reports with dashboards people could run themselves, so answers came back 60% sooner."
    ],
    "resume": [
     "Cut global ad rendering latency by 25% using distributed tracing and SQL log analysis.",
