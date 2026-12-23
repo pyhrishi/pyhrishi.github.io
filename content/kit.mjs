@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\[(.+?)\]\((.+?)\)/g, (_, t, u) => `<a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`);
 const ICONS = JSON.parse(readFileSync(new URL('./icons.json', import.meta.url)));
-export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const p = (...t) => t.map((x) => `<p>${md(x)}</p>`).join('');
 export const ul = (...t) => `<ul class="dots">${t.map((x) => `<li>${md(x)}</li>`).join('')}</ul>`;
 export const h = (t) => `<h3>${md(t)}</h3>`;

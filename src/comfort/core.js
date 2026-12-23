@@ -13,7 +13,7 @@ export function say(t, act, ms = 4200) { toast ||= el('<div class="toast" role="
 /* are swipes welcome right now? Not if they are switched off, not while the page is zoomed in, not under a sheet. */
 const vv = window.visualViewport; let zoomed = false; vv?.addEventListener('resize', () => { zoomed = vv.scale > 1.05; root.toggleAttribute('data-zoomed', zoomed); });
 export const able = () => !zoomed && !has('noswipe') && !$('dialog[open]');
-export const EDGE = 26; const edge = (x) => (x <= EDGE ? 'back' : x >= innerWidth - EDGE ? 'next' : ''), OWN = 'input,pre,.street,.tbl>div,.scrub,.pad';
+export const EDGE = 26; const edge = (x) => (x <= EDGE ? 'back' : x >= innerWidth - EDGE ? 'next' : ''), OWN = 'input,pre,.street,.screens,.tbl>div,.scrub,.pad';
 
 let O = { where: () => null, keys: () => false };
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';

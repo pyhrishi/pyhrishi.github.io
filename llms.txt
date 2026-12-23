@@ -58,14 +58,14 @@ Full story: https://pyhrishi.github.io/work/medianet/
 
 ## Projects
 
-- [India Travel Atlas](https://pyhrishi.github.io/india-travel-atlas/): 5,383 places across all 36 states and union territories.
-- [Summits](https://pyhrishi.github.io/summit-atlas/): 1,451 peaks and 187 treks on a 3D relief model of the world.
-- [Radius](https://pyhrishi.github.io/radius/): Finds things worth doing within 300 km of wherever you are, then chains them into a trip. No account needed.
-- [AI Leader Library](https://pyhrishi.github.io/ai-product-leader-library/): The study app for my AI product leader curriculum: 17 parts, 159 modules and 954 topics to read, review and be quizzed on.
-- [Cinematheque](https://cinematheque-fawn.vercel.app/): 2,500 films sorted into 250 genres. No film appears twice.
-- [CSR Copilot](https://csr-copilot-kit.vercel.app/): A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional.
-- Canopy (private): My guide to Bengaluru, sorted into 64 kinds of experience.
-- The Great Atlas (private): About 18,000 places to see on Earth, on one globe.
+- [India Travel Atlas](https://pyhrishi.github.io/india-travel-atlas/): 5,383 places across all 36 states and union territories. Full story: https://pyhrishi.github.io/projects/india/
+- [Summits](https://pyhrishi.github.io/summit-atlas/): 1,451 peaks and 187 treks on a 3D relief model of the world. Full story: https://pyhrishi.github.io/projects/summits/
+- [Radius](https://pyhrishi.github.io/radius/): Finds things worth doing within 300 km of wherever you are, then chains them into a trip. No account needed. Full story: https://pyhrishi.github.io/projects/radius/
+- [AI Leader Library](https://pyhrishi.github.io/ai-product-leader-library/): The study app for my AI product leader curriculum: 17 parts, 159 modules and 954 topics to read, review and be quizzed on. Full story: https://pyhrishi.github.io/projects/library/
+- [Cinematheque](https://cinematheque-fawn.vercel.app/): 2,500 films sorted into 250 genres. No film appears twice. Full story: https://pyhrishi.github.io/projects/cinematheque/
+- [CSR Copilot](https://csr-copilot-kit.vercel.app/): A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional. Full story: https://pyhrishi.github.io/projects/csr/
+- Canopy (private): My guide to Bengaluru, sorted into 64 kinds of experience. Full story: https://pyhrishi.github.io/projects/canopy/
+- The Great Atlas (private): About 18,000 places to see on Earth, on one globe. Full story: https://pyhrishi.github.io/projects/great-atlas/
 
 ## Education
 

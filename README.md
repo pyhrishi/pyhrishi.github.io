@@ -11,7 +11,7 @@ Edit either on GitHub and commit. A workflow rebuilds the pages, the one-page r√
 - **New job:** add an entry at the top of `roles`. It also needs a building (`src/city/world.js`), a camera view (`SHOTS` in `src/city/index.js`) and a control (`ACTS` in `build.mjs`).
 - **New number:** add a row to `board`, then its explanation to `EX` and `CATCH` in `content/pages/more.mjs`. The build stops and tells you if you forget.
 - **New skill:** add a pair to a group in `skills`: the skill, then where you used it. The heading counts them for you. Add its meaning to `MORE` and its usual mistake to `TRAP` in `content/pages/more.mjs`. A group marked `"study": true` is shown as something I'm learning and is left out of the count and the r√©sum√©.
-- **New project:** add an entry to `projects`, then a `shop()` line in `build.mjs`. Give it a `repo` and it shows when that repo was last updated.
+- **New project:** add an entry to `projects`, a `shop()` line in `build.mjs`, and its page in `content/pages/projects.mjs` (`PROJECTS`, `LOOK` and `WALK`), with screenshots in `shots/`. Give it a `repo` and it shows when that repo was last updated.
 
 ### The detail pages
 
@@ -20,7 +20,8 @@ Edit either on GitHub and commit. A workflow rebuilds the pages, the one-page r√
 | `work/bidgely/`, `work/zintlr/` | `content/pages/work-a.mjs` |
 | `work/zigram/`, `work/datahash/`, `work/medianet/` | `content/pages/work-b.mjs` |
 | "Follow one payment" and the other walk-throughs | `content/pages/trails.mjs` |
-| `numbers/`, `method/`, `skills/`, `projects/` | `content/pages/more.mjs` |
+| `numbers/`, `method/`, `skills/` | `content/pages/more.mjs` |
+| `projects/` and one page for each project | `content/pages/projects.mjs`, screenshots in `shots/` |
 | The 50 ways to use the site | `content/pages/ways.mjs` (the build stops if there aren't fifty) |
 | The 954-topic study map | `data/atlas.json` |
 
