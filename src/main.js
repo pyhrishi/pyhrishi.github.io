@@ -1,11 +1,12 @@
 import { $, $$, calm, clamp, tween, used, ran, seen } from './scenes/kit.js';
 import { sound } from './sound.js';
 import { start as comfort, swipe, hold, act as ask, able, cancelTwo, EDGE, cameFrom, get, say } from './comfort/core.js';
+import { calmNow } from './comfort/prefs.js';
 
 const canvas = $('#city'), hero = $('.hero'), stops = $$('[data-shot]'), pins = $$('.pin'), root = document.documentElement;
 const bengaluru = () => { if (window.__hour != null) return window.__hour; const d = new Date(Date.now() + 5.5 * 36e5); return d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600; };
 const wide = () => innerWidth >= 900;
-let city = null, PIN = {}, jump = null;
+let city = null, PIN = {}, jump = null, kindNow = '';
 
 /* ---------- where the city sits on the screen for each view ---------- */
 function area(name, W, H) {
@@ -40,7 +41,7 @@ function onframe(S, screen, fly) {
 /* ---------- start ---------- */
 async function start() {
   if (get('photo')) return document.body.classList.add('flat');
-  const { createCity, probe, PIN: P, homeCard, zintlrCard, zigramCard, datahashCard, medianetCard } = await import('./city/index.js'); PIN = P; const kind = window.__gpu || probe();
+  const { createCity, probe, PIN: P, homeCard, zintlrCard, zigramCard, datahashCard, medianetCard } = await import('./city/index.js'); PIN = P; const kind = kindNow = window.__gpu || probe();
   if (!kind) return document.body.classList.add('flat');
   // Without a real GPU a still picture stands in until someone actually does something.
   if (kind === 'soft') { document.body.classList.add('flat'); await new Promise((r) => ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'].forEach((e) => addEventListener(e, r, { once: true, passive: true }))); }
@@ -122,7 +123,7 @@ comfort({
     if (!city) return false; if ((k === 'ArrowLeft' || k === 'ArrowRight') && !e.target.closest('input,[role=tab],.street')) { city.drag(k === 'ArrowLeft' ? 60 : -60); city.drop(0); if (city.frozen) city.poke(); used('Turned the city'); return true; } if (k === '+' || k === '=') { closer(city.closer * 1.35); return true; } if (k === '-') { closer(Math.max(1, city.closer / 1.35)); return true; } if (k === '0') { closer(1); return true; } return false;
   },
   describe: async () => (await import('./comfort/words.js')).words(PLACES[nowAt()][0], bengaluru(), hhmm(bengaluru()), !!city),
-  changed: (k) => { if ((k === 'motion' || k === 'photo' || k === 'many') && (get('photo') === !!city || (city && !window.__gpu && city.frozen !== calm && city.kind !== 'soft'))) { say('One moment, setting that up.'); setTimeout(() => location.reload(), 500); } },
+  changed: (k) => { if ((k === 'motion' || k === 'photo' || k === 'many') && (get('photo') === !!city || (city && kindNow !== 'soft' && city.frozen !== calmNow()))) { say('One moment, setting that up.'); setTimeout(() => location.reload(), 500); } },
 });
 addEventListener('slide', () => { if (d) { d = null; city?.drop(0); } });
 /* swipe a company's coloured sign for its neighbour, the board for the next group, the skills for the next floor */
