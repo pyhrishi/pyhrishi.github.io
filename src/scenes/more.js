@@ -17,16 +17,26 @@ export const more = {
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(step); }, { passive: true }); step();
   },
 
+  /* Skills: ten windows light up as you arrive, and one button opens the lift and the other floors */
+  wall(el) {
+    const wins = $$('li a', el), rest = $$('.unlit i', el), btn = $('#rest'), floors = $('#floors'), name = btn.textContent;
+    if (!calm) { const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); wins.forEach((w, i) => w.animate([{ backgroundColor: '#35566a', color: '#fbfaf5' }, { backgroundColor: '#35566a', color: '#fbfaf5', offset: .6 }, { backgroundColor: '#ffd15c', color: '#14262e' }], { duration: 420, delay: i * 75, fill: 'backwards' })); }, { threshold: .25 }); io.observe(el); }
+    const open = (v) => { rest.forEach((i, k) => (i.style.transitionDelay = calm || !v ? '0s' : k * 14 + 'ms')); el.classList.toggle('all', v); if (v) floors.removeAttribute('hidden'); else floors.setAttribute('hidden', 'until-found'); btn.setAttribute('aria-expanded', String(v)); btn.textContent = v ? 'Show just the ten' : name; };
+    btn.addEventListener('click', () => { const v = btn.getAttribute('aria-expanded') !== 'true'; open(v); v ? sound.lift() : sound.tick(); if (v) floors.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' }); });
+    /* Ctrl+F can find a word on a floor that's still closed. Open up, and send the lift there. */
+    const found = () => { open(true); const k = $$('.pane', floors).findLastIndex((p) => !p.hidden); if (k > 0) $('.tower', floors).dataset.at = k; }; floors.addEventListener('beforematch', () => setTimeout(found)); if (!floors.hidden) found();
+  },
+
   /* Skills: a lift with five floors */
   lift(el) {
     const floors = $$('[role=tab]', el), panes = $$('[role=tabpanel]', el), car = $('.car', el); let at = 0, busy = 0;
     const go = (k, user) => {
       const from = at; at = k; floors.forEach((f, j) => { f.setAttribute('aria-selected', String(j === k)); f.tabIndex = j === k ? 0 : -1; }); const id = ++busy, ms = calm || !user ? 0 : 260 + Math.abs(k - from) * 170;
       car.classList.remove('open'); car.style.transitionDuration = ms + 'ms'; car.style.transform = `translateY(${k * 100}%)`;
-      const swap = () => { if (id !== busy) return; panes.forEach((p, j) => { p.hidden = j !== k; }); car.classList.add('open'); if (user) { sound.lift(); if (!calm) $$('li', panes[k]).forEach((l, j) => l.animate([{ clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 380, delay: 60 + j * 38, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' })); } }; ms ? setTimeout(swap, ms) : swap();
+      const swap = () => { if (id !== busy) return; panes.forEach((p, j) => { p.hidden = j !== k && 'until-found'; }); car.classList.add('open'); if (user) { sound.lift(); if (!calm) $$('li', panes[k]).forEach((l, j) => l.animate([{ clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 380, delay: 60 + j * 38, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' })); } }; ms ? setTimeout(swap, ms) : swap();
       if (user) { used('Took the lift'); sound.tick(); }
     };
-    floors.forEach((f, k) => { f.addEventListener('click', () => go(k, true)); f.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (k + d + floors.length) % floors.length; go(n, true); floors[n].focus(); } }); }); go(0);
+    floors.forEach((f, k) => { f.addEventListener('click', () => go(k, true)); f.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (k + d + floors.length) % floors.length; go(n, true); floors[n].focus(); } }); }); panes.forEach((p, k) => p.addEventListener('beforematch', () => go(k))); go(+el.dataset.at || 0);
   },
 
   /* The street: the auto on the road shows how far along you are */

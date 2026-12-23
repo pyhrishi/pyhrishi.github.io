@@ -24,7 +24,8 @@ function where() {
 let skyUntil = 0; const go = (n) => { act[city.shot]?.leave?.(); city.look(n); act[n]?.enter?.(); }; // whoever we leave tidies up
 function follow() { if (!city) return; let n = where(); if (jump) n = jump; if (n === 'tea' && performance.now() < skyUntil) n = 'sky'; if (n !== city.shot) go(n); }
 addEventListener('scroll', follow, { passive: true }); addEventListener('scrollend', () => { if (jump) { jump = null; follow(); } });
-function visit(id) { const el = document.getElementById(id); jump = null; const leap = () => { if (city && !calm) { jump = id; if (id !== city.shot) go(id); setTimeout(() => { if (jump === id) { jump = null; follow(); } }, 2600); } el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + id); }; if (city && !city.frozen) { city.bounce(id); sound.pop(); setTimeout(leap, 330); } else leap(); }
+function visit(id) { const el = document.getElementById(id), shot = el.dataset.shot; jump = null; const leap = () => { if (city && !calm) { jump = shot; if (shot !== city.shot) go(shot); setTimeout(() => { if (jump === shot) { jump = null; follow(); } }, 2600); } const card = id === 'contact' && !wide() && $('.board-card', el); /* on a phone, land where the buttons are already in view */ if (card) { const t = card.getBoundingClientRect().top, need = $('.acts', card).getBoundingClientRect().bottom - t + 18; scrollTo({ top: scrollY + t - Math.max(innerHeight <= 560 ? 72 : 64 + innerHeight * .2, Math.min(innerHeight - need, innerHeight * .59)), behavior: calm ? 'auto' : 'smooth' }); } else el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + id); }; if (city && !city.frozen && shot === id) { city.bounce(id); sound.pop(); setTimeout(leap, 330); } else leap(); }
+$$('a[href="#contact"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); visit('contact'); }));
 pins.forEach((p) => p.addEventListener('click', (e) => { e.preventDefault(); used('Tapped a building'); visit(p.dataset.id); }));
 
 /* ---------- each frame: pins ride on their buildings, the clock ticks, the words stay readable ---------- */
@@ -123,14 +124,14 @@ addEventListener('ran', report); report();
 fire.addEventListener('click', () => { if (!city) return; const t = performance.now(), n = Math.max(6, THINGS.filter(([k]) => ran.has(k)).length); used('Lit the fireworks'); skyUntil = t + 900 + n * 420 + 2400; go('sky'); if (!wide()) $('#contact').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); city.life.sky.fire(t + 900, n); setTimeout(() => follow(), skyUntil - t + 30); if (city.frozen) { sound.boom(); } });
 
 /* ---------- getting around: slides, swipes, keys ---------- */
-const PLACES = [['top', 'The city'], ...pins.map((p) => [p.dataset.id, p.textContent.trim()]), ['numbers', 'The numbers'], ['method', 'How I work'], ['skills', 'Skills'], ['built', 'Things I\'ve built'], ['contact', 'The tea stall']];
-const nowAt = () => { let k = 0; PLACES.forEach(([id], i) => { const e = document.getElementById(id); if (i && e.getBoundingClientRect().top < innerHeight * .4) k = i; }); return k; };
-const hop = (i) => { const p = PLACES[i]; if (!p) return null; return { text: p[1], go: () => { if (i && i < 6) return visit(p[0]); if (city && !calm) jump = null; i ? document.getElementById(p[0]).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) : scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } }; };
+const PLACES = [['top', 'The city'], ...pins.map((p) => [p.dataset.id, p.textContent.trim()]), ['contact', 'The tea stall'], ['numbers', 'The numbers'], ['method', 'How I work'], ['skills', 'Skills'], ['built', 'Things I\'ve built'], ['end', 'The end']];
+const nowAt = () => { let k = 0; PLACES.forEach(([id], i) => { const e = document.getElementById(id); if (i && e.getBoundingClientRect().top < innerHeight * .4) k = i; }); return scrollY + innerHeight > document.body.scrollHeight - 4 ? PLACES.length - 1 : k; };
+const hop = (i) => { const p = PLACES[i]; if (!p) return null; return { text: p[1], go: () => { if (i && i < 7) return visit(p[0]); if (city && !calm) jump = null; i ? document.getElementById(p[0]).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) : scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } }; };
 comfort({
   home: true, text: 'main',
   where: (k) => { const i = nowAt(); if (k === 'next') return hop(i + 1); if (k === 'up') return hop(0); return i || scrollY > innerHeight * .4 ? hop(Math.max(0, i - 1)) : cameFrom() ? { text: 'Back', go: () => history.back() } : null; },
   keys(k, e) {
-    if (k === 'j' || k === 'k') { hop(nowAt() + (k === 'j' ? 1 : -1))?.go(); return true; } if (/^[1-5]$/.test(k)) { visit(PLACES[+k][0]); return true; } if (k === '/') { location.href = $('#skills .more a').href.split('#')[0] + '#search'; return true; }
+    if (k === 'j' || k === 'k') { hop(nowAt() + (k === 'j' ? 1 : -1))?.go(); return true; } if (/^[1-5]$/.test(k)) { visit(PLACES[+k][0]); return true; } if (k === '/') { location.href = $('#skills .acts a').href.split('#')[0] + '#search'; return true; }
     if (!city) return false; if ((k === 'ArrowLeft' || k === 'ArrowRight') && !e.target.closest('input,[role=tab],.street')) { city.drag(k === 'ArrowLeft' ? 60 : -60); city.drop(0); if (city.frozen) city.poke(); used('Turned the city'); return true; } if (k === '+' || k === '=') { closer(city.closer * 1.35); return true; } if (k === '-') { closer(Math.max(1, city.closer / 1.35)); return true; } if (k === '0') { closer(1); return true; } return false;
   },
   describe: async () => (await import('./comfort/words.js')).words(PLACES[nowAt()][0], bengaluru(), hhmm(bengaluru()), !!city),

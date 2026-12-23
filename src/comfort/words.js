@@ -8,8 +8,9 @@ const SCENE = {
   medianet: () => 'A red tower at night with two big hoardings, one on each side. A crowd stands below. Bids for the empty space float in from all over town.',
   numbers: () => 'A dark board like the ones in old railway stations. Each row has a number on yellow flaps, what it measures, and the company it came from.',
   method: () => 'A purple metro line running down the page with five stops. A small train moves as you scroll. Each stop is one step of how I work.',
-  skills: () => 'An orange tower seen from the front, with six floors and a lift. Press a floor and the lift goes there, and its skills appear beside it.',
+  skills: () => 'The front of an orange building at night. Ten windows are lit, one for each skill, and thirty are dark. A button lights the rest and opens the lift.',
   built: () => 'A street of shops with striped awnings, one for each project. Their windows hold working pictures, such as a map of India made of dots. An auto drives along the road as you move.',
+  end: () => 'The foot of the page, dark blue under a row of rooftops, with my email and links once more.',
   contact: () => 'A tea stall in the evening, with the whole city behind it. There are buttons to write to me, and one that sets off fireworks.',
 };
 export function words(id, h, t, live) { const l = h < 5.5 || h >= 19.2 ? 'It is night and the windows are lit.' : h < 7.5 ? 'The sun is coming up.' : h < 16.5 ? 'It is a bright day.' : 'The sun is going down.'; return `${SCENE[id]?.(l) || SCENE.top(l)} It is ${t} in Bengaluru.${live ? '' : ' You are looking at a photograph, not the live city.'}`; }

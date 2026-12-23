@@ -170,11 +170,12 @@
   {
    "id": "great-atlas",
    "name": "The Great Atlas",
-   "repo": "world-atlas-map",
+   "repo": "great-atlas",
    "private": true,
    "text": "About 18,000 places to see on Earth, on one globe."
   }
  ],
+ "topSkills": ["Prototyping", "Forward-deployed work", "Onboarding and activation", "Fraud detection", "Human in the loop", "RAG", "SQL", "Distributed tracing", "B2B2B", "APIs and connectors"],
  "skills": [
   {
    "name": "Product",
