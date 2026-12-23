@@ -21,10 +21,7 @@
    "dates": "December 2026 to now",
    "place": "Bengaluru",
    "claim": "Day {day}.",
-   "body": [
-    "I've just joined Bidgely to work on UtilityAI Pro, which lets power utilities run Bidgely's AI models on their own cloud.",
-    "The idea at its heart is lovely: read one smart meter, and work out what each appliance in the home used. My own results go here when there are some."
-   ],
+   "result": ["", "UtilityAI Pro lets power utilities run Bidgely's AI models on their own cloud. My results go here when there are some."],
    "resume": [
     "Product manager for UtilityAI Pro, which runs Bidgely's AI models inside a utility's own cloud."
    ],
@@ -39,11 +36,7 @@
    "dates": "August to October 2026",
    "place": "Bengaluru",
    "claim": "I took the product to the customer.",
-   "body": [
-    "I led the product division across Zinbit, a B2B2B platform used by Jio BlackRock, the Bhoomi CRM for property firms like Gopalan Enterprises, an AI layer for bankers, and Zintlr's own sales dashboard.",
-    "Most of it happened at clients' desks. I built clickable prototypes in Claude Code with them in the room, so working out what they needed took days, not weeks.",
-    "I also launched AI voice calling and an AI coach, and owned positioning, pricing and packaging."
-   ],
+   "result": ["", "Clients included Jio BlackRock and Gopalan Enterprises. Working out what they needed took days, not weeks."],
    "resume": [
     "Led the product division, a team of 14, across a B2B2B data platform, a CRM and a sales dashboard.",
     "Forward deployed with enterprise clients: a 400-dimension data portal, onboarding time cut by 85%.",
@@ -62,10 +55,7 @@
    "dates": "January to July 2026",
    "place": "Gurugram",
    "claim": "A fraud check in 80 milliseconds.",
-   "body": [
-    "I owned Fraud Fighter, an engine that checks about 20 lakh (2 million) payments a day, each one while it is still going through. Rules, machine learning and a language model work together, and the harder cases still go to a person.",
-    "I ran a team of 8 to its first enterprise release, with access control and audit logs nobody can edit, and wrote the requirements for regulatory reports in India, the Philippines, Southeast Asia and the UK."
-   ],
+   "result": ["20 lakh", "payments a day (2 million), each one checked while it was still going through."],
    "resume": [
     "Owned roadmap and architecture for Fraud Fighter: 20 lakh (2 million) transactions a day, 80 ms a check.",
     "Shipped AI alert triage with a human in the loop, cutting client review work by 30%.",
@@ -83,11 +73,7 @@
    "dates": "May 2024 to December 2025",
    "place": "Remote",
    "claim": "New connectors in hours, not days.",
-   "body": [
-    "I built the connectors platform end to end, to 90+ live integrations sending millions of events a day to Meta, Snap, Google and more. I also led the move from hand-built connector screens to ones drawn from settings, which took a new one from days to hours.",
-    "I launched the Meta Conversions API Gateway and Signals, and shipped a detector that spots falling match rates for about 20,000 clients, AI feedback analysis, and a way to ask your data questions in plain words.",
-    "And I split one-size-fits-all onboarding into five paths, one for each kind of user. Developers got going 50% faster, completion rose 25%, and support tickets fell by 80%."
-   ],
+   "result": ["90+", "live integrations, sending millions of events a day to Meta, Snap, Google and more."],
    "resume": [
     "Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.",
     "Built the connectors platform to 90+ live integrations; cut new connector builds from days to hours.",
@@ -104,11 +90,7 @@
    "dates": "February 2021 to May 2024",
    "place": "Mumbai",
    "claim": "25% less waiting for every ad.",
-   "body": [
-    "Every time a page opens, bidders compete for its ad space in about a second. I defined and tracked the numbers behind those auctions, for real-time bidding and header bidding.",
-    "I also traced where the milliseconds went, with distributed tracing and a lot of SQL, and cut ad rendering time worldwide by a quarter.",
-    "And I replaced manual reports with dashboards people could run themselves, so answers came back 60% sooner."
-   ],
+   "result": ["−60%", "wait for reports, once people could run their own."],
    "resume": [
     "Cut global ad rendering latency by 25% using distributed tracing and SQL log analysis.",
     "Replaced manual reports with automated pipelines and self-serve dashboards, cutting turnaround by 60%.",
