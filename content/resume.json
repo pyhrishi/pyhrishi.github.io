@@ -73,10 +73,10 @@
    "dates": "May 2024 to December 2025",
    "place": "Remote",
    "claim": "New connectors in hours, not days.",
-   "result": ["90+", "live integrations, sending millions of events a day to Meta, Snap, Google and more."],
+   "result": ["150+", "live integrations, sending millions of events a day to Meta, Snap, Google and more."],
    "resume": [
     "Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.",
-    "Built the connectors platform to 90+ live integrations; cut new connector builds from days to hours.",
+    "Built the connectors platform to 150+ live integrations; cut new connector builds from days to hours.",
     "Shipped AI feedback analysis for 20,000 clients and a GPT-based PRD workflow that cut spec time 40%."
    ],
    "when": "2024 to 2025"
@@ -157,7 +157,18 @@
    "text": "About 18,000 places to see on Earth, on one globe."
   }
  ],
- "topSkills": ["Prototyping", "Forward-deployed work", "Onboarding and activation", "Fraud detection", "Human in the loop", "RAG", "SQL", "Distributed tracing", "B2B2B", "APIs and connectors"],
+ "topSkills": [
+  ["Prototyping", "proto", "Clickable in days"],
+  ["Forward-deployed work", "desk", "Built beside the client"],
+  ["Onboarding and activation", "doors", "50% faster start"],
+  ["Fraud detection", "fraud", "20 lakh payments a day"],
+  ["Human in the loop", "human", "30% less review work"],
+  ["RAG", "rag", "Answers with sources"],
+  ["SQL", "sql", "Six years of it"],
+  ["Distributed tracing", "slow", "25% off ad rendering"],
+  ["B2B2B", "b2b2b", "Used by Jio BlackRock"],
+  ["APIs and connectors", "plugs", "150+ live"]
+ ],
  "skills": [
   {
    "name": "Product",
@@ -312,7 +323,7 @@
    "items": [
     [
      "APIs and connectors",
-     "90+ live integrations at Datahash"
+     "150+ live integrations at Datahash"
     ],
     [
      "Event pipelines",
@@ -392,131 +403,56 @@
  ],
  "interests": "Treks, Formula 1, FC Barcelona, films, and lists of all of them.",
  "board": [
-  [
-   "-85%",
-   "time to onboard a client onto the B2B2B platform",
-   "zintlr",
-   "time"
-  ],
-  [
-   "-80%",
-   "support tickets, after onboarding split into five paths",
-   "datahash",
-   "time"
-  ],
-  [
-   "-60%",
-   "wait for reports, once people could run their own",
-   "medianet",
-   "time"
-  ],
-  [
-   "-40%",
-   "time spent writing specs, with a GPT-based workflow",
-   "datahash",
-   "time"
-  ],
-  [
-   "-35%",
-   "time to answer a sales lead",
-   "zintlr",
-   "time"
-  ],
-  [
-   "-30%",
-   "fraud review work, once AI sorted the alerts",
-   "zigram",
-   "time"
-  ],
-  [
-   "-25%",
-   "ad rendering time, worldwide",
-   "medianet",
-   "time"
-  ],
-  [
-   "+50%",
-   "release pace, with Claude Code workflows",
-   "zintlr",
-   "growth"
-  ],
-  [
-   "+50%",
-   "speed at which developers got going",
-   "datahash",
-   "growth"
-  ],
-  [
-   "+25%",
-   "developers who finished onboarding",
-   "datahash",
-   "growth"
-  ],
-  [
-   "80 ms",
-   "to check one transaction for fraud",
-   "zigram",
-   "scale"
-  ],
-  [
-   "20 lakh",
-   "transactions checked a day (2 million)",
-   "zigram",
-   "scale"
-  ],
-  [
-   "20,000+",
-   "clients on one data platform",
-   "datahash",
-   "scale"
-  ],
-  [
-   "90+",
-   "live integrations, moving millions of events a day",
-   "datahash",
-   "scale"
-  ],
-  [
-   "500+",
-   "corporate accounts in one view for a bank's managers",
-   "zintlr",
-   "scale"
-  ],
-  [
-   "400",
-   "dimensions added to each client record",
-   "zintlr",
-   "scale"
-  ],
-  [
-   "14",
-   "people on the team I led",
-   "zintlr",
-   "scale"
-  ]
+  ["-85%", "time to onboard a client onto the B2B2B platform", "zintlr", "time", "time to onboard a client"],
+  ["-80%", "support tickets, after onboarding split into five paths", "datahash", "time", "support tickets"],
+  ["-60%", "wait for reports, once people could run their own", "medianet", "time", "wait for reports"],
+  ["-40%", "time spent writing specs, with a GPT-based workflow", "datahash", "time", "time writing specs"],
+  ["-35%", "time to answer a sales lead", "zintlr", "time", "time to answer a lead"],
+  ["-30%", "fraud review work, once AI sorted the alerts", "zigram", "time", "fraud review work"],
+  ["-25%", "ad rendering time, worldwide", "medianet", "time", "ad rendering time"],
+  ["+50%", "release pace, with Claude Code workflows", "zintlr", "growth", "release pace"],
+  ["+50%", "speed at which developers got going", "datahash", "growth", "speed to get going"],
+  ["+25%", "developers who finished onboarding", "datahash", "growth", "finished onboarding"],
+  ["80 ms", "to check one transaction for fraud", "zigram", "scale", "to check a payment"],
+  ["20 lakh", "transactions checked a day (2 million)", "zigram", "scale", "payments a day"],
+  ["20,000+", "clients on one data platform", "datahash", "scale", "clients"],
+  ["150+", "live integrations, moving millions of events a day", "datahash", "scale", "live integrations"],
+  ["500+", "corporate accounts in one view for a bank's managers", "zintlr", "scale", "companies in one view"],
+  ["400", "dimensions added to each client record", "zintlr", "scale", "facts per record"],
+  ["14", "people on the team I led", "zintlr", "scale", "people on the team"]
  ],
  "method": [
   {
+   "pic": "trace",
+   "short": "25% less ad rendering time at Media.net",
    "title": "Find where the time goes",
    "text": "I pull the logs, write the SQL and read the funnel myself. Somewhere, a person or a packet is waiting.",
    "proof": "This is how a quarter of ad rendering time came out at Media.net."
   },
   {
+   "pic": "breaks",
+   "short": "40% less time writing specs at Datahash",
    "title": "Write down what can break",
    "text": "Timeouts, race conditions, empty states, the wrong person with access. It goes in the PRD before anyone writes code.",
    "proof": "A GPT-based PRD workflow at Datahash cut spec-writing time by 40%."
   },
   {
+   "pic": "click",
+   "short": "Weeks became days at Zintlr",
    "title": "Build one you can click",
    "text": "A working prototype in Claude Code, in front of users before engineering spends a sprint on it.",
    "proof": "At Zintlr that took discovery from weeks to days."
   },
   {
+   "pic": "loop",
+   "short": "30% less review work at Zigram",
    "title": "Keep a person in the loop",
    "text": "AI sorts and drafts, people decide. Evals, access control and audit logs sit around both.",
    "proof": "At Zigram it cut review work by 30%, with humans still making the call."
   },
   {
+   "pic": "measure",
+   "short": "25% more people finished onboarding at Datahash",
    "title": "Measure, then go again",
    "text": "Activation, completion, retention. If the number hasn't moved, it isn't finished.",
    "proof": "At Datahash, onboarding completion rose 25%."

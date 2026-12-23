@@ -45,7 +45,7 @@ Full story: https://pyhrishi.github.io/work/zigram/
 Full story: https://pyhrishi.github.io/work/datahash/
 
 - Split onboarding into 5 paths: activation 50% faster, completion up 25%, support tickets down 80%.
-- Built the connectors platform to 90+ live integrations; cut new connector builds from days to hours.
+- Built the connectors platform to 150+ live integrations; cut new connector builds from days to hours.
 - Shipped AI feedback analysis for 20,000 clients and a GPT-based PRD workflow that cut spec time 40%.
 
 ### Media.net, Product Analyst (February 2021 to May 2024)

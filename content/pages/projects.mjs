@@ -9,7 +9,7 @@ const brief = (rows) => `<dl class="brief">${rows.map(([a, b]) => `<div><dt>${md
 const screens = (id, rows, foot = '') => `<div class="screens" tabindex="0" role="region" aria-label="Screens from the app">${rows.map(([n, t, x, alt]) => `<figure class="phone"><img src="%B%shots/${id}-${n}.webp" width="390" height="844" loading="lazy" decoding="async" alt="${esc(alt)}"><figcaption><b>${md(t)}<span class="vh">. </span></b>${md(x)}</figcaption></figure>`).join('')}</div>${foot ? `<p class="small">${md(foot)}</p>` : ''}`;
 const wide = (f, t, x, alt, w = 1440, hh = 900) => `<figure class="shot"><img src="%B%shots/${f}.webp" width="${w}" height="${hh}" loading="lazy" decoding="async" alt="${esc(alt)}"><figcaption><b>${md(t)}</b> ${md(x)}</figcaption></figure>`;
 // what went wrong: [title, what happened, what changed, when, repo/commit]
-const slips = (rows) => `<ol class="slips">${rows.map(([t, a, b, d, u]) => `<li><h3>${md(t)}</h3><p>${md(a)}</p><p class="fix"><b>Now:</b> ${md(b)}</p>${d ? `<p class="when">${d}${u ? `. <a href="${GH}${u.replace(' ', '/commit/')}" target="_blank" rel="noopener">See the change<span class="vh">: ${esc(t)}</span></a>` : ''}</p>` : ''}</li>`).join('')}</ol>`;
+const slips = (rows) => `<ol class="slips">${rows.map(([t, a, b, d, u]) => `<li><details><summary>${md(t)}</summary><p>${md(a)}</p><p class="fix"><b>Now:</b> ${md(b)}</p>${d ? `<p class="when">${d}${u ? `. <a href="${GH}${u.replace(' ', '/commit/')}" target="_blank" rel="noopener">See the change<span class="vh">: ${esc(t)}</span></a>` : ''}</p>` : ''}</details></li>`).join('')}</ol>`;
 const PHOTOS = 'Photos inside the screens come from Wikimedia Commons and are credited in the app.';
 
 /* the shop each project has on the street: awning, wall, text on the awning */

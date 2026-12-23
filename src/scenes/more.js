@@ -6,21 +6,25 @@ export const more = {
   board(el) {
     const rows = $$('li', el), chips = $$('.chip', el), glyphs = '0123456789+-';
     const flap = (r, d) => { if (calm) return; $$('.v i', r).forEach((c, j) => { const end = c.dataset.c; if (end === ' ') return; let n = 4 + j * 2; const go = () => { if (n-- <= 0) { c.textContent = end; return; } c.textContent = glyphs[Math.random() * 12 | 0]; c.classList.remove('f'); void c.offsetWidth; c.classList.add('f'); setTimeout(go, 62); }; setTimeout(go, d); }); };
-    const show = (f, user) => { let k = 0; chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f))); rows.forEach((r) => { r.hidden = f !== 'all' && r.dataset.f !== f; if (!r.hidden) flap(r, k++ * 55); }); if (user) { used('Read the flap board'); sound.tick(); } };
+    const show = (f, user) => { let k = 0; chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f))); rows.forEach((r) => { r.hidden = f !== 'all' && r.dataset.f !== f; if (!r.hidden) flap(r, k++ * 55); }); el.classList.remove('go'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('go')); if (user) { used('Read the flap board'); sound.tick(); } };
     chips.forEach((c) => c.addEventListener('click', () => show(c.dataset.f, true))); seen(el, () => show('time'), .15);
   },
 
   /* How I work: a train that stops at each step as you scroll */
   line(el) {
     const ol = $('ol', el), stops = $$('li', ol), train = $('.train', el); let cur = 0, raf = 0;
-    const step = () => { raf = 0; const r = ol.getBoundingClientRect(), first = stops[0].offsetTop + 16, last = stops.at(-1).offsetTop + 16, g = clamp(innerHeight * .52 - r.top, first, last); cur += (g - cur) * (calm ? 1 : .14); train.style.transform = `translateY(${cur.toFixed(1)}px)`; stops.forEach((s) => s.classList.toggle('on', s.offsetTop <= cur + 6)); if (Math.abs(g - cur) > .4) raf = requestAnimationFrame(step); };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(step); }, { passive: true }); step();
+    /* on a phone the line runs down the page, on a laptop it runs across */
+    const step = () => {
+      raf = 0; const r = ol.getBoundingClientRect(), across = stops[1].offsetLeft > stops[0].offsetLeft, key = across ? 'offsetLeft' : 'offsetTop', add = across ? 0 : 16, first = stops[0][key] + add, last = stops.at(-1)[key] + add, g = across ? first + (last - first) * clamp((innerHeight * .86 - r.top) / (innerHeight * .62)) : clamp(innerHeight * .52 - r.top, first, last);
+      cur += (g - cur) * (calm ? 1 : .14); train.style.transform = across ? `translate(${(cur - 4).toFixed(1)}px,-10px)` : `translateY(${cur.toFixed(1)}px)`; stops.forEach((s) => s.classList.toggle('on', s[key] <= cur + 6)); if (Math.abs(g - cur) > .4) raf = requestAnimationFrame(step);
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(step); }, { passive: true }); addEventListener('resize', step); step();
   },
 
   /* Skills: ten windows light up as you arrive, and one button opens the lift and the other floors */
   wall(el) {
-    const wins = $$('li a', el), rest = $$('.unlit i', el), btn = $('#rest'), floors = $('#floors'), name = btn.textContent;
-    if (!calm) { const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); wins.forEach((w, i) => w.animate([{ backgroundColor: '#35566a', color: '#fbfaf5' }, { backgroundColor: '#35566a', color: '#fbfaf5', offset: .6 }, { backgroundColor: '#ffd15c', color: '#14262e' }], { duration: 420, delay: i * 75, fill: 'backwards' })); }, { threshold: .25 }); io.observe(el); }
+    const wins = $$('li .sc', el), rest = $$('.unlit i', el), btn = $('#rest'), floors = $('#floors'), name = btn.textContent;
+    if (!calm) { const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); wins.forEach((w, i) => w.animate([{ filter: 'brightness(.32) saturate(.5)' }, { filter: 'brightness(.32) saturate(.5)', offset: .6 }, { filter: 'none' }], { duration: 420, delay: i * 75, fill: 'backwards' })); }, { threshold: .25 }); io.observe(el); }
     const open = (v) => { rest.forEach((i, k) => (i.style.transitionDelay = calm || !v ? '0s' : k * 14 + 'ms')); el.classList.toggle('all', v); if (v) floors.removeAttribute('hidden'); else floors.setAttribute('hidden', 'until-found'); btn.setAttribute('aria-expanded', String(v)); btn.textContent = v ? 'Show just the ten' : name; };
     btn.addEventListener('click', () => { const v = btn.getAttribute('aria-expanded') !== 'true'; open(v); v ? sound.lift() : sound.tick(); if (v) floors.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' }); });
     /* Ctrl+F can find a word on a floor that's still closed. Open up, and send the lift there. */

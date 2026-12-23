@@ -1,4 +1,4 @@
-// Datahash as a telephone exchange: five doors at the front, 90 connectors on the wall, and three lines out to the ad platforms.
+// Datahash as a telephone exchange: five doors at the front, 150 connectors on the wall, and three lines out to the ad platforms.
 import { KERB, C, rgb, rnd } from './world.js';
 import { used, calm } from '../scenes/kit.js';
 import { sound } from '../sound.js';
@@ -14,8 +14,8 @@ export const SLOT = NEW, HATCH = (k) => [10.56, F + .42, LZ(k)];
 export function datahash(put, person) {
   const doorX = (i) => 10.4 + .24 + i * .48, DZ = 7.62, line = [[11.6, 7.78], [11.6, 8.10], [10.35, 8.10], [10.35, 8.36], [12.75, 8.36], [12.75, 8.62], [10.35, 8.62], [10.35, 8.82], [12.9, 8.82]];
   const along = (s) => { for (let i = 1; i < line.length; i++) { const [a, b] = [line[i - 1], line[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (s <= l) return [mix(a[0], b[0], s / l), mix(a[1], b[1], s / l)]; s -= l; } return line.at(-1); };
-  const sockets = Array.from({ length: 90 }, (_, i) => ({ x: SX(i % 15), y: SY(Math.floor(i / 15)), c: [K.coral, K.sun, K.blue, K.mint, K.rose, K.gold][Math.floor(rnd(i * 3.7) * 6)], s: rnd(i + 5) * 9 }));
-  const cords = [[17, 51, 0], [24, 73, 2], [62, 36, 1], [71, 43, 3], [42, 12, 4]];
+  const sockets = Array.from({ length: 150 }, (_, i) => ({ x: 10.66 + (i % 25) * .0724, y: SY(Math.floor(i / 25)), c: [K.coral, K.sun, K.blue, K.mint, K.rose, K.gold][Math.floor(rnd(i * 3.7) * 6)], s: rnd(i + 5) * 9 }));
+  const cords = [[28, 85, 0], [40, 122, 2], [103, 60, 1], [119, 72, 3], [71, 21, 4]];
   return { mode: 'build', room: 0, hold: 0, cam: { ...VIEW.build, t: [...VIEW.build.t] }, hour: VIEW.build.hour, five: 0, tickets: 100, open: 0, next: 0, id: 36, crowd: Array.from({ length: 36 }, (_, i) => { const [x, z] = along(i * .235); return { x, z, i, d: -1 }; }),
     m: { src: -1, dst: -1, send: -1, at: [0, 0, 0], fly: -1 }, made: [], spark: 0,
     rate: [...NORMAL], hist: PLACES.map((_, k) => Array.from({ length: 70 }, (_, i) => NORMAL[k] + (rnd(i * 3 + k * 50) - .5) * 5)), drop: -1, since: 0, wait: 6, beat: 0, cars: [], heap: [0, 0, 0], hit: [0, 0, 0], sent: 0, fixed: 1, still: 0,
@@ -35,8 +35,8 @@ export function datahash(put, person) {
       const n = Math.round(this.tickets * shut); for (let i = 0; i < n; i++) { const l = Math.floor(i / 20), a = i % 5, b = Math.floor((i % 20) / 5); put.box(13.12 + a * .135, KERB + l * .10, 7.72 + b * .165, .125, .095, .155, (rnd(i) - .5) * .16, [K.gold, rgb('#dca86a'), rgb('#f0c27a')][i % 3]); }
 
       if (this.room < .04) return;
-      /* inside: the exchange. 90 sockets, one for each live integration */
-      put.box(11.58, KERB + .14, 5.383, 2.16, .74, .016, 0, K.board); for (const p of sockets) { const b = Math.sin(T * 1.4 + p.s) > -.55; put.box(p.x, p.y, SZ, .082, .056, .02, 0, b ? p.c : p.c.map((v) => v * .35), b ? 3 : 0); }
+      /* inside: the exchange. 150 sockets, one for each live integration */
+      put.box(11.58, KERB + .14, 5.383, 2.16, .74, .016, 0, K.board); for (const p of sockets) { const b = Math.sin(T * 1.4 + p.s) > -.55; put.box(p.x, p.y, SZ, .05, .056, .02, 0, b ? p.c : p.c.map((v) => v * .35), b ? 3 : 0); }
       cords.forEach(([a, b, c], j) => { const A = sockets[a], B = sockets[b], col = [K.coral, K.sun, K.blue, K.mint, K.rose, K.gold][c], n = 36, sag = .07 + rnd(j) * .07; for (let i = 0; i <= n; i++) { const u = i / n, y = mix(A.y, B.y, u) + .02 - Math.sin(u * 3.1416) * sag, z = SZ + .03 + Math.sin(u * 3.1416) * .05; if (y > KERB + .04) put.ball(mix(A.x, B.x, u), y, z, .0095, .0095, .0095, col); } const u = (T * .45 + j * .23) % 1, y = mix(A.y, B.y, u) + .02 - Math.sin(u * 3.1416) * sag; put.glow(mix(A.x, B.x, u), y, SZ + .04 + Math.sin(u * 3.1416) * .05, .12, [1, .9, .6]); });
       [[10.92, 5.66, 2], [11.86, 5.66, 4], [12.32, 5.68, 5]].forEach(([x, z, w], i) => person(x + Math.sin(T * .5 + i * 2) * .05, F, z, WEAR[w], i, S, { s: 1.0, dry: 1, hop: Math.max(0, Math.sin(T * 1.6 + i * 2)) * .01 }));
       // the visitor's own connectors, plugged in at the end of the board

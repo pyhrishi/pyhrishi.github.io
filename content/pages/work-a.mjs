@@ -1,5 +1,5 @@
 // Bidgely and Zintlr, in detail.
-import { p, ul, h, ch, fig, flow, table, nums, terms, links, tools, code, cards, bars, team, note, lab } from '../kit.mjs';
+import { p, ul, h, ch, fig, flow, table, nums, terms, links, tools, code, cards, bars, team, note, lab, picture, lead } from '../kit.mjs';
 import { evening, question, record, phonecall } from './trails.mjs';
 
 export const bidgely = {
@@ -32,7 +32,7 @@ export const bidgely = {
       table(['Where', 'What I did there', 'Why it matters here'], [
         ['[Zintlr](../zintlr/)', 'Ran a B2B2B platform on the customer\'s own servers', 'Software that lives in someone else\'s building'],
         ['[Zigram](../zigram/)', 'Took a real-time AI engine to enterprise release, with audit logs and a person in the loop', 'Regulated customers, and models people must be able to trust'],
-        ['[Datahash](../datahash/)', 'Built a platform to 90+ live integrations', 'Getting data in and out of systems you don\'t control'],
+        ['[Datahash](../datahash/)', 'Built a platform to 150+ live integrations', 'Getting data in and out of systems you don\'t control'],
         ['[Media.net](../medianet/)', 'Found 25% of loading time with tracing and SQL', 'Reading long lines of data until they give something up'],
       ])),
     ch('The product in public numbers', p('These are Bidgely\'s figures from its own pages, not mine.'),
@@ -50,7 +50,7 @@ export const zintlr = {
   facts: [['Role', 'Senior Technical Product Manager'], ['When', 'August to October 2026'], ['Where', 'Bengaluru, on site'], ['Team', '3 product, 7 engineers, 1 designer, 3 QA'], ['Field', 'B2B data and sales AI']],
   play: 'zintlr', site: 'https://zintlr.com/',
   chapters: [
-    ch('The company and the brief', p('[Zintlr](https://zintlr.com/about-us) is a Bengaluru company that helps sales teams find the right person at the right business. It combines a database of verified contacts with a read on how each buyer likes to be spoken to.', 'I was hired to own the whole product surface: make the product sell itself more, build AI into it rather than beside it, and open the data up as an API that other companies could build on. In practice that became four products with four kinds of customer.'),
+    ch('The company and the brief', lead('I led the product division: a B2B2B platform, a property CRM, an AI layer for bankers and the sales dashboard.'), picture('b2b2b'), p('[Zintlr](https://zintlr.com/about-us) is a Bengaluru company that helps sales teams find the right person at the right business. It combines a database of verified contacts with a read on how each buyer likes to be spoken to.', 'I was hired to own the whole product surface: make the product sell itself more, build AI into it rather than beside it, and open the data up as an API that other companies could build on. In practice that became four products with four kinds of customer.'),
       table(['Product', 'Who used it', 'What I was responsible for'], [
         ['Zinbit', 'Financial firms such as Jio BlackRock, and their customers', 'The platform itself, its launch and its onboarding'],
         ['Bhoomi CRM', 'Property firms such as Gopalan Enterprises', 'Taking it to market: positioning, pricing, packages'],

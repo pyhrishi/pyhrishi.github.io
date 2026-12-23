@@ -32,4 +32,6 @@ export function tween(ms, f) {
   const p = new Promise((res) => { let t0 = 0; const go = (t) => { if (stop) return res(false); t0 ||= t; const k = Math.min(1, (t - t0) / ms); f(k, t - t0); k < 1 ? (id = requestAnimationFrame(go)) : res(true); }; id = requestAnimationFrame(go); });
   p.cancel = () => { stop = true; cancelAnimationFrame(id); }; return p;
 }
+/* the drawn pictures move once as they come into view, and again if you point at one */
+export const pictures = () => { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('on'); } }), { threshold: .4 }); $$('.sc').forEach((s) => { io.observe(s); (s.closest('a') || s).addEventListener('pointerenter', (e) => { if (calm || e.pointerType !== 'mouse' || s.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) return; s.classList.remove('on'); void s.getBoundingClientRect(); s.getAnimations({ subtree: true }).forEach((a) => { a.currentTime = 0; }); s.classList.add('on'); }); }); };
 export const seen = (el, f, threshold = .5) => new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); f(); } }, { threshold }).observe(el);

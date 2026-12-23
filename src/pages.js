@@ -1,5 +1,5 @@
 // The detail pages: chapter line, small experiments, and the live project pictures.
-import { stage, calm, css } from './scenes/kit.js';
+import { stage, calm, css, pictures } from './scenes/kit.js';
 import { reading } from './comfort/read.js';
 import { buzz } from './comfort/core.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], base = document.body.dataset.base;
@@ -58,4 +58,8 @@ const LAB = {
 const start = async (e) => { if (e.matches('.dots-c')) return dots(e); if (e.dataset.lab) return LAB[e.dataset.lab]?.(e); if (e.dataset.scene) { const m = await import('./scenes/built.js'); try { await m.built[e.dataset.scene.split('.')[1]](e); } catch (err) { console.warn(err); } } };
 // the light ones start straight away, so nothing on the page moves later; the heavy ones wait until they are close
 $$('.dots-c,[data-lab]:not([data-lab=atlas])').forEach((e) => start(e)); $$('[data-lab=atlas],[data-scene]').forEach((e) => seen.observe(e));
+pictures();
+/* every word at once, for those who like it that way, remembered for next time */
+const folds = $$('.rest,.cards details,.slips details'), every = $('#every'); if (every && folds.length) { const set = (v) => { folds.forEach((d) => { d.open = v; }); every.setAttribute('aria-pressed', String(v)); every.textContent = v ? 'Hide the long text' : 'Show all the words'; }; let w = 0; try { w = localStorage.getItem('words') === '1'; } catch { /* private */ } if (w) set(true); every.hidden = false; every.addEventListener('click', () => { const v = every.getAttribute('aria-pressed') !== 'true', y = every.getBoundingClientRect().top; set(v); scrollBy({ top: every.getBoundingClientRect().top - y, behavior: 'instant' }); try { localStorage.setItem('words', v ? '1' : '0'); } catch { /* private */ } }); }
+let were = []; addEventListener('beforeprint', () => { were = folds.filter((d) => !d.open); were.forEach((d) => { d.open = true; }); }); addEventListener('afterprint', () => were.forEach((d) => { d.open = false; }));
 reading();

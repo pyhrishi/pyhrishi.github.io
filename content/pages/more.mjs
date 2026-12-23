@@ -1,5 +1,5 @@
 // The pages behind the numbers, the way of working, the skills and the projects.
-import { p, ul, h, ch, fig, flow, table, nums, terms, links, tools, code, cards, bars, note, lab, icon, md, esc, slug } from '../kit.mjs';
+import { p, ul, h, ch, fig, flow, table, nums, terms, links, tools, code, cards, bars, note, lab, icon, md, esc, slug, picture, rest } from '../kit.mjs';
 import { clinic } from './trails.mjs';
 
 /* ---------- every number, explained ---------- */
@@ -17,7 +17,7 @@ const EX = [
   ['80 ms', 'zigram', 'to check a payment', 'The time to decide pass, review or block.', 'Everything has to happen before the money moves. A blink takes roughly 300 ms, so this is over well before you could notice it.', 'blink'],
   ['20 lakh', 'zigram', 'payments a day', 'That is 2 million.', 'Spread evenly it is about 23 every second, day and night, with no lunch break. Real traffic isn\'t even, so the busy hour is much worse than that.', 'rate'],
   ['20,000+', 'datahash', 'clients on one platform', 'Businesses whose data the platform looked after.', 'At that size nobody can watch each one. It is the reason for the detector that spots when a single client\'s match rate slips.', 'dots:20000'],
-  ['90+', 'datahash', 'live integrations', 'Connections in daily use between a shop\'s systems and an ad platform.', 'Each one signs in, translates, checks consent, scrambles personal details, removes doubles and keeps watch. A shared platform did those jobs once, for all of them.', 'dots:90'],
+  ['150+', 'datahash', 'live integrations', 'Connections in daily use between a shop\'s systems and an ad platform.', 'Each one signs in, translates, checks consent, scrambles personal details, removes doubles and keeps watch. A shared platform did those jobs once, for all of them.', 'dots:150'],
   ['500+', 'zintlr', 'corporate accounts in one view', 'Companies a bank\'s relationship managers look after.', 'The point wasn\'t to show 500 things. It was to show the five worth calling today, with the reason.', 'dots:500'],
   ['400', 'zintlr', 'dimensions per record', 'Facts the platform could add to a company\'s name.', 'Matched on the company\'s registration number, then filled and checked.', 'dots:400'],
   ['14', 'zintlr', 'people on the team', 'Three in product, seven engineers, one designer and three in QA.', 'I led the three product people directly and worked alongside the rest.', 'people'],
@@ -44,7 +44,7 @@ const CATCH = [
 ];
 export const ANCHOR = (at, v) => { const e = EX.find((x) => x[1] === at && x[0] === v); if (!e) throw new Error(`No explanation for ${v} at ${at}`); return slug(at + '-' + e[2]); };
 const PLACE = { zintlr: 'Zintlr', zigram: 'Zigram', datahash: 'Datahash', medianet: 'Media.net' }, INK = { zintlr: '#14715a', zigram: '#1f5c86', datahash: '#8a4a14', medianet: '#b23a24' };
-const one = ([v, at, t, what, how, pic]) => `<article class="big" id="${slug(at + '-' + t)}" style="--c:${INK[at]}"><h3><b class="num">${v.replace('-', '−')}</b>${esc(t)}</h3><div><p><b>What it is.</b> ${md(what)}</p><p><b>${/^[-+]/.test(v) ? 'How it moved' : 'Why it matters'}.</b> ${md(how)}</p><p><b>The catch to look for.</b> ${md(CATCH[EX.findIndex((e) => e[1] === at && e[2] === t)])}</p>${Array.isArray(pic) ? bars(t, [[pic[0], pic[1], '#9fb6ba'], [pic[2], pic[3], INK[at]]]) : pic === 'blink' ? lab('blink', '<p>Tap to flash the light for exactly 80 ms, then compare it with a blink.</p>') : pic === 'rate' ? lab('rate', '<p>Payments since you opened this page, at that rate:</p>') : pic === 'people' ? '' : `<canvas class="dots-c" data-n="${pic.split(':')[1]}" data-c="${INK[at]}" role="img" aria-label="${pic.split(':')[1]} dots"></canvas>`}<a class="from" href="%B%work/${at}/"><img src="%B%logos/${at}.webp" width="32" height="32" alt="" loading="lazy">The ${PLACE[at]} story</a></div></article>`;
+const one = ([v, at, t, what, how, pic]) => `<article class="big" id="${slug(at + '-' + t)}" style="--c:${INK[at]}"><h3><b class="num">${v.replace('-', '−')}</b>${esc(t)}</h3><div><p>${md(what)}</p>${Array.isArray(pic) ? bars(t, [[pic[0], pic[1], '#9fb6ba'], [pic[2], pic[3], INK[at]]]) : pic === 'blink' ? lab('blink', '<p>Tap to flash the light for exactly 80 ms, then compare it with a blink.</p>') : pic === 'rate' ? lab('rate', '<p>Payments since you opened this page, at that rate:</p>') : pic === 'people' ? '' : `<canvas class="dots-c" data-n="${pic.split(':')[1]}" data-c="${INK[at]}" role="img" aria-label="${pic.split(':')[1]} dots"></canvas>`}${rest(`<p><b>${/^[-+]/.test(v) ? 'How it moved' : 'Why it matters'}.</b> ${md(how)}</p><p><b>The catch to look for.</b> ${md(CATCH[EX.findIndex((e) => e[1] === at && e[2] === t)])}</p>`, /^[-+]/.test(v) ? 'How, and the catch' : 'Why, and the catch')}<a class="from" href="%B%work/${at}/"><img src="%B%logos/${at}.webp" width="32" height="32" alt="" loading="lazy">The ${PLACE[at]} story</a></div></article>`;
 export const numbers = () => ({
   title: 'Seventeen numbers, explained', lead: 'What each one measures, how it moved, what it looks like, and the catch. Percentages are drawn with "before" set to 100, because the change is the honest part to compare.',
   desc: 'Every number on Hrishikesh Sarode\'s résumé, with what it measures, how it moved and a picture of it.', c: '#10303a', sign: 'The numbers',
@@ -74,7 +74,7 @@ order  by min(step_order)`, 'An example. The last column is the one people forge
       note('At Media.net, this is how a quarter of the loading time came out.')),
     ch('Write down what can break', p('Then the spec. Mine are short on the happy path, because everyone agrees about that, and long on everything else.'),
       table(['Always in the spec', 'The question it answers'], [['The problem, in one sentence', 'Would the customer nod?'], ['Not doing', 'What will people assume we are building?'], ['States', 'What do you see when it is empty, loading, half done, failed, or not yours to open?'], ['Races', 'What if two people do this at once?'], ['Timeouts', 'How long do we wait, and what do we show meanwhile?'], ['Access', 'Who must never see this?'], ['The number', 'What moves if it works, and what might move if we fool ourselves?'], ['The way back', 'How do we switch it off at 2 am?']]),
-      note('At Datahash, a GPT-based workflow did the first draft and cut spec time by 40%. The table above is what people still had to think about.')),
+      note('At Datahash, a GPT-based workflow did the first draft and cut spec time by 40%. People still did the thinking.')),
     ch('Build one you can click', p('A spec describes a product. A prototype lets someone be annoyed by it, which is much more useful. I build mine in Claude Code, with real words and realistic data, and put them in front of people before a sprint is spent.'),
       flow('A prototype in an afternoon', [['One screen', 'The moment that has to work', '', '#7d3fa0'], ['Real words', 'Their terms, their data shape', '', '#d99100'], ['Break it', 'Empty, slow and wrong, on purpose', '', '#d9472f'], ['Hand it over', 'And stay quiet', '', '#1f5c86'], ['Throw most away', 'Keep what survived', '', '#2f9a5f']]),
       p('This website was made that way, and so were the [projects](%B%projects/).'), note('At Zintlr, working out what a client needed went from weeks to days.')),
@@ -143,11 +143,11 @@ const TRAP = {
   'QA and releases': 'A release nobody can undo at 2 am.',
 };
 const where = (t) => { const k = Object.keys(WORK).find((n) => t.includes(n)); return k ? `<a href="%B%work/${WORK[k]}/">${k}</a>` : t.includes('Canopy') ? '<a href="%B%projects/canopy/">Canopy</a>' : ''; };
-export const skills = (D) => ({
+export const skills = (D, PIC = Object.fromEntries(D.topSkills.map(([n, k]) => [n, k]))) => ({
   title: 'Skills, where I used them, and what I\'m studying', lead: 'Forty skills: what each one means, where it was put to work, and the usual way to get it wrong. After that, the tools, and the 17-part curriculum I study from.',
   desc: 'Forty product, AI, data, business and systems skills with proof, plus a searchable 954-topic AI product leader curriculum.', c: '#1f5c86', sign: 'The tower',
   chapters: [
-    ...D.skills.filter((s) => !s.study).map((s) => ch(s.name, `<ul class="skills">${s.items.map(([n, t]) => `<li id="${slug(n)}"><b>${esc(n)}</b><p>${esc(MORE[n] || '')}</p><p class="at">${esc(t)}${where(t) ? `. See ${where(t)}` : ''}</p><p class="trap"><b>Easy to get wrong.</b> ${esc(TRAP[n])}</p></li>`).join('')}</ul>`)),
+    ...D.skills.filter((s) => !s.study).map((s) => ch(s.name, `<ul class="skills">${s.items.map(([n, t]) => `<li id="${slug(n)}">${PIC[n] ? picture(PIC[n]) : ''}<b>${esc(n)}</b><p>${esc(MORE[n] || '')}</p><p class="at">${esc(t)}${where(t) ? `. See ${where(t)}` : ''}</p>${rest(`<p class="trap">${esc(TRAP[n])}</p>`, 'Easy to get wrong')}</li>`).join('')}</ul>`)),
     ch('The tools', p('What I\'ve used at work or on my own projects.'),
       h('AI'), tools(['Claude Code', 'Claude'], ['MCP', 'Model Context Protocol'], ['LangGraph', 'LangGraph'], ['PydanticAI', 'Pydantic'], 'Pinecone', ['Milvus', 'Milvus'], 'Antigravity'),
       h('Data'), tools(['SQL', 'PostgreSQL'], ['Apache Hive', 'Apache Hive'], ['Google Cloud', 'Google Cloud'], ['Tag Manager, server side', 'Google Tag Manager'], ['Firebase', 'Firebase']),
@@ -161,7 +161,7 @@ export const skills = (D) => ({
         ['Applied AI engineering: agents, tool use, voice', '[AI voice calling at Zintlr](%B%work/zintlr/#ai-that-makes-the-phone-call), [agent orchestration at Zigram](%B%work/zigram/#building-with-agents)'],
         ['Evaluations and guardrails', '[Alert triage at Zigram](%B%work/zigram/#ai-that-sorts-people-who-decide), [CSR Copilot\'s number checks](%B%projects/csr/)'],
         ['Retrieval and knowledge systems', '[Canopy](%B%projects/canopy/)'],
-        ['APIs, identity and data', '[90+ integrations at Datahash](%B%work/datahash/#what-a-connector-really-does)'],
+        ['APIs, identity and data', '[150+ integrations at Datahash](%B%work/datahash/#what-a-connector-really-does)'],
         ['Observability and performance', '[Tracing at Media.net](%B%work/medianet/#finding-the-missing-25)'],
         ['Pricing and go-to-market', '[Bhoomi at Zintlr](%B%work/zintlr/#bhoomi-a-crm-for-people-who-sell-property)'],
         ['Regulation and governance', '[Reporting and audit logs at Zigram](%B%work/zigram/#proof-for-the-auditor)'],

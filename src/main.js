@@ -1,4 +1,4 @@
-import { $, $$, calm, clamp, tween, used, ran, seen } from './scenes/kit.js';
+import { $, $$, calm, clamp, tween, used, ran, seen, pictures } from './scenes/kit.js';
 import { sound } from './sound.js';
 import { start as comfort, swipe, hold, act as ask, able, cancelTwo, has, EDGE, cameFrom, get, say } from './comfort/core.js';
 import { calmNow } from './comfort/prefs.js';
@@ -127,6 +127,7 @@ fire.addEventListener('click', () => { if (!city) return; const t = performance.
 const PLACES = [['top', 'The city'], ...pins.map((p) => [p.dataset.id, p.textContent.trim()]), ['contact', 'The tea stall'], ['numbers', 'The numbers'], ['method', 'How I work'], ['skills', 'Skills'], ['built', 'Things I\'ve built'], ['end', 'The end']];
 const nowAt = () => { let k = 0; PLACES.forEach(([id], i) => { const e = document.getElementById(id); if (i && e.getBoundingClientRect().top < innerHeight * .4) k = i; }); return scrollY + innerHeight > document.body.scrollHeight - 4 ? PLACES.length - 1 : k; };
 const hop = (i) => { const p = PLACES[i]; if (!p) return null; return { text: p[1], go: () => { if (i && i < 7) return visit(p[0]); if (city && !calm) jump = null; i ? document.getElementById(p[0]).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) : scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } }; };
+pictures();
 comfort({
   home: true, text: 'main',
   where: (k) => { const i = nowAt(); if (k === 'next') return hop(i + 1); if (k === 'up') return hop(0); return i || scrollY > innerHeight * .4 ? hop(Math.max(0, i - 1)) : cameFrom() ? { text: 'Back', go: () => history.back() } : null; },
