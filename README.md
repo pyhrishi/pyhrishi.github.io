@@ -26,6 +26,7 @@ Edit either on GitHub and commit. A workflow rebuilds the pages, the one-page r√
 | The 954-topic study map | `data/atlas.json` |
 
 The pages show pictures first. The one line on show above each picture is in `content/leads.mjs`, the drawings are in `content/scenes.mjs`, and which chapter gets which drawing is `PICS` in `content/kit.mjs`. Every other paragraph goes under "Read the rest" by itself.
+The icons in the step-by-step lists, and the few words beside each, are in `content/steps.mjs`, under the list's own title. The build stops if a list has more steps than icons.
 The ten skills in the lit windows are `topSkills` in `content/resume.json`: the skill, its drawing, and a proof of a few words.
 
 `content/kit.mjs` has the building blocks: flows, tables, bars, cards, tool lists, walk-throughs. `**bold**`, `[links](https://‚Ä¶)` and `` `code` `` work inside any text.
