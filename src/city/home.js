@@ -2,6 +2,7 @@
 import { KERB, C, rgb } from './world.js';
 import { used, calm } from '../scenes/kit.js';
 import { sound } from '../sound.js';
+import { label, clear, put } from './labels.js';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, sm = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 const span = (h, a, b, e = .025) => clamp((h - a) / e) * clamp((b - h) / e);
 
@@ -71,7 +72,7 @@ const clock = (h) => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440,
 
 export function homeCard(el, city) {
   const $ = (s) => el.querySelector(s), H = city.life.home, cv = $('canvas'), x = cv.getContext('2d'), range = $('input'), time = $('.when'), kw = $('.kw'), tell = $('.tell'), split = $('.split'), play = $('.play'), day = $('.day'), quiz = $('.quiz'), q = $('.q'), opts = [...el.querySelectorAll('.opts button')], next = $('.next'), begin = $('.begin'), scrub = $('.scrub'), tags = document.querySelector('.tags');
-  const chip = {}; for (const k in TAGS) { const t = document.createElement('span'); t.style.setProperty('--c', COL[k]); t.textContent = NAME[k]; tags.append(t); chip[k] = t; }
+  const chip = {}; for (const k in TAGS) { chip[k] = label(NAME[k], COL[k]); }
   let run = !city.frozen, colour = false, mode = 'day', r = 0, score = 0, right = false, told = false, last = 0, win = [0, 24], drawn = 0, arrived = 0; const full = Array.from({ length: 481 }, (_, i) => usage(Math.min(23.999, i / 20)));
   const words = (h) => STORY.find(([b]) => h < b)[1];
   function plot() {
@@ -97,7 +98,7 @@ export function homeCard(el, city) {
   split.addEventListener('click', () => { colour = !colour; split.setAttribute('aria-pressed', String(colour)); key.hidden = !colour; used('Read a smart meter'); sound.tick(); plot(); });
 
   // on a phone, slide the page so the house and the question are both in view
-  const card = $('.board-card'), fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = quiz.getBoundingClientRect().bottom - c.top + 18, top = Math.max(72, innerHeight - need); scrollTo({ top: scrollY + c.top - top, behavior: calm ? 'auto' : 'smooth' }); };
+  const card = $('.board-card'), fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = quiz.getBoundingClientRect().bottom - c.top + 18, top = Math.min(card.offsetTop + 76, Math.max(72, innerHeight - need)); scrollTo({ top: scrollY + c.top - top, behavior: calm ? 'auto' : 'smooth' }); };
   const key = $('.legend'); for (const k of ['geyser', 'ac', 'scooter', 'lights', 'washer', 'fridge', 'solar']) { const s = document.createElement('span'); s.style.setProperty('--c', COL[k]); s.textContent = NAME[k]; key.append(s); }
   /* the game: the roof goes back on, and only the line is left */
   function round(k) { r = k; right = told = false; const R = ROUNDS[r]; win = [R.a, R.b]; drawn = city.frozen ? 1 : 0; H.lid = true; q.textContent = R.q; q.className = 'q'; opts.forEach((b, i) => { b.textContent = R.o[i]; b.disabled = false; b.className = 'chip'; }); next.classList.add('wait'); H.hour = R.a % 24; read(); if (city.frozen) city.settle(); plot(); }
@@ -111,7 +112,7 @@ export function homeCard(el, city) {
     frame(S, screen, fly) {
       const dt = Math.min(.1, (S.now - (last || S.now)) / 1000); last = S.now; if (mode === 'day' && run && !fly && S.now - arrived > 1500 && S.now > hold) { const h = H.hour, v = (h > 5.8 && h < 9.7) || (h > 18 && h < 22.6) ? .42 : 1.25; H.hour = (h + dt * v) % 24; } else if (mode === 'quiz' && !told && !fly) { const R = ROUNDS[r]; if (S.open < .05) drawn = Math.min(1, drawn + dt / 3.6); H.hour = (R.a + (R.b - R.a) * drawn) % 24; }
       if (run || mode === 'quiz') { read(); plot(); }
-      const only = mode === 'quiz' ? (told ? ROUNDS[r].k : '') : null; for (const k in chip) { const [a, b, c] = TAGS[k], on = !fly && S.open > .8 && (only === null ? H.w[k] > (k === 'solar' ? .18 : .3) && (k !== 'fridge' || colour) : k === only), [px, py] = screen(X + a, KERB + b, Z + c); chip[k].style.opacity = on ? 1 : 0; chip[k].style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`; }
+      clear(card); const only = mode === 'quiz' ? (told ? ROUNDS[r].k : '') : null; for (const k in chip) { const [a, b, c] = TAGS[k], on = !fly && S.open > .8 && (only === null ? H.w[k] > (k === 'solar' ? .18 : .3) && (k !== 'fridge' || colour) : k === only), _ = put(chip[k], on, screen(X + a, KERB + b, Z + c)); }
     },
   };
 }

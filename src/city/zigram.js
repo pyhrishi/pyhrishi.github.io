@@ -62,14 +62,15 @@ export function zigram(put, person) {
 export function zigramCard(el, city) {
   const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)], Z = city.life.bank, tabs = $$('.modes .chip'), legs = $$('.leg'), chips = $$('.signals .chip'), bars = $$('.scale i'), nums = $$('.scale b'), verdict = $('.verdict-r'), model = $('.model'), r = $('#slow'), out = $('output'), slow = $('.slow'), count = $('#count'), card = $('.board-card'), t0 = performance.now(); let last = 0, tries = 0, right = 0, decided = 0;
   const view = () => { const s = city.shots.zigram, c = Z.cam; s.t = c.t; s.w = c.w; s.h = c.h; s.yaw = c.yaw; s.pitch = c.pitch; s.rain = Z.rain; city.time('zigram', Z.hour); };
-  const fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = $('.act').getBoundingClientRect().bottom - c.top + 20, top = Math.max(64 + innerHeight * .27, innerHeight - need); scrollTo({ top: scrollY + c.top - top, behavior: calm ? 'auto' : 'smooth' }); };
+  const fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = $('.act').getBoundingClientRect().bottom - c.top + 20, top = Math.min(card.offsetTop + 76, Math.max(64 + innerHeight * .27, innerHeight - need)); scrollTo({ top: scrollY + c.top - top, behavior: calm ? 'auto' : 'smooth' }); };
   const rate = () => { const k = Z.mode === 'speed' ? Math.pow(60, +r.value / 100) : 1; out.textContent = k < 1.5 ? 'Real speed' : `${Math.round(k)} times slower`; r.setAttribute('aria-valuetext', out.textContent); city.rate(1 / k); };
   const go = (m, user) => { Z.set(m, city.frozen); tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.m === m))); legs.forEach((l) => (l.hidden = l.dataset.leg !== m)); el.classList.toggle('riding', m !== 'speed' || !!user); rate(); if (m === 'judge') ask(); if (user) { sound.tone(m === 'speed' ? 150 : 210, .22, 'sine', .16, m === 'speed' ? 70 : 420); requestAnimationFrame(fit); } if (city.frozen) { view(); city.settle(); } };
   tabs.forEach((t) => t.addEventListener('click', () => go(t.dataset.m, true)));
 
-  /* the speed of it */
-  r.addEventListener('input', () => { rate(); used('Slowed the city down'); sound.tone(700 - r.value * 4, .05, 'sine', .04); });
-  slow.addEventListener('click', () => { const from = +r.value, to = from > 50 ? 0 : 100; used('Slowed the city down'); sound.tone(to ? 500 : 200, .6, 'sine', .08, to ? 120 : 520); tween(calm ? 1 : 900, (q) => { r.value = from + (to - from) * q; rate(); }).then(() => (slow.textContent = to ? 'Back to real speed' : 'Slow the city down')); });
+  /* the speed of it. On a phone the card moves down first, or it would hide the very thing you slowed */
+  const seen = () => { if (innerWidth >= 900) return; el.classList.add('riding'); requestAnimationFrame(fit); };
+  r.addEventListener('input', () => { rate(); used('Slowed the city down'); sound.tone(700 - r.value * 4, .05, 'sine', .04); }); r.addEventListener('change', seen);
+  slow.addEventListener('click', () => { seen(); const from = +r.value, to = from > 50 ? 0 : 100; used('Slowed the city down'); sound.tone(to ? 500 : 200, .6, 'sine', .08, to ? 120 : 520); tween(calm ? 1 : 900, (q) => { r.value = from + (to - from) * q; rate(); }).then(() => (slow.textContent = to ? 'Back to real speed' : 'Slow the city down')); });
 
   /* the rules */
   const tally = (user) => { const [c, f] = score(Z.mask, Z.model); $('.signals').classList.toggle('all', !!Z.model); bars[0].style.width = c / 20 * 100 + '%'; bars[1].style.width = Math.min(100, f / 120 * 100) + '%'; nums[0].textContent = `${c} of 20`; nums[1].textContent = `${f} of 180`; const won = c >= GOAL && f < LIMIT;

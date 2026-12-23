@@ -10,11 +10,11 @@ let city = null, PIN = {}, jump = null, kindNow = '';
 
 /* ---------- where the city sits on the screen for each view ---------- */
 function area(name, W, H) {
-  if (name === 'hero') { const short = H <= 560 && W >= 560; if (W < 900 && !short) { const say = $('.hero .say'), h = has('xl') ? say.offsetTop - 80 : H - say.offsetHeight - 98; return { x: 0, y: 62, w: W, h: Math.max(220, h) }; } return { x: W * .37, y: 54, w: W * .63, h: H - 54 }; }
+  if (name === 'hero') { const short = H <= 560 && W >= 560; if (W < 900 && !short) { const say = $('.hero .say'), h = has('xl') ? say.offsetTop - 80 : say.offsetTop + say.firstElementChild.offsetTop - 76; return { x: 0, y: 62, w: W, h: Math.max(220, h) }; } return { x: W * .37, y: 54, w: W * .63, h: H - 54 }; }
   if (name === 'sky') return wide() ? { x: W * .34, y: 0, w: W * .66, h: H } : { x: 0, y: 64, w: W, h: H * .59 - 64 };
   if (wide() || (H <= 560 && W >= 560)) return { x: Math.min(W * .42, 600), y: 70, w: W - Math.min(W * .42, 600) - 20, h: H - 100 };
-  // on a phone the scene fills whatever the card leaves free
-  const c = $(`[data-shot="${name}"] .board-card`)?.getBoundingClientRect().top ?? H; return { x: 0, y: 64, w: W, h: clamp(c, H * .38, H * .59) - 72 };
+  // on a phone the scene fills whatever the card leaves free, and a ride leaves more of it free
+  const s = $(`[data-shot="${name}"]`), c = s?.querySelector('.board-card')?.getBoundingClientRect().top ?? H; return { x: 0, y: 64, w: W, h: clamp(c, H * .38, H * (s?.classList.contains('trip') ? .78 : .59)) - 72 };
 }
 
 /* ---------- the camera follows the page ---------- */
@@ -28,13 +28,13 @@ function visit(id) { const el = document.getElementById(id); jump = null; const 
 pins.forEach((p) => p.addEventListener('click', (e) => { e.preventDefault(); used('Tapped a building'); visit(p.dataset.id); }));
 
 /* ---------- each frame: pins ride on their buildings, the clock ticks, the words stay readable ---------- */
-const now = $('#now'), clockBtn = $('#clock'); let shown = '', sky = '';
+const now = $('#now'), clockBtn = $('#clock'); let shown = '', sky = '', low = false;
 const hhmm = (h) => { const m = Math.floor(h * 60 + .001) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 const lum = (c) => c[0] * .30 + c[1] * .59 + c[2] * .11;
 function onframe(S, screen, fly) {
   const h = city?.lapsing ? hhmm(S.hour) : hhmm(bengaluru()); if (h !== shown) now.textContent = shown = h;
   const k = (lum(S.light.top) > 0.446 ? 'T' : 't') + (lum(S.light.bot) > 0.456 ? 'B' : 'b') + (lum(S.light.mid) > 0.474 ? 'M' : 'm'); if (k !== sky) { sky = k; root.classList.toggle('sky-top', k[0] === 'T'); root.classList.toggle('sky-bot', k[1] === 'B'); root.classList.toggle('sky-mid', k[2] === 'M'); }
-  const show = S.focus === 'hero' && S.intro > 1.9; pins.forEach((p, i) => { p.classList.toggle('on', show && S.intro > 1.9 + i * .12); if (S.focus === 'hero') { const [x, y] = screen(...PIN[p.dataset.id]); p.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; } });
+  const show = S.focus === 'hero' && S.intro > 1.9 && !low; pins.forEach((p, i) => { const [x, y] = screen(...PIN[p.dataset.id]); p.classList.toggle('on', show && S.intro > 1.9 + i * .12 && !(scrollY > 12 && y < 106)); /* never half under the bar */ if (S.focus === 'hero') { p.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; } });
   act[S.focus]?.frame?.(S, screen, fly);
 }
 
@@ -102,8 +102,12 @@ const act = {
 
 /* ---------- the bar, sound, later sections ---------- */
 const bar = $('.bar'), solid = $$('[data-bar]'); let tick = 0;
-const paint = () => { tick = 0; let s = null; for (const e of solid) { const r = e.getBoundingClientRect(); if (r.top <= 32 && r.bottom > 32) s = e; } bar.classList.toggle('filled', !!s); bar.classList.toggle('over', !s && scrollY > innerHeight * .55); const bg = s ? getComputedStyle(s).backgroundColor : '', c = bg.match(/[\d.]+/g); bar.style.setProperty('--bar', bg); bar.classList.toggle('dark', !!c && lum(c) < 110); }; new MutationObserver(() => paint()).observe(root, { attributeFilter: ['data-theme', 'data-c'] });
-addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(paint); }, { passive: true }); paint();
+/* The city stands still while the page moves. So the opening words stop at the line where they began and fade there, before they can cross the rooftops. */
+const words = $('.hero .say'); let left = -1;
+function leaving() { const y = Math.max(0, Math.min(scrollY, innerHeight)); if (y === left) return; left = y; const flow = has('xl') && !wide(), u = flow ? 0 : Math.min(1, Math.max(0, (y / innerHeight - .16) / .22)); words.style.setProperty('--up', (y + Math.min(34, y * .4)).toFixed(0) + 'px'); words.style.opacity = u ? (1 - u).toFixed(3) : ''; words.classList.toggle('gone', !flow && y > words.offsetHeight * .55); low = y > innerHeight * .3; }
+hero.addEventListener('focusin', (e) => { if (left > 40 && e.target.matches(':focus-visible')) scrollTo({ top: 0, behavior: 'instant' }); });
+const paint = () => { tick = 0; leaving(); let s = null; for (const e of solid) { const r = e.getBoundingClientRect(); if (r.top <= 32 && r.bottom > 32) s = e; } bar.classList.toggle('filled', !!s); bar.classList.toggle('over', !s && scrollY > 12); const bg = s ? getComputedStyle(s).backgroundColor : '', c = bg.match(/[\d.]+/g); bar.style.setProperty('--bar', c ? `rgb(${c.slice(0, 3).join(' ')}/.994)` : ''); bar.classList.toggle('dark', !!c && lum(c) < 110); }; new MutationObserver(() => { left = -1; paint(); }).observe(root, { attributeFilter: ['data-theme', 'data-c'] });
+addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(paint); }, { passive: true }); addEventListener('resize', () => { left = -1; if (!tick) tick = requestAnimationFrame(paint); }); paint();
 const snd = $('#sound'); snd.addEventListener('click', () => { const v = sound.toggle(); snd.setAttribute('aria-pressed', String(v)); if (v) sound.chime(); });
 const near = new IntersectionObserver((es) => es.forEach(async (e) => { if (!e.isIntersecting) return; near.unobserve(e.target); const [f, n] = e.target.dataset.scene.split('.'), m = f === 'built' ? await import('./scenes/built.js') : await import('./scenes/more.js'); try { await m[f][n](e.target); } catch (err) { console.warn(n, err); } }), { rootMargin: '700px 300px' }); $$('[data-scene]').forEach((e) => near.observe(e));
 

@@ -2,6 +2,7 @@
 import { KERB, C, rgb, rnd } from './world.js';
 import { used, calm } from '../scenes/kit.js';
 import { sound } from '../sound.js';
+import { label, clear, put } from './labels.js';
 import { SOURCES, PLACES, SENDS, NORMAL, CLIENTS, READS, clients, usual, latest, detect } from './signals.js';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, sm = (t) => { t = clamp(t); return t * t * (3 - 2 * t); }, back = (t) => { t = clamp(t); const c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
 const K = Object.fromEntries(Object.entries({ ...C, leaf: C.white, rust: C.white, black: '#1b2629', board: '#22343c', lime: '#4fd68a', red: '#ff5a47', wood: '#8c6a4e', top: '#b98b62', belt: '#2b4650', slat: '#4b7380', steel: '#dfe7ea', sun: '#ffd15c', cream2: '#fff3da', dull: '#a9a39a' }).map(([k, v]) => [k, rgb(v)]));
@@ -75,10 +76,10 @@ export function datahash(put, person) {
 
 /* ---------- the card ---------- */
 export function datahashCard(el, city) {
-  const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)], D = city.life.desk, tabs = $$('.modes .chip'), legs = $$('.leg'), card = $('.board-card'), tagbox = document.querySelector('.tags'); let last = 0, was = -1, wound = false;
-  const tag = (t, c) => { const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--c', c); tagbox.append(s); return s; }, T = [...PLACES.map(([n, c]) => tag(n, c)), tag('No. 91', '#ffd15c'), tag('The scrambler', '#6fd6ff')], put = (t, on, p) => { t.style.opacity = on ? 1 : 0; t.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-100%)`; };
+  const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)], D = city.life.desk, tabs = $$('.modes .chip'), legs = $$('.leg'), card = $('.board-card'); let last = 0, was = -1, wound = false;
+  const T = [...PLACES.map(([n, c]) => label(n, c)), label('No. 91', '#ffd15c'), label('The scrambler', '#6fd6ff')];
   const view = () => { const s = city.shots.datahash, c = D.cam; s.t = c.t; s.w = c.w; s.h = c.h; s.yaw = c.yaw; s.pitch = c.pitch; city.time('datahash', D.hour); };
-  const fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = $('.act').getBoundingClientRect().bottom - c.top + 20, top = Math.max(64 + innerHeight * .25, innerHeight - need); scrollTo({ top: scrollY + c.top - top, behavior: calm ? 'auto' : 'smooth' }); };
+  const fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = $('.act').getBoundingClientRect().bottom - c.top + 20, top = Math.min(card.offsetTop + 76, Math.max(64 + innerHeight * .25, innerHeight - need)); scrollTo({ top: scrollY + c.top - top, behavior: calm ? 'auto' : 'smooth' }); };
   const go = (m, user) => { D.set(m, city.frozen); tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.m === m))); legs.forEach((l) => (l.hidden = l.dataset.leg !== m)); el.classList.toggle('riding', m !== 'build' || !!user); if (m === 'signals') watch(); if (m === 'build') { stop(); blank(); } else stop(); if (user) { sound.tone(m === 'doors' ? 150 : 210, .22, 'sine', .16, m === 'doors' ? 70 : 420); requestAnimationFrame(fit); } if (city.frozen) { view(); city.settle(); if (m === 'signals') { D.wait = 0; city.settle(); say(`One of them has just dropped. Which one?`); } } };
   tabs.forEach((t) => t.addEventListener('click', () => go(t.dataset.m, true)));
 
@@ -119,5 +120,5 @@ export function datahashCard(el, city) {
 
   blank(); screen();
   return { enter() { D.set('build', true); D.made = []; go('build'); if (!city.frozen) { D.room = 0; D.hold = .9; } wound = false; show(); view(); }, leave() { clearInterval(typing); go('build'); stop(); el.classList.remove('riding'); T.forEach((t) => (t.style.opacity = 0)); },
-    frame(S, at, fly) { if (city.frozen && !wound && S.focus === 'datahash') { wound = true; D.set(D.mode, true); city.settle(); } view(); const v = Math.round(D.tickets); if (v !== was) left.textContent = was = v; const sig = D.mode === 'signals' && D.room > .95 && !fly; for (let k = 0; k < 3; k++) put(T[k], sig, at(...HATCH(k))); const [x, y] = SLOT(Math.max(0, D.made.length - 1)); put(T[3], D.mode === 'build' && D.m.done && D.spark > .02, at(x, y + .09, 5.45)); put(T[4], sig && stage === 'watch' && D.still < 5 && D.still > .6, at(GATE, F + .50, LZ(1))); if (D.mode !== 'signals') D.still = 0; else if (S.now - last > 60 || city.frozen) { last = S.now; if (!box.hidden) paint(); if (stage === 'watch' && D.drop >= 0 && D.since > 9 && !city.frozen) { caught(`It was ${name(D.drop)}. It had been down for 9 seconds, and that's with only three lines to watch.`); sound.bad(); } } } };
+    frame(S, at, fly) { if (city.frozen && !wound && S.focus === 'datahash') { wound = true; D.set(D.mode, true); city.settle(); } view(); const v = Math.round(D.tickets); if (v !== was) left.textContent = was = v; const sig = D.mode === 'signals' && D.room > .95 && !fly; clear(card); const intro = sig && stage === 'watch' && D.still < 5; /* the machine is introduced first, then the three lines */ for (let k = 0; k < 3; k++) put(T[k], sig && !intro, at(...HATCH(k))); const [x, y] = SLOT(Math.max(0, D.made.length - 1)); put(T[3], D.mode === 'build' && D.m.done && D.spark > .02, at(x, y + .09, 5.45)); put(T[4], intro && D.still > .6, at(GATE, F + .50, LZ(0) - .32)); if (D.mode !== 'signals') D.still = 0; else if (S.now - last > 60 || city.frozen) { last = S.now; if (!box.hidden) paint(); if (stage === 'watch' && D.drop >= 0 && D.since > 9 && !city.frozen) { caught(`It was ${name(D.drop)}. It had been down for 9 seconds, and that's with only three lines to watch.`); sound.bad(); } } } };
 }

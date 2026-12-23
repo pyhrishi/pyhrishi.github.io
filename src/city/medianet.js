@@ -2,13 +2,13 @@
 import { KERB, rgb, rnd } from './world.js';
 import { used, calm } from '../scenes/kit.js';
 import { sound } from '../sound.js';
+import { label, clear, put } from './labels.js';
 import { BRANDS, SLOW, READERS, stay, top, worth, best, round, STEPS, GOAL, spans, total } from './auction.js';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, sm = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 const K = Object.fromEntries(Object.entries({ white: '#fbfaf5', black: '#1b2629', sun: '#ffd15c', amber: '#ffc53d', coral: '#f0795b', steel: '#cfd8dc', wood: '#8c6a4e', paper: '#fff6e4', ink: '#35566a', lime: '#4fd68a', orange: '#f2732a', box: '#d9a05f' }).map(([k, v]) => [k, rgb(v)]));
 const WEAR = ['#e4573d', '#ffd15c', '#3a8fd0', '#fbfaf5', '#c94f8a', '#2f9a5f', '#7d3fa0', '#f0906a', '#2b3f6b', '#5fc4b0'].map(rgb), BC = ['#ffb52e', '#5fb4e6', '#5fd0a8', '#e2a06a'].map(rgb), SC = STEPS.map((s) => rgb(s[3]));
-const X = .7, Z = 5.6, H = .84 * .72, FY = (k) => KERB + k * H + .05 * .72, CROWN = [2.42, KERB + 3.5 * .72, 7.32], RUN = 5;
+const X = .7, Z = 5.6, H = .84 * .72, FY = (k) => KERB + k * H + .05 * .72, CROWN = [2.42, KERB + 3.62 * .72, 7.32], RUN = 5;
 const VIEW = { auction: { t: [2.12, 1.38, 7.02], w: 3.7, h: 4.5, yaw: 45, pitch: 30, hour: 19.9 }, trace: { t: [1.64, 1.66, 7.0], w: 2.55, h: 3.9, yaw: 24, pitch: 21, hour: 21 }, race: { t: [1.75, 1.75, 6.55], w: 3.6, h: 3.9, yaw: 45, pitch: 26, hour: 21 } };
-export const ROOF = [2.05, KERB + 4.75 * .72, 6.95];
 const FROM = [[6.7, 1.5, 1.6], [11.6, 1.6, 6.5], [6.6, 1.5, 11.5], [1.6, 3.4, 1.5], [12.2, 2.2, 3.0], [9.0, .5, 9.5]];
 
 export function medianet(put, person) {
@@ -58,9 +58,9 @@ export function medianet(put, person) {
 /* ---------- the card ---------- */
 export function medianetCard(el, city) {
   const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)], M = city.life.ads, tabs = $$('.modes .chip'), legs = $$('.leg'), card = $('.board-card'), fmt = (n) => n.toLocaleString('en-GB'); let last = 0, wound = false;
-  const tag = document.createElement('span'); document.querySelector('.tags').append(tag);
-  const view = () => { const s = city.shots.medianet, c = M.cam; s.t = c.t; const tight = innerWidth < 900 ? { auction: .78, trace: .92, race: 1 }[M.mode] : 1; M.tight += (tight - M.tight) * (city.frozen ? 1 : .08); s.w = c.w; s.h = c.h * M.tight; s.yaw = c.yaw; s.pitch = c.pitch; city.time('medianet', M.hour); };
-  const fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = $('.act').getBoundingClientRect().bottom - c.top + 20, y = Math.max(64 + innerHeight * .25, innerHeight - need); scrollTo({ top: scrollY + c.top - y, behavior: calm ? 'auto' : 'smooth' }); };
+  const tag = label('', '#fff');
+  const view = () => { const s = city.shots.medianet, c = M.cam; s.t = c.t; const tight = innerWidth < 900 ? { auction: innerWidth < 600 ? .93 : 1.08, trace: .98, race: 1 }[M.mode] : 1; M.tight += (tight - M.tight) * (city.frozen ? 1 : .08); s.w = c.w; s.h = c.h * M.tight; s.yaw = c.yaw; s.pitch = c.pitch; city.time('medianet', M.hour); };
+  const fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = $('.act').getBoundingClientRect().bottom - c.top + 20, y = Math.min(card.offsetTop + 76, Math.max(64 + innerHeight * .25, innerHeight - need)); scrollTo({ top: scrollY + c.top - y, behavior: calm ? 'auto' : 'smooth' }); };
   const compact = () => { el.classList.add('riding'); requestAnimationFrame(fit); };
   const go = (m, user) => { M.set(m, city.frozen); tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.m === m))); legs.forEach((l) => (l.hidden = l.dataset.leg !== m)); if (user) { sound.tone(210, .22, 'sine', .16, 420); compact(); if (m === 'auction') play(true); } if (m === 'trace') reset(); if (m === 'race') { if (user) race(); } if (city.frozen) { view(); city.settle(); } };
   tabs.forEach((t) => t.addEventListener('click', () => go(t.dataset.m, true)));
@@ -89,7 +89,7 @@ export function medianetCard(el, city) {
   const rb = $('.race'), out = $('.tell'); let on = false; const race = () => { M.race(); on = true; out.dataset.s = ''; out.textContent = 'Loading both hoardings.'; }; rb.addEventListener('click', () => { race(); used('Raced two ads'); sound.tick(); if (city.frozen) city.settle(); });
   return { enter() { M.set('auction', true); page = 0; go('auction'); play(false); if (!city.frozen) { M.at = 0; M.go = 0; setTimeout(() => { if (demo && state === 'live' && city.shot === 'medianet') M.go = 1; }, 1500); } else M.at = best(M.bids).at; wound = false; view(); }, leave() { M.go = 0; state = 'idle'; demo = true; el.classList.remove('riding'); tag.style.opacity = 0; M.set('race'); },
     frame(S, at, fly) {
-      if (city.frozen && !wound && S.focus === 'medianet') { wound = true; M.set(M.mode, true); if (state === 'live' && demo) sold(); else city.settle(); } view(); const live = M.mode === 'auction' && state === 'live', b = live && M.at > 0 ? top(M.bids, M.at) : null, show = !fly && b && b.price; tag.style.opacity = show ? 1 : 0; if (show) { const s = `₹${b.price}, ${BRANDS[b.who]}`; if (tag.textContent !== s) { tag.textContent = s; tag.style.setProperty('--c', ['#f2a01e', '#3f9bd6', '#3fb58c', '#b0703a'][b.who]); } const p = at(...ROOF); tag.style.transform = `translate(${p[0].toFixed(1)}px,${Math.max(104, p[1]).toFixed(1)}px) translate(-50%,-100%)`; }
+      if (city.frozen && !wound && S.focus === 'medianet') { wound = true; M.set(M.mode, true); if (state === 'live' && demo) sold(); else city.settle(); } view(); const live = M.mode === 'auction' && state === 'live', b = live && M.at > 0 ? top(M.bids, M.at) : null, show = !fly && b && b.price; clear(card); if (!show) put(tag, false, CROWN); else { const s = `₹${b.price}, ${BRANDS[b.who]}`; if (tag.textContent !== s) { tag.textContent = s; tag.style.setProperty('--c', ['#f2a01e', '#3f9bd6', '#3fb58c', '#b0703a'][b.who]); } put(tag, true, at(...CROWN)); }
       if (live && !city.frozen) { if (demo && M.at >= best(M.bids).at + .012) sold(); else if (M.at >= 1) sold(); }
       if (S.now - last > 40) { last = S.now; if (M.mode === 'auction' && state === 'live') { gauge(); chart(); } else if (M.mode === 'trace') rows.forEach((r, i) => r.classList.toggle('now', !!M.now?.[i])); }
       if (on && M.t >= 3 && out.dataset.s !== '1' && M.t < 4) { out.dataset.s = '1'; out.textContent = 'After: loaded.'; sound.yes(); } if (on && M.t >= 4) { on = false; out.dataset.s = ''; out.textContent = 'After finished in three quarters of the time.'; sound.tick(); }

@@ -44,7 +44,7 @@ export function world() {
     for (let k = 0; k < 5; k++) { const y = KERB + k * .84 * HK; raw(x + .07, z + .07, y, 1.56, 1.60, .036, '#e6cda2', '#f1dcb4'); front(x + .07, x + wall, y + .036, y + .84 * HK, z + .072, '#f6e3c2'); side(z + .07, z + wall + .04, y + .036, y + .84 * HK, x + .072, '#f0d6ab'); }
     box(x + .1, z + 1.55, 4.3, 1.5, .06, .62, C.dark); sign(0, 'f', x + .85, KERB + 4.42 * HK, z + 1.61, 1.25, 1.42); roofBits(x, z, 4.3, 1.7, 1.7, '#f8a184', 4); raw(x + 1.7, z + .12, y0 - .05, .05, 1.46, y1 - y0 + .1, C.dark); side(z + .85 - .67, z + .85 + .67, y0, y1, x + 1.757, C.dark, 7);
     g = GROUP.adfront; box(x, z + wall, 0, 1.7, .07, 4.2, C.coral); box(x - .04, z + wall, 0, 1.78, .11, .52, '#d9614a'); wins(x, z, .56, 1.7, 1.7, 3.6, 5, 0, 8, 3); for (let k = 1; k < 8; k++) raw(x, z + 1.7, led(k), 1.725, .025, .024, '#f5937a'); front(x + .55, x + 1.15, KERB, KERB + .30, z + 1.75, C.glass, .1); awning(x + .4, z + 1.74, .56, .9, C.sun); raw(x + .12, z + 1.7, y0 - .05, 1.46, .05, y1 - y0 + .1, C.dark); front(x + .85 - .67, x + .85 + .67, y0, y1, z + 1.757, C.dark, 6);
-    g = GROUP.adtags; sign(10, 'f', x + .85, y1 + .075, z + 1.76, .56, .62); sign(11, 's', z + .85, y1 + .075, x + 1.76, .56, .62); g = base;
+    g = GROUP.adtags; sign(10, 'f', x + .85, y1 + .06, z + 1.76, .94, 1.0); sign(11, 's', z + .85, y1 + .06, x + 1.76, .94, 1.0); g = base;
   });
   job('datahash', 17, () => {
     const x = 10.4, z = 5.3, base = g; foot.push([x, z, 2.4, 2.3, 1.4]);

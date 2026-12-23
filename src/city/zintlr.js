@@ -2,6 +2,7 @@
 import { KERB, C, rgb, rnd } from './world.js';
 import { used, calm } from '../scenes/kit.js';
 import { sound } from '../sound.js';
+import { label, clear, put } from './labels.js';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, sm = (t) => { t = clamp(t); return t * t * (3 - 2 * t); }, mixc = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
 const K = { amber: rgb('#ffc53d'), lime: rgb('#4fd68a'), sun: rgb('#ffd15c'), red: rgb('#ff5a47'), white: rgb('#fbfaf5'), dark: rgb('#27414a'), black: rgb('#1b2629'), green: rgb('#2f9a5f'), glass: rgb('#35566a'), steel: rgb('#cfd8dc'), blue: rgb('#5aa0c8'), mint: rgb('#b4ecd4'), box: rgb('#c99257'), teal: rgb('#4aa9b4'), me: rgb('#ffd15c') };
 
@@ -74,12 +75,13 @@ export function zintlr(put, person) {
 
 /* ---------- the card ---------- */
 export function zintlrCard(el, city) {
-  const $ = (s) => el.querySelector(s), Z = city.life.zintlr, chips = [...el.querySelectorAll('.where button')], panes = [...el.querySelectorAll('.leg')], road = $('.road-note'), tags = document.querySelector('.tags'), en = $('.en'), again = $('.enrich'), seg = [...el.querySelectorAll('.seg .chip')], bars = [...el.querySelectorAll('.wait i')], count = $('.score-n'); let timer = 0, shown = '', touched = false;
-  const tag = (t, c) => { const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--c', c); tags.append(s); return s; }, T = { me: tag('Me', '#ffd15c'), cust: tag('Their customers', '#4fd68a'), rack: tag('Runs in their own building', '#e4573d'), call: tag('Call today', '#ffd15c') };
-  const put = (t, on, p) => { t.style.opacity = on ? 1 : 0; t.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-100%)`; };
-  const show = (k) => { if (k === shown) return; shown = k; panes.forEach((p) => { p.hidden = p.dataset.leg !== k; }); road.hidden = k !== 'ride'; };
+  const $ = (s) => el.querySelector(s), Z = city.life.zintlr, chips = [...el.querySelectorAll('.where button')], panes = [...el.querySelectorAll('.leg')], road = $('.road-note'), en = $('.en'), again = $('.enrich'), seg = [...el.querySelectorAll('.seg .chip')], bars = [...el.querySelectorAll('.wait i')], count = $('.score-n'), card = $('.board-card'); let timer = 0, shown = '', touched = false;
+  const T = { me: label('Me', '#ffd15c'), cust: label('Their customers', '#4fd68a'), rack: label('Runs in their own building', '#e4573d'), call: label('Call today', '#ffd15c') };
+  /* While you travel, the card shrinks to its buttons and drops to the foot of the screen, so the road is what you see. The section keeps its height, so the page never jumps. */
+  const phone = () => innerWidth < 900, show = (k) => { if (k === shown) { if (k === 'ride') road.textContent = way(); return; } const ride = k === 'ride', y = phone() && shown ? card.getBoundingClientRect().top : null; if (ride && phone()) el.style.minHeight = el.offsetHeight + 'px'; shown = k; panes.forEach((p) => { p.hidden = p.dataset.leg !== k; }); road.hidden = !ride; if (ride) road.textContent = way(); el.classList.toggle('trip', ride && phone()); if (!ride) { el.style.minHeight = ''; if (el.classList.contains('riding') && city.shot === 'zintlr' && Math.abs($('.act').getBoundingClientRect().bottom + 22 - innerHeight) < 200) requestAnimationFrame(fit); } if (y !== null && !calm && city.shot === 'zintlr') { const d = y - card.getBoundingClientRect().top; if (Math.abs(d) > 8) card.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)' }); } };
+  const way = () => `On the way to ${{ fund: 'the asset manager', site: 'the property developer', bank: 'the bank', hq: 'head office' }[Z.to]}, over the traffic.`;
   const press = () => chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.to === Z.to)));
-  const card = $('.board-card'), fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = $('.act').getBoundingClientRect().bottom - c.top + 22, top = Math.max(64 + innerHeight * .34, innerHeight - need); scrollTo({ top: scrollY + c.top - top, behavior: calm ? 'auto' : 'smooth' }); };
+  const fit = () => { if (innerWidth >= 900) return; const c = card.getBoundingClientRect(), need = $('.act').getBoundingClientRect().bottom - c.top + 22, top = Math.min(card.offsetTop + 76, Math.max(64 + innerHeight * .34, innerHeight - need)); scrollTo({ top: scrollY + el.getBoundingClientRect().top + card.offsetTop - top, behavior: calm ? 'auto' : 'smooth' }); };
   const go = (k, user) => { clearTimeout(timer); if (user) { touched = true; el.classList.add('riding'); requestAnimationFrame(fit); used('Rode along to a client'); sound.honk('auto'); } if (city.frozen) { Z.go(k, true); city.settle(); } else Z.go(k); press(); show(Z.phase === 'ride' ? 'ride' : Z.at); if (city.frozen) sync(); };
   chips.forEach((c) => c.addEventListener('click', () => go(c.dataset.to, true)));
   again.addEventListener('click', () => { Z.en = .02; Z.run = 1; Z.since = 1.2; used('Enriched a record'); sound.tick(); if (city.frozen) city.settle(); });
@@ -93,7 +95,7 @@ export function zintlrCard(el, city) {
     leave() { clearTimeout(timer); el.classList.remove('riding'); for (const k in T) T[k].style.opacity = 0; if (!city.frozen) Z.go('hq', true); },
     frame(S, screen, fly) {
       view(); press(); show(Z.phase === 'ride' ? 'ride' : Z.at); const there = Z.phase === 'there', n = Math.round(8 + (400 - 8) * clamp((Z.en - .02) / .98)); if (Z.at === 'fund' && en.textContent !== String(n)) en.textContent = n;
-      put(T.me, !fly && (Z.phase === 'ride' || Z.since < (Z.at === 'fund' ? 2.6 : 5)), screen(Z.px, KERB + .36 + (Z.phase === 'ride' ? Z.y + .02 : 0), Z.pz)); put(T.cust, !fly && there && Z.at === 'fund' && Z.en > .97, screen(12.2, KERB + .34, 3.85)); put(T.rack, !fly && there && Z.at === 'fund' && Z.since > 2.9 && Z.en < .97, screen(11.62, KERB + .34, 3.2)); const i = Z.top[0], [x, z] = Z.spot(i); put(T.call, !fly && there && Z.at === 'bank' && Z.since2 > 1.6, screen(x, KERB + .60, z));
+      clear(card); put(T.me, !fly && (Z.phase === 'ride' || Z.since < (Z.at === 'fund' ? 2.6 : 5)), screen(Z.px, KERB + .36 + (Z.phase === 'ride' ? Z.y + .02 : 0), Z.pz)); put(T.cust, !fly && there && Z.at === 'fund' && Z.en > .97, screen(12.2, KERB + .34, 3.85)); put(T.rack, !fly && there && Z.at === 'fund' && Z.since > 2.9 && Z.en < .97, screen(11.62, KERB + .34, 3.2)); const i = Z.top[0], [x, z] = Z.spot(i); put(T.call, !fly && there && Z.at === 'bank' && Z.since2 > 1.6, screen(x, KERB + .60, z));
     },
   };
 }
