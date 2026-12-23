@@ -5,7 +5,9 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const font = (w, s) => `${w} ${s}px Schibsted, sans-serif`;
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// live: it changes when someone changes the setting
+import { calmNow } from '../comfort/prefs.js';
+export let calm = calmNow(); addEventListener('comfort', () => { calm = calmNow(); });
 export const base = () => document.body.dataset.base;
 export const text = async (f) => (await fetch(base() + 'data/' + f)).text();
 export const ints = async (f, T = Int16Array) => new T(Uint8Array.from(atob(await text(f)), (c) => c.charCodeAt(0)).buffer);
@@ -14,12 +16,14 @@ export const ran = new Set();
 export const used = (name) => { ran.add(name); dispatchEvent(new Event('ran')); };
 
 // Canvas that knows its size, redraws on resize and only animates while on screen.
+const still = () => 'paused' in document.documentElement.dataset;
 export function stage(cv, draw) {
   const x = cv.getContext('2d'); let W = 0, H = 0, on = false, raf = 0, run = false;
-  const frame = (t) => { raf = 0; draw(x, W, H, t); if (on && run && !raf) raf = requestAnimationFrame(frame); };
+  const frame = (t) => { raf = 0; draw(x, W, H, t); if (on && run && !raf && !still()) raf = requestAnimationFrame(frame); };
   const kick = () => { if (!raf && W) raf = requestAnimationFrame(frame); };
   new ResizeObserver(() => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2.5); if (Math.abs(r.width - W) < .5 && Math.abs(r.height - H) < .5) return; W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); kick(); }).observe(cv);
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) kick(); }).observe(cv);
+  addEventListener('pausing', (e) => { if (!e.detail && on && run) kick(); });
   return { kick, play(v) { run = v; if (v) kick(); }, get w() { return W; }, get h() { return H; } };
 }
 // Runs f(progress, elapsed ms) every frame for ms, then resolves.

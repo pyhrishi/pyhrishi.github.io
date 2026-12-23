@@ -8,6 +8,7 @@
 - [How I work](https://pyhrishi.github.io/method/)
 - [Skills and study map](https://pyhrishi.github.io/skills/)
 - [Projects](https://pyhrishi.github.io/projects/)
+- [50 ways to use this site](https://pyhrishi.github.io/comfort/)
 - [LinkedIn](https://www.linkedin.com/in/hrishikeshsarode)
 - [GitHub](https://github.com/pyhrishi)
 - [Email](mailto:mail.sarodehrishi21@gmail.com)
