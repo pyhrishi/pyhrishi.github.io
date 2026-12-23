@@ -101,7 +101,7 @@ const edge = (col, seed) => { let x = 0, d = 'M0 150', r = seed; const n = () =>
 
 /* the sky for every half hour, so the first paint already matches the time in Bengaluru */
 const hx = (c) => c.map((v) => Math.round(Math.min(1, v) * 255).toString(16).padStart(2, '0')).join(''), lum = (c) => c[0] * .30 + c[1] * .59 + c[2] * .11;
-const SKIES = Array.from({ length: 48 }, (_, i) => { const s = skyAt(i / 2 + .25); return hx(s.top) + hx(s.mid) + hx(s.bot) + (lum(s.top) > .50 ? 1 : 0) + (lum(s.bot) > .42 ? 1 : 0) + (lum(s.mid) > .45 ? 1 : 0) + (s.night > .85 ? 'n' : s.night > .2 ? 'e' : 'd'); }).join(' ');
+const SKIES = Array.from({ length: 48 }, (_, i) => { const s = skyAt(i / 2 + .25); return hx(s.top) + hx(s.mid) + hx(s.bot) + (lum(s.top) > 0.446 ? 1 : 0) + (lum(s.bot) > 0.456 ? 1 : 0) + (lum(s.mid) > 0.474 ? 1 : 0) + (s.night > .85 ? 'n' : s.night > .2 ? 'e' : 'd'); }).join(' ');
 
 const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: D.name, jobTitle: D.title, url: D.url, email: `mailto:${D.email}`, sameAs: [D.linkedin, D.github], address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' }, worksFor: { '@type': 'Organization', name: 'Bidgely' }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'Mumbai University' }, knowsAbout: ['AI product management', 'fraud detection', 'RAG', 'LLM evals', 'B2B SaaS'] } };
 // what someone chose last time, applied before the first paint so nothing flashes

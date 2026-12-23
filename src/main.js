@@ -33,7 +33,7 @@ const hhmm = (h) => { const m = Math.floor(h * 60 + .001) % 1440; return `${Stri
 const lum = (c) => c[0] * .30 + c[1] * .59 + c[2] * .11;
 function onframe(S, screen, fly) {
   const h = city?.lapsing ? hhmm(S.hour) : hhmm(bengaluru()); if (h !== shown) now.textContent = shown = h;
-  const k = (lum(S.light.top) > .50 ? 'T' : 't') + (lum(S.light.bot) > .42 ? 'B' : 'b') + (lum(S.light.mid) > .45 ? 'M' : 'm'); if (k !== sky) { sky = k; root.classList.toggle('sky-top', k[0] === 'T'); root.classList.toggle('sky-bot', k[1] === 'B'); root.classList.toggle('sky-mid', k[2] === 'M'); }
+  const k = (lum(S.light.top) > 0.446 ? 'T' : 't') + (lum(S.light.bot) > 0.456 ? 'B' : 'b') + (lum(S.light.mid) > 0.474 ? 'M' : 'm'); if (k !== sky) { sky = k; root.classList.toggle('sky-top', k[0] === 'T'); root.classList.toggle('sky-bot', k[1] === 'B'); root.classList.toggle('sky-mid', k[2] === 'M'); }
   const show = S.focus === 'hero' && S.intro > 1.9; pins.forEach((p, i) => { p.classList.toggle('on', show && S.intro > 1.9 + i * .12); if (S.focus === 'hero') { const [x, y] = screen(...PIN[p.dataset.id]); p.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; } });
   act[S.focus]?.frame?.(S, screen, fly);
 }
