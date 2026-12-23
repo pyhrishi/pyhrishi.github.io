@@ -14,7 +14,7 @@ function sheet(title, body, after) {
 }
 const sw = (k, t, s, not) => `<button type="button" role="switch" data-set="${k}"${not ? ' data-not' : ''}><span><b>${t}</b><small>${s}</small></span><i aria-hidden="true"></i></button>`, pick = (k, list, cls = '') => `<div class="pick ${cls}">${list.map(([v, t]) => `<button type="button" data-pick="${k}:${v}" aria-pressed="false">${t}</button>`).join('')}</div>`;
 export function comfort() {
-  const base = document.body.dataset.base || '../', ways = $('link[data-ways]')?.href || base + 'comfort/';
+  const base = document.body.dataset.base || '../', ways = $('link[data-ways],footer a[href*="comfort/"]')?.href || base + 'comfort/';
   sheet('Comfort', `<p class="s">Set this site up the way you like it. It stays on this device.</p>
 <h3 id="q1">In one tap</h3><div class="pick four" role="group" aria-labelledby="q1"><button type="button" data-preset="read">Easier to read</button><button type="button" data-preset="low">Low vision</button><button type="button" data-preset="calm">Calmer</button><button type="button" data-preset="hand">Easier to press</button></div><button class="do" type="button" data-do="reset">Put it all back</button>
 <h3 id="q2">Text size</h3><div role="group" aria-labelledby="q2">${pick('size', [[90, 'Aa'], [100, 'Aa'], [125, 'Aa'], [150, 'Aa'], [175, 'Aa']], 'sizes')}</div>

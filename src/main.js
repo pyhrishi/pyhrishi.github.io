@@ -1,6 +1,6 @@
 import { $, $$, calm, clamp, tween, used, ran, seen } from './scenes/kit.js';
 import { sound } from './sound.js';
-import { start as comfort, swipe, hold, act as ask, able, cancelTwo, EDGE, cameFrom, get, say } from './comfort/core.js';
+import { start as comfort, swipe, hold, act as ask, able, cancelTwo, has, EDGE, cameFrom, get, say } from './comfort/core.js';
 import { calmNow } from './comfort/prefs.js';
 
 const canvas = $('#city'), hero = $('.hero'), stops = $$('[data-shot]'), pins = $$('.pin'), root = document.documentElement;
@@ -10,7 +10,7 @@ let city = null, PIN = {}, jump = null, kindNow = '';
 
 /* ---------- where the city sits on the screen for each view ---------- */
 function area(name, W, H) {
-  if (name === 'hero') { const short = H <= 560 && W >= 560; if (W < 900 && !short) { const t = $('.hero .say').offsetHeight + 40, h = H - t - 58; return { x: 0, y: 62, w: W, h: Math.max(220, h) }; } return { x: W * .37, y: 54, w: W * .63, h: H - 54 }; }
+  if (name === 'hero') { const short = H <= 560 && W >= 560; if (W < 900 && !short) { const say = $('.hero .say'), h = has('xl') ? say.offsetTop - 80 : H - say.offsetHeight - 98; return { x: 0, y: 62, w: W, h: Math.max(220, h) }; } return { x: W * .37, y: 54, w: W * .63, h: H - 54 }; }
   if (name === 'sky') return wide() ? { x: W * .34, y: 0, w: W * .66, h: H } : { x: 0, y: 64, w: W, h: H * .59 - 64 };
   if (wide() || (H <= 560 && W >= 560)) return { x: Math.min(W * .42, 600), y: 70, w: W - Math.min(W * .42, 600) - 20, h: H - 100 };
   // on a phone the scene fills whatever the card leaves free

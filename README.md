@@ -21,6 +21,7 @@ Edit either on GitHub and commit. A workflow rebuilds the pages, the one-page r√
 | `work/zigram/`, `work/datahash/`, `work/medianet/` | `content/pages/work-b.mjs` |
 | "Follow one payment" and the other walk-throughs | `content/pages/trails.mjs` |
 | `numbers/`, `method/`, `skills/`, `projects/` | `content/pages/more.mjs` |
+| The 50 ways to use the site | `content/pages/ways.mjs` (the build stops if there aren't fifty) |
 | The 954-topic study map | `data/atlas.json` |
 
 `content/kit.mjs` has the building blocks: flows, tables, bars, cards, tool lists, walk-throughs. `**bold**`, `[links](https://‚Ä¶)` and `` `code` `` work inside any text.
@@ -42,6 +43,10 @@ No framework, no 3D library and no trackers.
 - `src/pages.js` runs the walk-throughs and the small experiments on the detail pages.
 - `src/scenes/` holds the lift, the flap board, the street and the shop windows, loaded just before you reach them.
 
+- `src/comfort/` is everything that makes the site easier to use. `core.js` has the gestures, shortcuts and captions, `prefs.js` keeps each visitor's choices on their own device, `read.js` helps on long pages, and `sheets.js` and `listen.js` load only when asked for.
+
+Rules the site keeps to: every gesture also has a button, single-key shortcuts can be switched off, swipes step aside when the page is zoomed in, and it works at 175% text on a 320-pixel phone.
+
 If a phone struggles, the city draws fewer pixels. With no graphics chip or with reduced motion on, it shows still views instead.
 
     npm install
@@ -49,5 +54,5 @@ If a phone struggles, the city draws fewer pixels. With no graphics chip or with
     python3 tools/scenes.py  # photographs each building for the detail pages (add names to redo only those)
     python3 tools/render.py  # redraws the stills, share image, icon and PDF (needs Playwright, Pillow and CHROME set)
 
-Fonts: Baloo Tamma 2 and Schibsted Grotesk, both under the SIL Open Font License.
+Fonts: Baloo Tamma 2, Schibsted Grotesk and Atkinson Hyperlegible for the clearer letters, all under the SIL Open Font License.
 Tool logos: [Simple Icons](https://simpleicons.org). Company and university logos belong to their owners and are here only to say where I worked and studied.
