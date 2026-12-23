@@ -93,7 +93,7 @@ export function zintlrCard(el, city) {
     leave() { clearTimeout(timer); el.classList.remove('riding'); for (const k in T) T[k].style.opacity = 0; if (!city.frozen) Z.go('hq', true); },
     frame(S, screen, fly) {
       view(); press(); show(Z.phase === 'ride' ? 'ride' : Z.at); const there = Z.phase === 'there', n = Math.round(8 + (400 - 8) * clamp((Z.en - .02) / .98)); if (Z.at === 'fund' && en.textContent !== String(n)) en.textContent = n;
-      put(T.me, !fly && (Z.phase === 'ride' || Z.since < 5), screen(Z.px, KERB + .36 + (Z.phase === 'ride' ? Z.y + .02 : 0), Z.pz)); put(T.cust, !fly && there && Z.at === 'fund' && Z.en > .97, screen(12.2, KERB + .34, 3.85)); put(T.rack, !fly && there && Z.at === 'fund' && Z.since > 1.5 && Z.en < .97, screen(11.62, KERB + .34, 3.2)); const i = Z.top[0], [x, z] = Z.spot(i); put(T.call, !fly && there && Z.at === 'bank' && Z.since2 > 1.6, screen(x, KERB + .60, z));
+      put(T.me, !fly && (Z.phase === 'ride' || Z.since < (Z.at === 'fund' ? 2.6 : 5)), screen(Z.px, KERB + .36 + (Z.phase === 'ride' ? Z.y + .02 : 0), Z.pz)); put(T.cust, !fly && there && Z.at === 'fund' && Z.en > .97, screen(12.2, KERB + .34, 3.85)); put(T.rack, !fly && there && Z.at === 'fund' && Z.since > 2.9 && Z.en < .97, screen(11.62, KERB + .34, 3.2)); const i = Z.top[0], [x, z] = Z.spot(i); put(T.call, !fly && there && Z.at === 'bank' && Z.since2 > 1.6, screen(x, KERB + .60, z));
     },
   };
 }

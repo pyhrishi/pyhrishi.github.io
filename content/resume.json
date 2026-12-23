@@ -226,7 +226,7 @@
     ],
     [
      "RAG",
-     "Checks generated places against sources in Canopy"
+     "Shortlists real places for the model to choose from, in Canopy"
     ],
     [
      "LLM evals",

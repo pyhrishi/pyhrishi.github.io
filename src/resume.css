@@ -4,12 +4,12 @@
 @page{size:A4;margin:12mm 14mm}
 :root{--display:Baloo,"Arial Narrow",sans-serif;--text:Schibsted,Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
-html{background:#cfe6ea;-webkit-text-size-adjust:100%}
+html{background:#cfe6ea;-webkit-text-size-adjust:100%;font-size:calc(100%*var(--z,1))}
 body{font:400 1rem/1.5 var(--text);color:#14262e;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid #1f6fa8;outline-offset:3px}
 .tools{position:sticky;top:0;background:#cfe6ea;display:flex;gap:16px;align-items:center;max-width:900px;margin:auto;padding:10px 20px;z-index:2}
-.tools span{flex:1}.tools a{padding:12px 0;font-weight:600}
+.tools span{flex:1}.tools a{padding:12px 0;font-weight:600;white-space:nowrap}.tools i{font-style:normal}@media(max-width:380px){.tools{gap:8px;padding:10px 14px}.tools i{display:none}}[data-c~=xl] .tools a{white-space:normal}
 .tools .get{background:#14262e;color:#fff;text-decoration:none;padding:14px 18px;border-radius:10px;line-height:1}
 .sheet{background:#fff;max-width:860px;margin:8px auto 60px;padding:clamp(24px,6vw,64px) clamp(20px,6vw,64px)}
 h1{font:800 clamp(2.5rem,9.5vw,3.9rem)/.95 var(--display);letter-spacing:-.01em}
@@ -22,7 +22,7 @@ ul{padding-left:1.1em}li{margin-top:5px}li::marker{color:#7a8696}
 .job{margin-top:20px;break-inside:avoid}.job .d{color:#465160;font-size:.9375rem}.job ul{margin-top:8px}
 dt{font-weight:700;margin-top:8px}dd{margin:0}
 @media(min-width:760px){.job{display:grid;grid-template-columns:190px 1fr;gap:20px}.job ul{margin-top:-4px}}
-@media(min-width:760px),print{.two{display:grid;grid-template-columns:1fr 210px;gap:36px}dl{display:grid;grid-template-columns:80px 1fr;gap:4px 14px}dt{margin:0}}
+@media(min-width:760px),print{.two{display:grid;grid-template-columns:1fr 210px;gap:36px}dl{display:grid;grid-template-columns:minmax(80px,max-content) 1fr;gap:4px 14px}dt{margin:0}}
 [data-c~=contrast] body{color:#000}[data-c~=contrast] :is(.c,.job .d){color:#000}
 [data-c~=xl] body{overflow-wrap:anywhere;hyphens:auto}[data-c~=xl] h1{font-size:min(2.5rem,13vw)}[data-c~=xl] .tools{flex-wrap:wrap}
 @media screen{[data-c~=xl] :is(.job,.two,dl){display:block}}

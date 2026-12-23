@@ -38,16 +38,23 @@ function onframe(S, screen, fly) {
   act[S.focus]?.frame?.(S, screen, fly);
 }
 
+/* the still picture has its own sky, so the words follow the picture and not the clock */
+const still = () => { document.body.classList.add('flat'); const k = root.dataset.still; root.classList.toggle('sky-top', k === 'd'); root.classList.toggle('sky-bot', k !== 'n'); root.classList.toggle('sky-mid', k !== 'n'); };
+
+/* ---------- the menu on phones and tablets ---------- */
+const menu = $('.menu'), shut = (back) => { if (menu.open) { menu.open = false; if (back) $('summary', menu).focus(); } };
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) shut(); }); document.addEventListener('pointerdown', (e) => { if (!menu.contains(e.target)) shut(); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); }); menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) shut(); });
+
 /* ---------- start ---------- */
 async function start() {
-  if (get('photo')) return document.body.classList.add('flat');
+  if (get('photo')) return still();
   const { createCity, probe, PIN: P, homeCard, zintlrCard, zigramCard, datahashCard, medianetCard } = await import('./city/index.js'); PIN = P; const kind = kindNow = window.__gpu || probe();
-  if (!kind) return document.body.classList.add('flat');
+  if (!kind) return still();
   // Without a real GPU a still picture stands in until someone actually does something.
-  if (kind === 'soft') { document.body.classList.add('flat'); await new Promise((r) => ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'].forEach((e) => addEventListener(e, r, { once: true, passive: true }))); }
+  if (kind === 'soft') { still(); await new Promise((r) => ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'].forEach((e) => addEventListener(e, r, { once: true, passive: true }))); }
   await Promise.all([document.fonts.load('800 40px Baloo'), document.fonts.load('700 40px BalooKn', 'ಬ')]).catch(() => {});
   try { city = await createCity(canvas, { kind, still: calm, hour: bengaluru, area, onframe, onlapse: (h) => { clockBtn.classList.toggle('run', h != null); }, lean: () => lean }); } catch (e) { console.warn(e); }
-  if (!city) return document.body.classList.add('flat');
+  if (!city) return still();
   document.body.classList.remove('flat'); canvas.classList.add('ready'); window.__city = city; act.bidgely = homeCard($('#bidgely'), city); act.zintlr = zintlrCard($('#zintlr'), city); act.zigram = zigramCard($('#zigram'), city); act.datahash = datahashCard($('#datahash'), city); act.medianet = medianetCard($('#medianet'), city); city.life.sky.on = () => sound.boom();
   const first = where(); if (first !== 'hero') { city.look(first, true); act[first]?.enter?.(); } else city.poke();
   new ResizeObserver(() => city.resize()).observe(canvas); $$('.act').forEach((a) => (a.hidden = false)); city.resize();
@@ -95,7 +102,7 @@ const act = {
 
 /* ---------- the bar, sound, later sections ---------- */
 const bar = $('.bar'), solid = $$('[data-bar]'); let tick = 0;
-const paint = () => { tick = 0; let s = null; for (const e of solid) { const r = e.getBoundingClientRect(); if (r.top <= 32 && r.bottom > 32) s = e; } bar.classList.toggle('filled', !!s); bar.classList.toggle('over', !s && scrollY > innerHeight * .55); bar.style.setProperty('--bar', s ? getComputedStyle(s).backgroundColor : ''); bar.classList.toggle('dark', !!s && 'dark' in s.dataset); };
+const paint = () => { tick = 0; let s = null; for (const e of solid) { const r = e.getBoundingClientRect(); if (r.top <= 32 && r.bottom > 32) s = e; } bar.classList.toggle('filled', !!s); bar.classList.toggle('over', !s && scrollY > innerHeight * .55); const bg = s ? getComputedStyle(s).backgroundColor : '', c = bg.match(/[\d.]+/g); bar.style.setProperty('--bar', bg); bar.classList.toggle('dark', !!c && lum(c) < 110); }; new MutationObserver(() => paint()).observe(root, { attributeFilter: ['data-theme', 'data-c'] });
 addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(paint); }, { passive: true }); paint();
 const snd = $('#sound'); snd.addEventListener('click', () => { const v = sound.toggle(); snd.setAttribute('aria-pressed', String(v)); if (v) sound.chime(); });
 const near = new IntersectionObserver((es) => es.forEach(async (e) => { if (!e.isIntersecting) return; near.unobserve(e.target); const [f, n] = e.target.dataset.scene.split('.'), m = f === 'built' ? await import('./scenes/built.js') : await import('./scenes/more.js'); try { await m[f][n](e.target); } catch (err) { console.warn(n, err); } }), { rootMargin: '700px 300px' }); $$('[data-scene]').forEach((e) => near.observe(e));

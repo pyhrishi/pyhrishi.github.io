@@ -9,7 +9,7 @@ export const calmNow = () => (root.dataset.motion ? root.dataset.motion === 'les
 export function apply() {
   root.dataset.theme = get('theme') === 'auto' ? (media('(prefers-color-scheme: dark)') ? 'dark' : 'light') : get('theme');
   root.dataset.motion = get('motion') === 'auto' ? (media('(prefers-reduced-motion: reduce)') ? 'less' : 'full') : get('motion');
-  root.style.fontSize = get('size') === 100 ? '' : get('size') + '%'; root.dataset.c = [...new Set([...Object.keys(P.on), 'contrast'])].filter(has_).concat(get('size') >= 150 ? 'xl' : []).join(' ');
+  if (get('size') === 100) root.style.removeProperty('--z'); else root.style.setProperty('--z', get('size') / 100); root.dataset.c = [...new Set([...Object.keys(P.on), 'contrast'])].filter(has_).concat(get('size') >= 115 ? 'lg' : [], get('size') >= 150 ? 'xl' : []).join(' ');
 }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
 export function set(k, v) { if (['size', 'theme', 'motion', 'rate'].includes(k)) P[k] = v; else P.on[k] = v; keep(); apply(); dispatchEvent(new CustomEvent('comfort', { detail: k })); }
