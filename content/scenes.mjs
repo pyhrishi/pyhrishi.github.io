@@ -25,6 +25,8 @@ const hand = (x, y, skin = C.skin2, sleeve = C.red) => `<g transform="translate(
 const glass = (x, y, q, col) => `${c(x, y, q, '#fff', 'fill-opacity=".14"')}${c(x, y, q, 'none', `stroke="${col}" stroke-width="8"`)}${l(`M${x + q * .75} ${y + q * .75}l${q * .75} ${q * .75}`, col, 13)}`;
 const laptop = (x, y, w, h, inner) => `${r(x, y, w, h, C.ink, 7)}${r(x + 6, y + 6, w - 12, h - 12, C.night, 3)}${inner}${p(`M${x - 14} ${y + h}h${w + 28}l-6 9H${x - 8}z`, '#8fa5ab')}`;
 
+export const pen = { C, r, c, p, l, g, tick, cross, person, bust, robot, doc, side, wins, tower, coin, arrow, phone, hand, glass, laptop };
+
 const S = {
   /* ---- how I work ---- */
   trace: [C.night, () => { const bar = (x, y, w, f, o) => r(x, y, w, 19, f, 5, o); let s = ''; for (let x = 24; x <= 304; x += 40) s += `M${x} 20v150`; return `${l(s, C.deep, 2)}${bar(24, 26, 62, C.sky)}${bar(86, 54, 38, C.mint)}${r(125.5, 83.5, 156, 16, 'none', 4, 'stroke="#f0795b" stroke-width="3" stroke-dasharray="6 6"')}${bar(124, 82, 120, C.red, 'class="a-cut"')}${g('a-back', `${bar(244, 110, 26, C.mint)}${l('M276 26v146', C.sun, 3, 'stroke-dasharray="7 7"')}${p('M276 24h26l-7 9 7 9h-26z', C.sun)}`)}${g('a-look', glass(168, 92, 37, C.sun))}`; }],

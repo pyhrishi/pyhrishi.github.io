@@ -1,5 +1,5 @@
 /* the drawn pictures: each part moves once, when its picture comes into view. No script, or less motion: they are simply finished. */
-.sc{display:block;width:100%;height:auto}.sc [class^=a-]{transform-box:fill-box;transform-origin:50% 50%}
+.sc{display:block;width:100%;height:auto}.sc [class^=a-]{transform-box:fill-box;transform-origin:50% 50%}.sc text{font-family:Baloo,sans-serif;font-weight:800}.sc .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
 [data-motion=full] .sc [class^=a-]{animation:.6s cubic-bezier(.2,.8,.3,1) var(--d,0s) both paused}[data-motion=full] .sc.on [class^=a-]{animation-play-state:running}
 [data-motion=full] .sc .a-cut{animation-name:s-cut;animation-delay:1s;transform-origin:0 50%}[data-motion=full] .sc .a-back{animation-name:s-back;animation-delay:1s}[data-motion=full] .sc .a-look{animation-name:s-look;animation-duration:.9s}
 [data-motion=full] .sc .a-pop{animation-name:s-pop;animation-timing-function:cubic-bezier(.3,1.7,.5,1)}[data-motion=full] .sc .a-grow{animation-name:s-grow;transform-origin:50% 100%}[data-motion=full] .sc .a-type{animation-name:s-type;animation-duration:.8s;transform-origin:0 50%}
@@ -13,6 +13,8 @@
 @keyframes s-nudge{25%,65%{transform:rotate(-7deg)}45%,85%{transform:rotate(7deg)}}@keyframes s-write{0%{transform:translate(-26px,-108px)}25%{transform:translate(-4px,-76px)}50%{transform:translate(-22px,-42px)}75%{transform:translate(-4px,-12px)}}@keyframes s-go{from{transform:translateX(-14px);opacity:0}}
 @keyframes s-tap{from{transform:translate(18px,34px)}}@keyframes s-press{50%{transform:translateY(3px) scale(.97)}}@keyframes s-ring{from{transform:scale(.1);opacity:0}}@keyframes s-belt{from{transform:translateX(-46px)}}@keyframes s-lift{from{transform:translateY(62px)}}@keyframes s-toss{from{transform:translate(-94px,70px) rotate(-240deg)}}
 @keyframes s-pull{from{transform:translate(-86px,-2px) rotate(-10deg)}}@keyframes s-plug{from{transform:translateX(-26px)}}@keyframes s-step{from{transform:translateY(9px)}}@keyframes s-scan{0%,40%,80%{opacity:0}20%,60%,100%{opacity:1}}@keyframes s-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+[data-motion=full] .sc .a-arm{animation-name:s-arm;animation-delay:.3s;transform-origin:100% 100%}[data-motion=full] .sc .a-drop{animation-name:s-drop}[data-motion=full] .sc .a-fall{animation-name:s-fall;animation-duration:.9s;animation-timing-function:cubic-bezier(.5,.1,.7,1)}
+@keyframes s-arm{from{transform:rotate(-58deg)}}@keyframes s-drop{from{transform:translateY(-34px);opacity:0}}@keyframes s-fall{from{transform:translate(-34px,-78px) rotate(-70deg)}}
 @media print{.sc [class^=a-]{animation:none!important}}
 /* a number, drawn: how much is left of the old bar, how far past it, or one dot for each */
 .pic-n{display:block}.pic-n svg{display:block;width:100%;height:auto;overflow:visible}.cut{display:block;height:18px;border-radius:6px;position:relative;overflow:hidden;background:repeating-linear-gradient(-55deg,var(--gone,#1f4753) 0 5px,transparent 5px 10px),var(--gone2,#143a46)}
