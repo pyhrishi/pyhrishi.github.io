@@ -1,7 +1,7 @@
 {
  "name": "Hrishikesh Sarode",
  "title": "Senior Product Manager",
- "headline": "A small city, running on time.",
+ "headline": "AI platforms, running on time.",
  "location": "Bengaluru, India",
  "url": "https://pyhrishi.github.io/",
  "email": "mail.sarodehrishi21@gmail.com",
@@ -9,8 +9,8 @@
  "github": "https://github.com/pyhrishi",
  "githubUser": "pyhrishi",
  "started": "2021-01-01",
- "intro": "I'm Hrishikesh Sarode, a senior product manager in Bengaluru. Tap a building to see what I sped up there.",
- "summary": "Senior product manager with six years in B2B SaaS, from real-time ad auctions to fraud detection and AI for utilities. I find where time is lost and take it out, for systems first and then for the people using them. I prototype fast with Claude Code and I'm all in on AI-native products.",
+ "intro": "I'm Hrishikesh Sarode, a senior product manager for AI and data platforms. Tap a building to see one.",
+ "summary": "Senior product manager for AI and data platforms, with six years in B2B SaaS: ad auctions, 150+ connectors, real-time fraud checks and now AI for utilities. I find where time is lost and take it out, for systems first and then for the people using them. I prototype fast with Claude Code and I'm all in on AI-native products.",
  "roles": [
   {
    "id": "bidgely",
@@ -101,6 +101,14 @@
  ],
  "projects": [
   {
+   "id": "csr",
+   "name": "CSR Copilot",
+   "repo": "csr-copilot",
+   "url": "https://csr-copilot-kit.vercel.app/",
+   "short": "Prototype that drafts clinical study reports with AI and checks every number.",
+   "text": "A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional."
+  },
+  {
    "id": "india",
    "name": "India Travel Atlas",
    "repo": "india-travel-atlas",
@@ -136,14 +144,6 @@
    "text": "2,500 films sorted into 250 genres. No film appears twice."
   },
   {
-   "id": "csr",
-   "name": "CSR Copilot",
-   "repo": "csr-copilot",
-   "url": "https://csr-copilot-kit.vercel.app/",
-   "short": "Prototype that drafts clinical study reports with AI and checks every number.",
-   "text": "A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional."
-  },
-  {
    "id": "canopy",
    "name": "Canopy",
    "private": true,
@@ -175,7 +175,7 @@
    "items": [
     [
      "Roadmaps",
-     "Multi-quarter, across three products at Zintlr"
+     "Fraud Fighter, from a blank page to its first enterprise release"
     ],
     [
      "PRDs",
@@ -224,7 +224,7 @@
     ],
     [
      "LLM evals",
-     "Knowing whether a prompt change helped"
+     "In CSR Copilot, every trick that beat a rule is now a test"
     ],
     [
      "AI voice calling",
@@ -306,7 +306,7 @@
     ],
     [
      "P&L forecasting",
-     "Multi-quarter, at Zintlr"
+     "Took part in it at Zintlr"
     ],
     [
      "Sales enablement",

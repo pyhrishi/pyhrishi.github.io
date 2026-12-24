@@ -115,6 +115,7 @@ export const STEPS = {
   'First week on anything new': [['people', 'Watch the real task'], ['funnel', 'Where do people leave?'], ['logs', 'Where does it stand still?'], ['target', 'The first one to remove']],
   'A prototype in an afternoon': [['phone', 'The moment that must work'], ['bubble', 'Their own terms'], ['hammer', 'Empty, slow and wrong'], ['handover', 'And stay quiet'], ['bin', 'Keep what survived']],
   'Evals, in order': [['folder', 'Real cases, and nasty ones'], ['glasses', 'By hand'], ['checklist', 'Exact checks first'], ['bar', 'What must never happen'], ['repeat', 'Like any other test']],
+  'How much the AI may do': [['search', 'It looks things up'], ['bubble', 'A person chooses'], ['draft', 'A person reads every line'], ['merge', 'A person checks the exceptions']],
   'How a sentence earns its place': [['draft', 'The model leaves gaps'], ['table', 'Code adds the numbers'], ['checklist', 'Rules read every sentence'], ['flag', 'Serious ones are blocked'], ['sign', 'A person has the last word']],
   'From a point on a map to a day out': [['radar', 'What\'s in the circle?'], ['merge', 'Two names, one fort'], ['rank', 'Season, weather, distance'], ['cluster', 'Places near each other'], ['route', 'The shortest loop home']],
   'The life of an entry': [['map', 'District by district'], ['pencil', 'One plain line'], ['cite', 'Its source and its spot'], ['camera', 'Free to use, with credit'], ['star', 'Icons, top places, the rest']],

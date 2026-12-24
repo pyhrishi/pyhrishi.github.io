@@ -1,9 +1,10 @@
 # Hrishikesh Sarode
 
-> Senior Product Manager, Bengaluru, India. Senior product manager with six years in B2B SaaS, from real-time ad auctions to fraud detection and AI for utilities. I find where time is lost and take it out, for systems first and then for the people using them. I prototype fast with Claude Code and I'm all in on AI-native products.
+> Senior Product Manager, Bengaluru, India. Senior product manager for AI and data platforms, with six years in B2B SaaS: ad auctions, 150+ connectors, real-time fraud checks and now AI for utilities. I find where time is lost and take it out, for systems first and then for the people using them. I prototype fast with Claude Code and I'm all in on AI-native products.
 
 - [Website](https://pyhrishi.github.io/)
 - [One-page résumé](https://pyhrishi.github.io/resume/)
+- [Platforms: what I built in each job, and what they share](https://pyhrishi.github.io/platforms/)
 - [The numbers, explained](https://pyhrishi.github.io/numbers/)
 - [How I work](https://pyhrishi.github.io/method/)
 - [Skills and study map](https://pyhrishi.github.io/skills/)
@@ -58,12 +59,12 @@ Full story: https://pyhrishi.github.io/work/medianet/
 
 ## Projects
 
+- [CSR Copilot](https://csr-copilot-kit.vercel.app/): A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional. Full story: https://pyhrishi.github.io/projects/csr/
 - [India Travel Atlas](https://pyhrishi.github.io/india-travel-atlas/): 5,383 places across all 36 states and union territories. Full story: https://pyhrishi.github.io/projects/india/
 - [Summits](https://pyhrishi.github.io/summit-atlas/): 1,451 peaks and 187 treks on a 3D relief model of the world. Full story: https://pyhrishi.github.io/projects/summits/
 - [Radius](https://pyhrishi.github.io/radius/): Finds things worth doing within 300 km of wherever you are, then chains them into a trip. No account needed. Full story: https://pyhrishi.github.io/projects/radius/
 - [AI Leader Library](https://pyhrishi.github.io/ai-product-leader-library/): The study app for my AI product leader curriculum: 17 parts, 159 modules and 954 topics to read, review and be quizzed on. Full story: https://pyhrishi.github.io/projects/library/
 - [Cinematheque](https://cinematheque-fawn.vercel.app/): 2,500 films sorted into 250 genres. No film appears twice. Full story: https://pyhrishi.github.io/projects/cinematheque/
-- [CSR Copilot](https://csr-copilot-kit.vercel.app/): A prototype for writing clinical study reports with AI. Every number it drafts is checked against its source table. All study data is fictional. Full story: https://pyhrishi.github.io/projects/csr/
 - Canopy (private): My guide to Bengaluru, sorted into 64 kinds of experience. Full story: https://pyhrishi.github.io/projects/canopy/
 - The Great Atlas (private): About 18,000 places to see on Earth, on one globe. Full story: https://pyhrishi.github.io/projects/great-atlas/
 

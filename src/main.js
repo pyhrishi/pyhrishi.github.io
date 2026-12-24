@@ -124,7 +124,7 @@ addEventListener('ran', report); report();
 fire.addEventListener('click', () => { if (!city) return; const t = performance.now(), n = Math.max(6, THINGS.filter(([k]) => ran.has(k)).length); used('Lit the fireworks'); skyUntil = t + 900 + n * 420 + 2400; go('sky'); if (!wide()) $('#contact').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); city.life.sky.fire(t + 900, n); setTimeout(() => follow(), skyUntil - t + 30); if (city.frozen) { sound.boom(); } });
 
 /* ---------- getting around: slides, swipes, keys ---------- */
-const PLACES = [['top', 'The city'], ...pins.map((p) => [p.dataset.id, p.textContent.trim()]), ['contact', 'The tea stall'], ['numbers', 'The numbers'], ['method', 'How I work'], ['skills', 'Skills'], ['built', 'Things I\'ve built'], ['end', 'The end']];
+const PLACES = [['top', 'The city'], ...pins.map((p) => [p.dataset.id, p.textContent.trim()]), ['contact', 'The tea stall'], ['start', 'Start with these two'], ['numbers', 'The numbers'], ['method', 'How I work'], ['skills', 'Skills'], ['built', 'Things I\'ve built'], ['end', 'The end']];
 const nowAt = () => { let k = 0; PLACES.forEach(([id], i) => { const e = document.getElementById(id); if (i && e.getBoundingClientRect().top < innerHeight * .4) k = i; }); return scrollY + innerHeight > document.body.scrollHeight - 4 ? PLACES.length - 1 : k; };
 const hop = (i) => { const p = PLACES[i]; if (!p) return null; return { text: p[1], go: () => { if (i && i < 7) return visit(p[0]); if (city && !calm) jump = null; i ? document.getElementById(p[0]).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) : scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } }; };
 pictures();

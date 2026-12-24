@@ -6,6 +6,7 @@ const SCENE = {
   zigram: () => 'A white bank with columns, in the rain. Coins roll along a belt towards a gate, and each one turns from gold to green a moment after it passes. The roof opens to show a room where people check the difficult ones.',
   datahash: () => 'A wide cream building with blue roofs and a dish. In front is a workbench, and behind it a wall of 150 sockets, all lit. Conveyor lines carry parcels to Meta, Google and Snap.',
   medianet: () => 'A red tower at night with two big hoardings, one on each side. A crowd stands below. Bids for the empty space float in from all over town.',
+  start: () => 'Two pictures on a dark blue wall. In one, people stand on a building with six floors while a crane adds more. In the other, a robot writes a report and code drops in the number.',
   numbers: () => 'A dark board like the ones in old railway stations. Each row has a number on yellow flaps, what it measures, and the company it came from.',
   method: () => 'A purple metro line running down the page with five stops. A small train moves as you scroll. Each stop is one step of how I work.',
   skills: () => 'The front of an orange building at night. Ten windows are lit, one for each skill, and thirty are dark. A button lights the rest and opens the lift.',
